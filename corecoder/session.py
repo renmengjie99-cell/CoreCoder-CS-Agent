@@ -5,10 +5,17 @@ CoreCoder distills this to: JSON dump of messages + model config.
 """
 
 import json
+import logging
+import os
 import re
 import time
 import uuid
+from collections.abc import Iterator
+from dataclasses import dataclass
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+from .context import ContextManager
 
 SESSIONS_DIR = Path.home() / ".corecoder" / "sessions"
 _SAFE_SESSION_RE = re.compile(r"[^A-Za-z0-9._-]+")
@@ -38,64 +45,169 @@ def _session_path(session_id: str) -> Path:
     return path
 
 
-def save_session(messages: list[dict], model: str, session_id: str | None = None) -> str:
+def save_session(messages: list[dict], model: str, session_id: str | None = None, *, cwd: str | None = None) -> str:
     """Save conversation to disk. Returns the session ID."""
+    return _write_session(messages, model, _normalize_session_id(session_id), create_only=False, cwd=cwd)
+
+
+def _write_session(messages: list[dict], model: str, session_id: str, *, create_only: bool, cwd: str | None) -> str:
     SESSIONS_DIR.mkdir(parents=True, exist_ok=True)
-
-    session_id = _normalize_session_id(session_id)
-
     data = {
         "id": session_id,
         "model": model,
         "saved_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "messages": messages,
     }
+    if cwd:
+        data["cwd"] = cwd
 
-    path = _session_path(session_id)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    path = SESSIONS_DIR.resolve() / f"{session_id}.json" if create_only else _session_path(session_id)
+    payload = json.dumps(data, ensure_ascii=False, indent=2)
+    staged = None
+    try:
+        with NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent,
+            prefix=".session-", suffix=".tmp", delete=False,
+        ) as handle:
+            staged = Path(handle.name)
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        if create_only:
+            os.link(staged, path)  # publish the complete file without replacing an existing name
+        else:
+            staged.replace(path)
+            staged = None
+    finally:
+        if staged is not None:
+            try:
+                staged.unlink(missing_ok=True)
+            except OSError:
+                logging.getLogger(__name__).warning("Could not remove temporary session file")
     return session_id
+
+
+@dataclass(frozen=True)
+class SavedSession:
+    session_id: str
+    model: str
+    saved_at: str
+    messages: list[dict]
+    cwd: str | None = None
+
+    def retained_turn_starts(self) -> list[int]:
+        start = 2 if ContextManager.has_summary_prefix(self.messages) else 0
+        return [i for i in range(start, len(self.messages)) if self.messages[i]["role"] == "user"]
+
+    def retained_dialogue(self) -> Iterator[tuple[str, str]]:
+        start = 2 if ContextManager.has_summary_prefix(self.messages) else 0
+        for i in range(start, len(self.messages)):
+            message = self.messages[i]
+            role = message["role"]
+            content = message.get("content")
+            if role in ("user", "assistant") and isinstance(content, str) and content.strip():
+                yield role, content
+
+    def to_markdown(self) -> str:
+        """Export retained dialogue without including structured tool data."""
+        sections = [f"# Session {self.session_id}"]
+        for role, content in self.retained_dialogue():
+            sections.append(f"## {role.capitalize()}\n\n{content}")
+        if len(sections) == 1:
+            sections.append("No retained dialogue.")
+        return "\n\n".join(sections) + "\n"
+
+
+def fork_session(saved: SavedSession, before_turn: int) -> str:
+    starts = saved.retained_turn_starts()
+    if not 1 <= before_turn <= len(starts):
+        raise ValueError(f"Turn {before_turn} is out of range. Retained turns: {len(starts)}.")
+    prefix = saved.messages[:starts[before_turn - 1]]
+    return _write_session(prefix, saved.model, _new_session_id(), create_only=True, cwd=saved.cwd)
+
+
+def common_message_prefix(left: list[dict], right: list[dict]) -> int:
+    for index, (left_message, right_message) in enumerate(zip(left, right)):
+        if json.dumps(left_message, sort_keys=True) != json.dumps(right_message, sort_keys=True):
+            return index
+    return min(len(left), len(right))
+
+
+class SessionFormatError(ValueError):
+    """A readable file does not contain a session."""
+
+
+def read_session(session_id: str) -> SavedSession:
+    """Read a session without changing it; raise OSError or ValueError on failure."""
+    path = _session_path(session_id)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise SessionFormatError("Expected a session object")
+
+    model = data.get("model")
+    if not isinstance(model, str) or not model.strip():
+        raise SessionFormatError("Expected a model name")
+
+    messages = data.get("messages")
+    if not isinstance(messages, list) or any(
+        not isinstance(message, dict) or not isinstance(message.get("role"), str) or not message["role"].strip()
+        for message in messages
+    ):
+        raise SessionFormatError("Expected messages with roles")
+
+    saved_at = data.get("saved_at")
+    cwd = data.get("cwd")
+    return SavedSession(
+        path.stem, model, saved_at if isinstance(saved_at, str) and saved_at else "?", messages,
+        cwd if isinstance(cwd, str) else None,
+    )
 
 
 def load_session(session_id: str) -> tuple[list[dict], str] | None:
     """Load a saved session. Returns (messages, model) or None."""
-    path = _session_path(session_id)
-    if not path.exists():
-        return None
-
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(data, dict):
-            return None
-        return data["messages"], data["model"]
-    except (json.JSONDecodeError, UnicodeDecodeError, KeyError, OSError):
-        # a corrupt or truncated session file shouldn't crash resume
+        saved = read_session(session_id)
+    except (ValueError, OSError):
         return None
+    return saved.messages, saved.model
 
 
-def list_sessions() -> list[dict]:
-    """List available sessions, newest first."""
-    if not SESSIONS_DIR.exists():
+def list_sessions(query: str = "", *, cwd: Path | None = None, search_content: bool = False) -> list[dict]:
+    """List up to 20 sessions matching metadata or, on request, retained text."""
+    query = query.strip().casefold()
+    if search_content and not query:
         return []
-
     sessions = []
     for f in sorted(SESSIONS_DIR.glob("*.json"), reverse=True):
+        if f.stem != _normalize_session_id(f.stem):
+            continue
         try:
-            data = json.loads(f.read_text(encoding="utf-8"))
-            if not isinstance(data, dict):
-                continue
-            # grab first user message as preview
-            preview = ""
-            for m in data.get("messages", []):
-                if m.get("role") == "user" and m.get("content"):
-                    preview = m["content"][:80]
-                    break
-            sessions.append({
-                "id": data.get("id", f.stem),
-                "model": data.get("model", "?"),
-                "saved_at": data.get("saved_at", "?"),
-                "preview": preview,
-            })
-        except (json.JSONDecodeError, UnicodeDecodeError, KeyError):
+            saved = read_session(f.stem)
+        except (ValueError, OSError):
+            continue
+        if cwd is not None and (not saved.cwd or Path(saved.cwd) != cwd):
             continue
 
-    return sessions[:20]  # cap at 20
+        if search_content:
+            if not any(query in content.casefold() for _, content in saved.retained_dialogue()):
+                continue
+            preview = next((content[:80] for role, content in saved.retained_dialogue() if role == "user"), "")
+        else:
+            preview = ""
+            for message in saved.messages:
+                content = message.get("content")
+                if message["role"] == "user" and isinstance(content, str) and content:
+                    preview = content[:80]
+                    break
+            if query and not any(query in field.casefold() for field in (f.stem, saved.model, preview)):
+                continue
+        sessions.append({
+            "id": f.stem,
+            "model": saved.model,
+            "saved_at": saved.saved_at,
+            "preview": preview,
+        })
+        if len(sessions) == 20:
+            break
+
+    return sessions

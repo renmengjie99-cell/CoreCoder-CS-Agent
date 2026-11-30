@@ -1,8 +1,10 @@
 """Interactive REPL - the user-facing terminal interface."""
 
 import argparse
+import json
 import os
 import sys
+from pathlib import Path
 
 from prompt_toolkit import prompt as pt_prompt
 from prompt_toolkit.history import FileHistory
@@ -14,11 +16,12 @@ from rich.panel import Panel
 from . import __version__
 from .agent import Agent
 from .config import Config
+from .context import ContextManager, context_usage
 from .hooks import load_hooks
 from .llm import LLM, LiteLLM
 from .mcp import load_mcp_tools
 from .permissions import DEFAULT_STORE, Permission
-from .session import list_sessions, load_session, save_session
+from .session import SavedSession, common_message_prefix, fork_session, list_sessions, read_session, save_session
 from .tools import ALL_TOOLS
 
 console = Console()
@@ -37,38 +40,168 @@ def _parse_args():
     p.add_argument("--yes", action="store_true", help="Auto-approve every tool call (for scripts and CI)")
     p.add_argument("--demo", action="store_true", help="Run the offline scripted demo (no API key needed)")
     p.add_argument("-r", "--resume", metavar="ID", help="Resume a saved session")
-    p.add_argument("--list-sessions", action="store_true", help="List saved sessions offline")
+    sessions = p.add_mutually_exclusive_group()
+    sessions.add_argument(
+        "--list-sessions",
+        nargs="?",
+        const="",
+        metavar="QUERY",
+        help="List saved sessions offline, optionally matching ID, model or preview",
+    )
+    sessions.add_argument("--inspect-session", metavar="ID", help="Check a saved session and show its metadata offline")
+    sessions.add_argument("--export-session", metavar="ID", help="Export saved dialogue as Markdown offline")
+    sessions.add_argument("--fork-session", metavar="ID", help="Create a session before a retained turn, offline")
+    sessions.add_argument("--compare-sessions", nargs=2, metavar=("LEFT", "RIGHT"), help="Compare two saved histories offline")
+    p.add_argument("--before-turn", type=int, metavar="N", help="Retained user turn to leave out (1-based, for --fork-session)")
+    p.add_argument("--json", action="store_true", help="Print JSON with --list-sessions or --inspect-session")
+    p.add_argument("--here", action="store_true", help="With --list-sessions, only show saves from this directory")
+    p.add_argument("--search-content", action="store_true", help="With --list-sessions QUERY, search retained dialogue")
+    p.add_argument("--context", action="store_true", help="With --inspect-session, estimate the saved context by component")
     p.add_argument("-v", "--version", action="version", version=f"%(prog)s {__version__}")
     args = p.parse_args()
-    if args.list_sessions and (args.demo or args.prompt is not None or args.resume is not None):
-        p.error("--list-sessions cannot be combined with --demo, --prompt or --resume")
+    if args.context and args.inspect_session is None:
+        p.error("--context requires --inspect-session")
+    if args.search_content and not (args.list_sessions or "").strip():
+        p.error("--search-content requires --list-sessions QUERY")
+    if args.json and args.list_sessions is None and args.inspect_session is None:
+        p.error("--json requires --list-sessions or --inspect-session")
+    if args.here and args.list_sessions is None:
+        p.error("--here requires --list-sessions")
+    if (args.fork_session is None) != (args.before_turn is None):
+        p.error("--fork-session and --before-turn must be used together")
+    if args.before_turn is not None and args.before_turn < 1:
+        p.error("--before-turn must be positive")
+    if args.demo or args.prompt is not None or args.resume is not None:
+        for option, active in (
+            ("--list-sessions", args.list_sessions is not None),
+            ("--inspect-session", args.inspect_session is not None),
+            ("--export-session", args.export_session is not None),
+            ("--fork-session", args.fork_session is not None),
+            ("--compare-sessions", args.compare_sessions is not None),
+        ):
+            if active:
+                p.error(f"{option} cannot be combined with --demo, --prompt or --resume")
     return args
 
 
-def _show_sessions():
-    sessions = list_sessions()
+def _show_sessions(query: str = "", *, cwd: Path | None = None, search_content: bool = False):
+    sessions = list_sessions(query, cwd=cwd, search_content=search_content)
     if not sessions:
-        console.print("[dim]No saved sessions.[/dim]")
+        if cwd is not None:
+            message = "No saved sessions match in this directory."
+        else:
+            message = "No saved sessions match." if query.strip() else "No saved sessions."
+        console.print(message, style="dim")
     for s in sessions:
         console.print(f"  {s['id']} ({s['model']}, {s['saved_at']}) {s['preview']}", markup=False)
+
+
+def _show_context(usage: dict, context: ContextManager | None = None):
+    budget = f" / {context.max_tokens:,}" if context is not None else ""
+    console.print(f"Estimated context: {usage['estimated_tokens']:,}{budget} tokens")
+    for name, tokens in usage["by_component"].items():
+        label = name.replace("_", " ").capitalize()
+        console.print(f"  {label}: {tokens:,}")
+    if usage["unestimated_content_messages"]:
+        console.print(f"Structured message bodies not estimated: {usage['unestimated_content_messages']}")
+    if context is not None:
+        trim_at, summarize_at, collapse_at = context.compaction_thresholds
+        console.print("Compaction thresholds:")
+        console.print(f"  Tool trim > {trim_at:,}\n  Summary > {summarize_at:,}\n  Hard collapse > {collapse_at:,}")
+    console.print("Message buffer estimate, not provider usage.", style="dim")
+
+
+def _require_saved_session(session_id: str) -> SavedSession:
+    try:
+        return read_session(session_id)
+    except FileNotFoundError:
+        reason = "not found"
+    except OSError:
+        reason = "could not read the session file"
+    except ValueError:
+        reason = "invalid session file"
+    err_console.print(f"Session '{session_id}': {reason}.", style="red", markup=False)
+    raise SystemExit(1)
 
 
 def main():
     args = _parse_args()
 
-    if args.list_sessions:
-        _show_sessions()
+    if args.list_sessions is not None:
+        cwd = Path.cwd() if args.here else None
+        if args.json:
+            print(json.dumps(list_sessions(args.list_sessions, cwd=cwd, search_content=args.search_content)))
+        else:
+            _show_sessions(args.list_sessions, cwd=cwd, search_content=args.search_content)
+        return
+
+    if args.inspect_session is not None:
+        saved = _require_saved_session(args.inspect_session)
+        turns = len(saved.retained_turn_starts())
+        usage = context_usage(saved.messages) if args.context else None
+        if args.json:
+            payload = {
+                "id": saved.session_id, "model": saved.model, "saved_at": saved.saved_at,
+                "stored_messages": len(saved.messages), "retained_turns": turns,
+            }
+            if usage is not None:
+                payload["context"] = usage
+            print(json.dumps(payload))
+        else:
+            console.print(
+                f"Session: {saved.session_id}\nModel: {saved.model}\nSaved: {saved.saved_at}\n"
+                f"Messages: {len(saved.messages)}\nRetained turns: {turns}",
+                markup=False,
+            )
+            if usage is not None:
+                _show_context(usage)
+        return
+
+    if args.export_session is not None:
+        saved = _require_saved_session(args.export_session)
+        sys.stdout.buffer.write(saved.to_markdown().encode("utf-8"))
+        return
+
+    if args.fork_session is not None:
+        saved = _require_saved_session(args.fork_session)
+        try:
+            sid = fork_session(saved, args.before_turn)
+        except ValueError as exc:
+            err_console.print(str(exc), style="red", markup=False)
+            raise SystemExit(1) from None
+        except OSError:
+            err_console.print("Could not create a new session file.", style="red")
+            raise SystemExit(1) from None
+        console.print(f"Forked session: {sid}", markup=False)
+        return
+
+    if args.compare_sessions is not None:
+        left, right = (_require_saved_session(sid) for sid in args.compare_sessions)
+        shared = common_message_prefix(left.messages, right.messages)
+        left_remaining = len(left.messages) - shared
+        right_remaining = len(right.messages) - shared
+        console.print(
+            f"Left: {left.session_id}\nRight: {right.session_id}\n"
+            f"Shared stored messages: {shared}\n"
+            f"Remaining messages: {left_remaining} left, {right_remaining} right",
+            markup=False,
+        )
+        if left_remaining and right_remaining:
+            console.print(f"First different stored message: {shared + 1}")
         return
 
     if args.demo:
         from .demo import run_demo
         raise SystemExit(run_demo())
 
+    saved = _require_saved_session(args.resume) if args.resume is not None else None
     config = Config.from_env()
 
-    # CLI args override env vars
+    # CLI args override the saved model and environment defaults.
     if args.model:
         config.model = args.model
+    elif saved is not None:
+        config.model = saved.model
     if args.base_url:
         config.base_url = args.base_url
     if args.api_key:
@@ -115,19 +248,9 @@ def main():
         hooks=load_hooks(),
     )
 
-    # resume saved session
-    if args.resume:
-        loaded = load_session(args.resume)
-        if loaded:
-            agent.messages, loaded_model = loaded
-            # restore the model from the saved session unless overridden by CLI
-            if not args.model:
-                agent.llm.model = loaded_model
-                config.model = loaded_model
-            console.print(f"[green]Resumed session: {args.resume} (model: {agent.llm.model})[/green]")
-        else:
-            console.print(f"[red]Session '{args.resume}' not found.[/red]")
-            sys.exit(1)
+    if saved is not None:
+        agent.messages = saved.messages
+        console.print(f"Resumed session: {saved.session_id} (model: {config.model})", style="green", markup=False)
 
     # one-shot mode
     if args.prompt:
@@ -183,6 +306,7 @@ def _run_once(agent: Agent, prompt: str):
 
 def _repl(agent: Agent, config: Config):
     """Interactive read-eval-print loop."""
+    cwd = Path.cwd()
     perm = agent.permission
     mode = "auto-approve every tool call (--yes)" if (perm and perm.allow_all) else "ask before mutating tools"
     mcp_count = sum(1 for t in agent.tools if t.name.startswith("mcp__"))
@@ -262,6 +386,9 @@ def _repl(agent: Agent, config: Config):
                 line += f"  (~${cost:.4f})"
             console.print(line)
             continue
+        if user_input == "/context":
+            _show_context(context_usage(agent.messages), agent.context)
+            continue
         if user_input == "/model" or user_input.startswith("/model "):
             new_model = user_input[7:].strip() if user_input.startswith("/model ") else ""
             if new_model:
@@ -282,7 +409,7 @@ def _repl(agent: Agent, config: Config):
                 console.print(f"[dim]Nothing to compress ({before} tokens, {len(agent.messages)} messages)[/dim]")
             continue
         if user_input == "/save":
-            sid = save_session(agent.messages, config.model)
+            sid = save_session(agent.messages, config.model, cwd=str(cwd))
             console.print(f"[green]Session saved: {sid}[/green]")
             console.print(f"Resume with: corecoder -r {sid}")
             continue
@@ -302,8 +429,8 @@ def _repl(agent: Agent, config: Config):
             if left:
                 console.print(f"[dim]{left} more checkpoint(s) on the stack.[/dim]")
             continue
-        if user_input == "/sessions":
-            _show_sessions()
+        if user_input in ("/sessions", "/sessions --here"):
+            _show_sessions(cwd=cwd if user_input == "/sessions --here" else None)
             continue
         if user_input == "/mcp" or user_input.startswith("/mcp "):
             _mcp(user_input[4:].strip())
@@ -384,12 +511,13 @@ def _show_help():
         "  /model         Show current model\n"
         "  /model <name>  Switch model mid-conversation\n"
         "  /tokens        Show token usage\n"
+        "  /context       Show the current context estimate and compaction thresholds\n"
         "  /compact       Compress conversation context\n"
         "  /diff          Show files modified this session\n"
         "  /undo          Revert the most recent file change\n"
         "  /plan          Toggle plan mode: read-only, then a plan to approve\n"
         "  /save          Save session to disk\n"
-        "  /sessions      List saved sessions\n"
+        "  /sessions      List saved sessions; /sessions --here filters by directory\n"
         "  /mcp           MCP server status; /mcp reconnect <name> revives a dead one\n"
         "  quit           Exit CoreCoder\n"
         "\n"

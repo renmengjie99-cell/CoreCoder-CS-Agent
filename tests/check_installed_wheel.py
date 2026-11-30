@@ -40,21 +40,128 @@ def main():
         env.update(HOME=work, USERPROFILE=work)
         sessions = Path(work) / ".corecoder" / "sessions"
         sessions.mkdir(parents=True)
-        (sessions / "wheel-session.json").write_text(json.dumps({
+        original = sessions / "wheel-session.json"
+        prefix = [
+            {"role": "user", "content": "saved before the restart"},
+            {"role": "assistant", "content": "first answer"},
+        ]
+        original.write_text(json.dumps({
             "id": "wheel-session",
             "model": "fixture-model",
             "saved_at": "2026-01-01 12:00:00",
-            "messages": [{"role": "user", "content": "saved before the restart"}],
+            "messages": [*prefix, {"role": "user", "content": "try another approach"}],
         }), encoding="utf-8")
+        before = original.read_bytes()
+        (sessions / "corrupt-session.json").write_text('{"model": "m", "messages": null}', encoding="utf-8")
         catalog = subprocess.run([cli, "--list-sessions"], cwd=work, env=env,
                                  capture_output=True, text=True, check=True)
         assert "wheel-session" in catalog.stdout and "saved before the restart" in " ".join(catalog.stdout.split())
+        assert "corrupt-session" not in catalog.stdout
+        filtered = subprocess.run(
+            [cli, "--list-sessions", "BEFORE THE RESTART"], cwd=work, env=env, capture_output=True, text=True, check=True, timeout=20
+        )
+        assert "wheel-session" in filtered.stdout and not filtered.stderr
+        as_json = subprocess.run(
+            [cli, "--list-sessions", "BEFORE THE RESTART", "--json"], cwd=work, env=env,
+            capture_output=True, text=True, check=True, timeout=20,
+        )
+        assert not as_json.stderr
+        assert json.loads(as_json.stdout) == [{
+            "id": "wheel-session", "model": "fixture-model", "saved_at": "2026-01-01 12:00:00",
+            "preview": "saved before the restart",
+        }]
+        assert original.read_bytes() == before
+        project = Path(work) / "project"
+        project.mkdir()
+        (sessions / "project-session.json").write_text(json.dumps({
+            "model": "fixture-model", "cwd": str(project.resolve()), "messages": [],
+        }), encoding="utf-8")
+        here_args = [cli, "--list-sessions", "--here", "--json"]
+        here = subprocess.run(here_args, cwd=project, env=env, capture_output=True, text=True, check=True, timeout=20)
+        elsewhere = subprocess.run(here_args, cwd=work, env=env, capture_output=True, text=True, check=True, timeout=20)
+        assert not here.stderr and not elsewhere.stderr
+        assert json.loads(here.stdout) == [{"id": "project-session", "model": "fixture-model", "saved_at": "?", "preview": ""}]
+        assert json.loads(elsewhere.stdout) == []
+        inspected = subprocess.run([cli, "--inspect-session", "wheel-session"], cwd=work, env=env,
+                                   capture_output=True, text=True, check=True)
+        assert "Session: wheel-session" in inspected.stdout and "Model: fixture-model" in inspected.stdout
+        assert "Messages: 3" in inspected.stdout and "Retained turns: 2" in inspected.stdout
+        assert prefix[0]["content"] not in inspected.stdout
+        inspected_json = subprocess.run(
+            [cli, "--inspect-session", original.stem, "--json"], cwd=work, env=env,
+            capture_output=True, text=True, check=True, timeout=20,
+        )
+        assert not inspected_json.stderr
+        assert json.loads(inspected_json.stdout) == {
+            "id": "wheel-session", "model": "fixture-model", "saved_at": "2026-01-01 12:00:00",
+            "stored_messages": 3, "retained_turns": 2,
+        }
+        assert original.read_bytes() == before
+        forked = subprocess.run([cli, "--fork-session", "wheel-session", "--before-turn", "2"], cwd=work, env=env,
+                                 capture_output=True, text=True, check=True, timeout=20)
+        assert forked.stdout.startswith("Forked session: ") and not forked.stderr
+        fork_id = forked.stdout.strip().removeprefix("Forked session: ")
+        assert fork_id != original.stem and original.read_bytes() == before
+        child = json.loads((sessions / f"{fork_id}.json").read_text(encoding="utf-8"))
+        assert child["id"] == fork_id and child["model"] == "fixture-model" and child["messages"] == prefix
+        fork_inspected = subprocess.run([cli, "--inspect-session", fork_id], cwd=work, env=env,
+                                        capture_output=True, text=True, check=True, timeout=20)
+        assert "Messages: 2" in fork_inspected.stdout and "Retained turns: 1" in fork_inspected.stdout
+        assert prefix[0]["content"] not in fork_inspected.stdout
+        archives = {path.name: path.read_bytes() for path in sessions.iterdir()}
+        compared = subprocess.run([cli, "--compare-sessions", original.stem, fork_id], cwd=work, env=env,
+                                  capture_output=True, text=True, check=True, timeout=20)
+        assert "Shared stored messages: 2" in compared.stdout
+        assert "Remaining messages: 1 left, 0 right" in compared.stdout
+        assert prefix[0]["content"] not in compared.stdout and not compared.stderr
+        assert {path.name: path.read_bytes() for path in sessions.iterdir()} == archives
+        transcript = sessions / "dialogue.json"
+        transcript.write_text(json.dumps({"model": "fixture-model", "messages": [
+            {"role": "user", "content": "请继续"},
+            {"role": "assistant", "content": "Visible answer", "reasoning_content": "private reasoning",
+             "tool_calls": [{"id": "fixture", "function": {"name": "synthetic", "arguments": "{}"}}]},
+            {"role": "tool", "content": "private tool output"},
+            {"role": "user", "content": [{"type": "text", "text": "private structured body"}]},
+        ]}, ensure_ascii=False), encoding="utf-8")
+        original_transcript = transcript.read_bytes()
+        exported = subprocess.run(
+            [cli, "--export-session", transcript.stem], cwd=work, env=env | {"PYTHONIOENCODING": "ascii"},
+            capture_output=True, check=True, timeout=20,
+        )
+        expected_transcript = "# Session dialogue\n\n## User\n\n请继续\n\n## Assistant\n\nVisible answer\n"
+        assert exported.stdout == expected_transcript.encode("utf-8")
+        assert not exported.stderr and transcript.read_bytes() == original_transcript
+        content_search = subprocess.run(
+            [cli, "--list-sessions", "visible ANSWER", "--search-content", "--json"],
+            cwd=work, env=env, capture_output=True, encoding="utf-8", check=True, timeout=20,
+        )
+        assert json.loads(content_search.stdout) == [
+            {"id": "dialogue", "model": "fixture-model", "saved_at": "?", "preview": "请继续"},
+        ]
+        assert not content_search.stderr and transcript.read_bytes() == original_transcript
+        context = subprocess.run(
+            [cli, "--inspect-session", transcript.stem, "--context", "--json"],
+            cwd=work, env=env, capture_output=True, encoding="utf-8", check=True, timeout=20,
+        )
+        usage = json.loads(context.stdout)["context"]
+        assert usage["unestimated_content_messages"] == 1
+        assert usage["by_component"]["tool_calls"] > 0 and usage["by_component"]["tool_results"] > 0
+        assert usage["estimated_tokens"] == sum(usage["by_component"].values())
+        assert "private" not in context.stdout and not context.stderr
+        assert transcript.read_bytes() == original_transcript
+        version = subprocess.run([cli, "--version"], cwd=work, env=env, capture_output=True, text=True, check=True)
+        assert version.stdout.strip() == f"corecoder {corecoder.__version__}"
+        invalid = subprocess.run([cli, "--resume", "corrupt-session"], cwd=work, env=env,
+                                 capture_output=True, text=True, check=False)
+        assert invalid.returncode == 1 and "invalid session file" in invalid.stderr.lower(), invalid
         # The package is already imported from site-packages; this path is only for test fixtures.
         sys.path.insert(0, str(checkout))
         import pytest
 
         result = int(pytest.main([
             "-q", "--import-mode=importlib", str(checkout / "tests/test_mcp_resources.py"),
+            str(checkout / "tests/test_session.py") + "::test_failed_save_preserves_the_last_complete_session",
+            str(checkout / "tests/test_session.py") + "::test_successful_save_replaces_the_complete_session",
             "--basetemp=" + str(Path(work) / "pytest"), "-o", "cache_dir=" + str(Path(work) / "cache"),
         ]))
         loaded = {name: Path(module.__file__).resolve() for name, module in list(sys.modules.items())
@@ -63,6 +170,12 @@ def main():
     print(json.dumps({"version": corecoder.__version__, "wheelSha256": hashlib.sha256(wheel.read_bytes()).hexdigest(),
                       "packageRoot": str(package), "matchingPythonFiles": len(sources),
                       "consoleExit": help_result.returncode, "sessionCatalogExit": catalog.returncode,
+                      "sessionFilterExit": filtered.returncode, "sessionHereExit": here.returncode,
+                      "sessionInspectExit": inspected.returncode, "sessionInspectJsonExit": inspected_json.returncode,
+                      "invalidSessionExit": invalid.returncode,
+                      "sessionForkExit": forked.returncode, "forkInspectExit": fork_inspected.returncode,
+                      "sessionCompareExit": compared.returncode, "sessionExportExit": exported.returncode,
+                      "sessionContentExit": content_search.returncode, "sessionContextExit": context.returncode,
                       "resourceTestsExit": result}, indent=2))
     raise SystemExit(result)
 
