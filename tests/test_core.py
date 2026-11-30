@@ -102,7 +102,10 @@ def test_public_api_exports():
     assert Agent is not None
     assert LLM is not None
     assert Config is not None
-    assert len(ALL_TOOLS) == 8
+    # The fork adds tools (e.g. hello); the original eight must still exist.
+    core = {"bash", "read_file", "write_file", "edit_file",
+            "glob", "grep", "todo_write", "agent"}
+    assert core <= {t.name for t in ALL_TOOLS}
 
 
 def test_config_from_env(monkeypatch):

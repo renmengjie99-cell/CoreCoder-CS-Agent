@@ -8,7 +8,10 @@ from tests.conftest import get_tool
 
 
 def test_tool_count():
-    assert len(ALL_TOOLS) == 8
+    # The fork adds tools (e.g. hello); the original eight must still exist.
+    core = {"bash", "read_file", "write_file", "edit_file",
+            "glob", "grep", "todo_write", "agent"}
+    assert core <= {t.name for t in ALL_TOOLS}
 
 
 def test_all_tools_have_valid_schema():
