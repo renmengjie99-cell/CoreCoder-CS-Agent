@@ -132,5 +132,265 @@
     },
     "description": "IPX5 防水，耳挂式佩戴，适合跑步。",
     "source": "synthetic"
+  },
+  {
+    "sku": "X11",
+    "name": "X11 降噪耳机",
+    "category": "耳机",
+    "price": 599,
+    "stock": 1,
+    "attributes": {
+      "降噪": "35dB",
+      "蓝牙": "5.3"
+    },
+    "description": "主动降噪，X11 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X12",
+    "name": "X12 运动耳机",
+    "category": "耳机",
+    "price": 199,
+    "stock": 8,
+    "attributes": {
+      "防水": "IPX5",
+      "佩戴": "耳挂式"
+    },
+    "description": "IPX5 防水，X12 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X13",
+    "name": "X13 头戴式耳机",
+    "category": "耳机",
+    "price": 749,
+    "stock": 5,
+    "attributes": {
+      "续航": "50 小时",
+      "连接": "双设备"
+    },
+    "description": "长续航，X13 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X14",
+    "name": "X14 真无线耳机",
+    "category": "耳机",
+    "price": 339,
+    "stock": 1,
+    "attributes": {
+      "充电盒": "支持",
+      "降噪": "主动降噪"
+    },
+    "description": "充电盒，X14 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X15",
+    "name": "X15 会议耳机",
+    "category": "耳机",
+    "price": 709,
+    "stock": 50,
+    "attributes": {
+      "麦克风": "双麦克风",
+      "接口": "USB-C"
+    },
+    "description": "双麦克风，X15 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X16",
+    "name": "X16 降噪耳机",
+    "category": "耳机",
+    "price": 419,
+    "stock": 20,
+    "attributes": {
+      "降噪": "35dB",
+      "蓝牙": "5.3"
+    },
+    "description": "主动降噪，X16 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X17",
+    "name": "X17 运动耳机",
+    "category": "耳机",
+    "price": 209,
+    "stock": 0,
+    "attributes": {
+      "防水": "IPX5",
+      "佩戴": "耳挂式"
+    },
+    "description": "IPX5 防水，X17 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X18",
+    "name": "X18 头戴式耳机",
+    "category": "耳机",
+    "price": 649,
+    "stock": 5,
+    "attributes": {
+      "续航": "50 小时",
+      "连接": "双设备"
+    },
+    "description": "长续航，X18 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X19",
+    "name": "X19 真无线耳机",
+    "category": "耳机",
+    "price": 369,
+    "stock": 50,
+    "attributes": {
+      "充电盒": "支持",
+      "降噪": "主动降噪"
+    },
+    "description": "充电盒，X19 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X20",
+    "name": "X20 会议耳机",
+    "category": "耳机",
+    "price": 689,
+    "stock": 0,
+    "attributes": {
+      "麦克风": "双麦克风",
+      "接口": "USB-C"
+    },
+    "description": "双麦克风，X20 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X21",
+    "name": "X21 降噪耳机",
+    "category": "耳机",
+    "price": 569,
+    "stock": 5,
+    "attributes": {
+      "降噪": "35dB",
+      "蓝牙": "5.3"
+    },
+    "description": "主动降噪，X21 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X22",
+    "name": "X22 运动耳机",
+    "category": "耳机",
+    "price": 399,
+    "stock": 50,
+    "attributes": {
+      "防水": "IPX5",
+      "佩戴": "耳挂式"
+    },
+    "description": "IPX5 防水，X22 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X23",
+    "name": "X23 头戴式耳机",
+    "category": "耳机",
+    "price": 859,
+    "stock": 5,
+    "attributes": {
+      "续航": "50 小时",
+      "连接": "双设备"
+    },
+    "description": "长续航，X23 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X24",
+    "name": "X24 真无线耳机",
+    "category": "耳机",
+    "price": 439,
+    "stock": 8,
+    "attributes": {
+      "充电盒": "支持",
+      "降噪": "主动降噪"
+    },
+    "description": "充电盒，X24 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X25",
+    "name": "X25 会议耳机",
+    "category": "耳机",
+    "price": 749,
+    "stock": 0,
+    "attributes": {
+      "麦克风": "双麦克风",
+      "接口": "USB-C"
+    },
+    "description": "双麦克风，X25 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X26",
+    "name": "X26 降噪耳机",
+    "category": "耳机",
+    "price": 639,
+    "stock": 3,
+    "attributes": {
+      "降噪": "35dB",
+      "蓝牙": "5.3"
+    },
+    "description": "主动降噪，X26 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X27",
+    "name": "X27 运动耳机",
+    "category": "耳机",
+    "price": 329,
+    "stock": 12,
+    "attributes": {
+      "防水": "IPX5",
+      "佩戴": "耳挂式"
+    },
+    "description": "IPX5 防水，X27 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X28",
+    "name": "X28 头戴式耳机",
+    "category": "耳机",
+    "price": 769,
+    "stock": 3,
+    "attributes": {
+      "续航": "50 小时",
+      "连接": "双设备"
+    },
+    "description": "长续航，X28 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X29",
+    "name": "X29 真无线耳机",
+    "category": "耳机",
+    "price": 359,
+    "stock": 12,
+    "attributes": {
+      "充电盒": "支持",
+      "降噪": "主动降噪"
+    },
+    "description": "充电盒，X29 系列。",
+    "source": "synthetic"
+  },
+  {
+    "sku": "X30",
+    "name": "X30 会议耳机",
+    "category": "耳机",
+    "price": 529,
+    "stock": 1,
+    "attributes": {
+      "麦克风": "双麦克风",
+      "接口": "USB-C"
+    },
+    "description": "双麦克风，X30 系列。",
+    "source": "synthetic"
   }
 ]

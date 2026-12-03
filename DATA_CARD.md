@@ -4,10 +4,10 @@
 
 | 数据集 | 文件 | 规模 | 用途 |
 |---|---|---:|---|
-| 商品目录 | `data/cs/products.json` | 10 SKU | 工具后端 |
-| 订单库 | `data/cs/orders.json` | 10 张 | 工具后端 |
+| 商品目录 | `data/cs/products.json` | 30 SKU | 工具后端 |
+| 订单库 | `data/cs/orders.json` | 30 张 | 工具后端 |
 | 知识库 | `data/cs/kb/*.md` | 8 份 | RAG |
-| 评测集 | `evals/scenarios.jsonl` | Day 14 建 | baseline/消融 |
+| 评测集 | `evals/scenarios.jsonl` | 40 条 dev | baseline/消融 |
 
 ## 2. 来源与许可
 
@@ -29,7 +29,10 @@
 
 ```bash
 python scripts/build_cs_data.py --seed 42
+python scripts/expand_cs_data.py --seed 42
 ```
+
+> `build_cs_data.py` 生成 10 SKU / 10 订单的基础集；`expand_cs_data.py` 扩到 30 / 30，并把所有已签收订单的 `return_deadline` 统一为“签收 + 7 天”。
 
 ## 5. 限制
 
