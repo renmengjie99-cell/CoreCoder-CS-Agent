@@ -15,3 +15,7 @@ venv/
 .DS_Store
 .pytest_cache/
 .tmp/
+
+# customer-service runtime data
+data/cs/tickets.jsonl
+data/cs/*.db
