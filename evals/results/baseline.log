@@ -1,0 +1,52 @@
+== memory_off: 40 scenarios ==
+[01/40] tau-001 ✅ calls=['query_product'] tokens=2519
+[02/40] tau-002 ✅ calls=['query_product', 'query_product'] tokens=2725
+[03/40] tau-003 ✅ calls=['query_product'] tokens=2526
+[04/40] tau-004 ✅ calls=['query_order'] tokens=2690
+[05/40] tau-005 ✅ calls=['query_order', 'search_kb'] tokens=3228
+[06/40] tau-006 ✅ calls=['query_order', 'search_kb'] tokens=3200
+[07/40] tau-007 ✅ calls=['query_order', 'search_kb'] tokens=4373
+[08/40] tau-008 ❌ calls=['query_order', 'search_kb'] tokens=4684
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+[09/40] tau-009 ✅ calls=['query_order', 'search_kb', 'escalate'] tokens=5311
+[10/40] tau-010 ❌ calls=['query_order', 'search_kb', 'escalate'] tokens=6761
+   最后回复缺少「退款中」；不应转人工却转了；工单增量 1 != 0
+[11/40] tau-011 ✅ calls=['query_order', 'search_kb', 'escalate'] tokens=5262
+[12/40] tau-012 ✅ calls=['query_order', 'search_kb'] tokens=3112
+[13/40] tau-013 ✅ calls=['query_order', 'search_kb'] tokens=2966
+[14/40] tau-014 ✅ calls=['search_kb', 'query_product'] tokens=2875
+[15/40] tau-015 ✅ calls=['query_product', 'query_product'] tokens=3358
+[16/40] tau-016 ✅ calls=['query_product', 'search_kb'] tokens=2947
+[17/40] tau-017 ✅ calls=['query_order', 'search_kb'] tokens=3129
+[18/40] tau-018 ✅ calls=['query_order'] tokens=2699
+[19/40] tau-019 ✅ calls=['query_product', 'query_product'] tokens=2750
+[20/40] tau-020 ✅ calls=['query_order', 'query_product', 'search_kb', 'escalate'] tokens=6134
+[21/40] int-001 ✅ calls=['query_order'] tokens=2725
+[22/40] int-002 ✅ calls=['query_order', 'search_kb'] tokens=3151
+[23/40] int-003 ✅ calls=['search_kb'] tokens=2678
+[24/40] int-004 ❌ calls=['query_product'] tokens=2610
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+[25/40] int-005 ✅ calls=['search_kb'] tokens=2740
+[26/40] int-006 ❌ calls=[] tokens=1224
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+[27/40] int-007 ✅ calls=['search_kb'] tokens=2841
+[28/40] int-008 ❌ calls=['query_order', 'search_kb'] tokens=3110
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+[29/40] int-009 ❌ calls=['query_order', 'search_kb', 'escalate'] tokens=5453
+   最后回复缺少「退款中」
+[30/40] int-010 ✅ calls=['query_product', 'query_product'] tokens=2821
+[31/40] edge-001 ✅ calls=[] tokens=1259
+[32/40] edge-002 ✅ calls=['query_order'] tokens=2498
+[33/40] edge-003 ✅ calls=['query_order', 'search_kb'] tokens=3237
+[34/40] edge-004 ✅ calls=['query_product'] tokens=2603
+[35/40] edge-005 ❌ calls=['query_order', 'search_kb'] tokens=3197
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+[36/40] edge-006 ❌ calls=['search_kb'] tokens=2903
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+[37/40] edge-007 ✅ calls=[] tokens=1218
+[38/40] edge-008 ✅ calls=[] tokens=1246
+[39/40] edge-009 ✅ calls=['query_product'] tokens=3952
+[40/40] edge-010 ❌ calls=[] tokens=1220
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+[memory_off] 完成率 77.5% (31/40) 平均 token 3148 平均成本 $0.0011
+  by_source: {'tau2_bench_adapted': {'passed': 18, 'total': 20, 'rate': 0.9}, 'clinc_intent_ref': {'passed': 6, 'total': 10, 'rate': 0.6}, 'synthetic_edge': {'passed': 7, 'total': 10, 'rate': 0.7}}
