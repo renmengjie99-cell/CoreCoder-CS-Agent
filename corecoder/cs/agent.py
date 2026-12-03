@@ -5,10 +5,18 @@ from .prompt import cs_system_prompt
 
 
 class CustomerAgent(Agent):
-    def __init__(self, llm, tools, memory_block: str = "", rules_path=None, **kwargs):
+    def __init__(
+        self,
+        llm,
+        tools,
+        memory_block: str = "",
+        rules_path=None,
+        customer_id: str | None = None,
+        **kwargs,
+    ):
         super().__init__(llm=llm, tools=tools, **kwargs)
         self.memory_block = memory_block
-        self._system = cs_system_prompt(self.tools, rules_path)
+        self._system = cs_system_prompt(self.tools, rules_path, customer_id)
 
     def set_memory(self, block: str) -> None:
         self.memory_block = block

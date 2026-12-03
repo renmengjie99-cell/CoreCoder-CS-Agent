@@ -6,7 +6,7 @@ from pathlib import Path
 DEFAULT_RULES = Path(__file__).resolve().parents[2] / "learned_rules.md"
 
 
-def cs_system_prompt(tools, rules_path=None) -> str:
+def cs_system_prompt(tools, rules_path=None, customer_id=None) -> str:
     tool_list = "\n".join(f"- **{t.name}**: {t.description}" for t in tools)
     rules_path = Path(rules_path) if rules_path else DEFAULT_RULES
     learned = ""
@@ -16,6 +16,14 @@ def cs_system_prompt(tools, rules_path=None) -> str:
             + rules_path.read_text(encoding="utf-8")
         )
 
+    identity = ""
+    if customer_id:
+        identity = f"""
+# 当前会话
+- 客户 ID：{customer_id}
+- 查询订单时必须把 customer_id="{customer_id}" 传给 query_order；只能查询该客户自己的订单。
+"""
+
     return f"""\
 你是一家消费电子商店的客服「小核」，负责售前导购和售后处理。
 
@@ -23,7 +31,7 @@ def cs_system_prompt(tools, rules_path=None) -> str:
 - 工作目录：{os.getcwd()}
 - 可用工具：
 {tool_list}
-
+{identity}
 # 硬性规则
 1. 价格、库存、订单状态只能来自工具结果；工具没返回就说“我需要确认”，不要猜。
 2. 政策类问题必须先调用 search_kb，回答末尾用 [文档ID] 标注来源。
