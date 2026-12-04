@@ -43,8 +43,8 @@ class LocalVectorStore:
         self.conn.commit()
         self.embedder = embedder or get_embedder()
 
-    def add_document(self, doc_id: str, title: str, text: str):
-        chunks = chunk_text(text)
+    def add_document(self, doc_id: str, title: str, text: str, size: int = 400, overlap: int = 50):
+        chunks = chunk_text(text, size=size, overlap=overlap)
         vecs = self.embedder.embed(chunks)
         for i, (chunk, vec) in enumerate(zip(chunks, vecs)):
             self.conn.execute(
