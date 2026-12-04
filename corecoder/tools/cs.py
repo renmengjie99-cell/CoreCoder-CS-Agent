@@ -134,31 +134,24 @@ class SearchKBTool(Tool):
     }
 
     def execute(self, query: str, top_k: int = 3) -> str:
-        # 临时关键词/字符重叠版；Day 17 会换成向量检索，并保留这个基线做对比。
-        kb_dir = DATA_DIR / "kb"
-        if not kb_dir.exists():
-            return "知识库不存在。请转人工，不要编造政策。"
+        from ..rag.store import get_default_store
 
-        qchars = {ch for ch in query if not ch.isspace()}
-        scored = []
-        for md in sorted(kb_dir.glob("*.md")):
-            text = md.read_text(encoding="utf-8")
-            meta, body = _front_matter(text)
-            title = meta.get("title", md.stem)
-            score = len(qchars & set(body))
-            if title:
-                score += 2 * len(qchars & set(title))
-            if score:
-                scored.append((score, md.stem, title, body))
+        min_score = float(os.getenv("CS_KB_MIN_SCORE", "0.45"))
 
-        if not scored:
+        try:
+            store = get_default_store()
+            hits = store.search_text(query, top_k=max(1, top_k))
+        except Exception as exc:
+            print(f"[search_kb] {type(exc).__name__}: {exc}", flush=True)
+            return f"知识库检索失败：{exc}。请转人工，不要编造政策。"
+
+        hits = [h for h in hits if h.get("score", 0.0) >= min_score]
+        if not hits:
             return "知识库没有相关内容。请转人工，不要编造政策。"
 
-        scored.sort(key=lambda item: (-item[0], item[1]))
-        hits = scored[: max(1, top_k)]
         return "\n\n".join(
-            f"[{doc_id}] {title}\n{body[:600]}"
-            for _, doc_id, title, body in hits
+            f"[{h['doc_id']}] {h['title']}\n{h['text'][:600]}"
+            for h in hits
         )
 
 

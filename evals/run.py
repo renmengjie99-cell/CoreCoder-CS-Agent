@@ -8,6 +8,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from corecoder.config import Config
@@ -53,10 +54,12 @@ def run_scenario(sc: dict, cfg: Config, memory_enabled: bool) -> dict:
             memory_enabled=memory_enabled,
             max_context_tokens=min(cfg.max_context_tokens, 32000),
         )
+        def on_tool(name, arguments):
+            print(f"  [tool] {name} {arguments}")
+            calls.append((name, arguments))
+    
         for turn in turns:
-            replies.append(
-                session.ask(turn, on_tool=lambda n, a: calls.append((n, a)))
-            )
+            replies.append(session.ask(turn, on_tool=on_tool))
 
     return {
         "replies": replies,
@@ -120,6 +123,9 @@ def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
         ok = not fails
         passed += int(ok)
         tokens = out["prompt_tokens"] + out["completion_tokens"]
+        last_reply = out["replies"][-1] if out["replies"] else ""
+        cited = re.findall(r"\[([a-z][a-z0-9-]*)\]", last_reply)
+        call_names = [n for n, _ in out["calls"]]
         details.append(
             {
                 "id": sc["id"],
@@ -130,8 +136,10 @@ def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
                 "fails": fails,
                 "tokens": tokens,
                 "cost": out["cost"],
-                "calls": [n for n, _ in out["calls"]],
+                "calls": call_names,
                 "replies": out["replies"],
+                "search_kb_called": "search_kb" in call_names,
+                "cited_doc_ids": cited,
             }
         )
         mark = "✅" if ok else "❌"
@@ -141,6 +149,14 @@ def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
         )
         if fails:
             print("   " + "；".join(fails))
+
+    citation_rows = [d for d in details if d["search_kb_called"]]
+    citation_hits = [d for d in citation_rows if d["cited_doc_ids"]]
+    citation = {
+        "total": len(citation_rows),
+        "cited": len(citation_hits),
+        "rate": round(len(citation_hits) / len(citation_rows), 4) if citation_rows else 0.0,
+    }
 
     n = len(scenarios)
     by_source: dict[str, list[int]] = {}
@@ -165,6 +181,7 @@ def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
                 }
                 for key, value in by_source.items()
             },
+            "citation": citation,
         },
         "details": details,
     }
@@ -219,6 +236,10 @@ def main() -> None:
             f"平均成本 ${s['avg_cost']:.4f}"
         )
         print(f"  by_source: {s['by_source']}")
+        print(
+            f"  citation: {s['citation']['cited']}/{s['citation']['total']} "
+            f"= {s['citation']['rate']:.1%}"
+        )
 
 
 if __name__ == "__main__":

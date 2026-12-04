@@ -3,6 +3,7 @@
 import json
 import os
 import sqlite3
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -73,11 +74,12 @@ class LocalVectorStore:
         ]
 
 
-_store = None
+_thread_local = threading.local()
 
 
 def get_default_store() -> LocalVectorStore:
-    global _store
-    if _store is None:
-        _store = LocalVectorStore()
-    return _store
+    store = getattr(_thread_local, "store", None)
+    if store is None:
+        store = LocalVectorStore()
+        _thread_local.store = store
+    return store
