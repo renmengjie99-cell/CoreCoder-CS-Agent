@@ -32,7 +32,13 @@ def main() -> None:
         text = md.read_text(encoding="utf-8")
         meta, body = parse_front_matter(text)
         title = meta.get("title") or md.stem
-        n = store.add_document(md.stem, title, body)
+        n = store.add_document(
+            md.stem,
+            title,
+            body,
+            source=meta.get("source", ""),
+            effective_date=meta.get("effective_date", ""),
+        )
         print(f"{md.stem}: {n} chunks")
         total += n
 

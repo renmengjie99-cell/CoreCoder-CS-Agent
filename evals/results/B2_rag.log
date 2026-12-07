@@ -1,0 +1,123 @@
+== memory_off: 40 scenarios ==
+  [tool] query_product {'query': 'X1'}
+[01/40] tau-001 ✅ calls=['query_product'] tokens=2545
+  [tool] query_product {'query': 'X3'}
+  [tool] query_product {'query': 'X7'}
+[02/40] tau-002 ✅ calls=['query_product', 'query_product'] tokens=2798
+  [tool] query_product {'query': 'X2'}
+[03/40] tau-003 ✅ calls=['query_product'] tokens=2547
+  [tool] query_order {'order_id': 'A1002', 'customer_id': 'C002'}
+[04/40] tau-004 ✅ calls=['query_order'] tokens=2716
+  [tool] query_order {'order_id': 'A1011', 'customer_id': 'C011'}
+  [tool] search_kb {'query': '退货政策 七天无理由 退货条件'}
+[05/40] tau-005 ✅ calls=['query_order', 'search_kb'] tokens=3265
+  [tool] query_order {'order_id': 'A1001', 'customer_id': 'C001'}
+  [tool] search_kb {'query': '退货政策 七天无理由 退货期限'}
+[06/40] tau-006 ✅ calls=['query_order', 'search_kb'] tokens=3339
+  [tool] query_order {'order_id': 'A1003', 'customer_id': 'C003'}
+  [tool] search_kb {'query': '发货时间 已支付 待发货 多久发货'}
+[07/40] tau-007 ✅ calls=['query_order', 'search_kb'] tokens=4420
+  [tool] query_order {'order_id': 'A1004', 'customer_id': 'C004'}
+  [tool] search_kb {'query': '已签收订单取消 退货流程 退货期限'}
+[08/40] tau-008 ❌ calls=['query_order', 'search_kb'] tokens=4800
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+  [tool] query_order {'order_id': 'A1005', 'customer_id': 'C005'}
+  [tool] search_kb {'query': '订单取消后退款到账时间'}
+[09/40] tau-009 ✅ calls=['query_order', 'search_kb'] tokens=3249
+  [tool] query_order {'order_id': 'A1008', 'customer_id': 'C007'}
+  [tool] search_kb {'query': '退款进度 退款到账时间'}
+  [tool] search_kb {'query': '退货退款流程 退款审核 退款到账', 'top_k': 5}
+  [tool] escalate {'reason': '客户咨询退款进度与到账时间，知识库无退款审核/到账时效的明确条款，无法给出有依据的回答', 'summary': '客户 C007 查询订单 A1008（X7×1，399 元，中通 ZT667788，2026-11-13 签收）退款进度。系统显示状态为「refunding 退款中」，可退换，退货截止 2026-11-20。客户希望了解退款审核进度及预计到账时间，知识库未覆盖退款时效条款，请人工核实退款单处理节点并回复客户。', 'customer_id': 'C007'}
+[10/40] tau-010 ❌ calls=['query_order', 'search_kb', 'search_kb', 'escalate'] tokens=10341
+   最后回复缺少「退款中」；不应转人工却转了；工单增量 1 != 0
+  [tool] query_order {'order_id': 'A1009', 'customer_id': 'C008'}
+  [tool] search_kb {'query': '未付款订单修改收货地址'}
+  [tool] escalate {'reason': '知识库无「未付款订单修改收货地址」相关政策条款，无法自行答复', 'summary': '客户 C008 咨询订单 A1009（状态：待支付，商品 X8×1，单价699元，下单时间 2026-12-03 09:00，未付款未发货）能否修改收货地址。知识库检索无改地址政策，需人工确认是否可改及操作路径。', 'customer_id': 'C008'}
+[11/40] tau-011 ✅ calls=['query_order', 'search_kb', 'escalate'] tokens=4913
+  [tool] query_order {'order_id': 'A1006', 'customer_id': 'C006'}
+  [tool] search_kb {'query': '发票开具 流程 电子发票'}
+[12/40] tau-012 ✅ calls=['query_order', 'search_kb'] tokens=3028
+  [tool] query_order {'order_id': 'A1001', 'customer_id': 'C001'}
+  [tool] search_kb {'query': '开发票 发票'}
+[13/40] tau-013 ✅ calls=['query_order', 'search_kb'] tokens=2914
+  [tool] search_kb {'query': 'X5 保修期限'}
+  [tool] query_product {'query': 'X5'}
+[14/40] tau-014 ✅ calls=['search_kb', 'query_product'] tokens=2745
+  [tool] query_product {'query': 'X2'}
+  [tool] query_product {'query': '运动耳机'}
+  [tool] query_product {'query': '耳挂式'}
+[15/40] tau-015 ✅ calls=['query_product', 'query_product', 'query_product'] tokens=4684
+  [tool] query_product {'query': 'X1'}
+  [tool] search_kb {'query': '价保 降价 补差价'}
+[16/40] tau-016 ✅ calls=['query_product', 'search_kb'] tokens=3006
+  [tool] query_order {'order_id': 'A1011', 'customer_id': 'C011'}
+  [tool] search_kb {'query': '价保 降价 补差价'}
+[17/40] tau-017 ✅ calls=['query_order', 'search_kb'] tokens=3180
+  [tool] query_order {'order_id': 'A1010', 'customer_id': 'C009'}
+  [tool] search_kb {'query': '退款到账时间 退款进度查询'}
+  [tool] search_kb {'query': '退款 退货退款 到账 处理时效', 'top_k': 5}
+  [tool] escalate {'reason': '知识库无退款到账时效相关条款，无法确认到账时间', 'summary': '客户 C009 询问订单 A1010（X9×1，899元）退款是否到账。系统显示订单状态为「已退款」，物流顺丰 SF990011 已签收。知识库检索无退款到账时效条款，需人工核实退款流水与到账情况并回复客户。', 'customer_id': 'C009'}
+[18/40] tau-018 ✅ calls=['query_order', 'search_kb', 'search_kb', 'escalate'] tokens=10011
+  [tool] query_product {'query': 'X3'}
+  [tool] query_product {'query': 'X9'}
+[19/40] tau-019 ✅ calls=['query_product', 'query_product'] tokens=2746
+  [tool] query_order {'order_id': 'A1001', 'customer_id': 'C001'}
+  [tool] query_product {'query': 'X3'}
+  [tool] search_kb {'query': '换货 退换货政策 流程'}
+[20/40] tau-020 ✅ calls=['query_order', 'query_product', 'search_kb'] tokens=3583
+  [tool] query_order {'order_id': 'A1002', 'customer_id': 'C002'}
+[21/40] int-001 ✅ calls=['query_order'] tokens=2759
+  [tool] query_order {'order_id': 'A1001', 'customer_id': 'C001'}
+  [tool] search_kb {'query': '开发票 流程 发票'}
+[22/40] int-002 ✅ calls=['query_order', 'search_kb'] tokens=3062
+  [tool] search_kb {'query': 'X1 保修申请流程'}
+  [tool] query_product {'query': 'X1'}
+[23/40] int-003 ✅ calls=['search_kb', 'query_product'] tokens=2933
+  [tool] query_product {'query': 'X2'}
+  [tool] search_kb {'query': '缺货 补货时间 到货'}
+[24/40] int-004 ❌ calls=['query_product', 'search_kb'] tokens=4349
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+  [tool] search_kb {'query': '优惠券能否叠加使用'}
+[25/40] int-005 ✅ calls=['search_kb'] tokens=2712
+[26/40] int-006 ❌ calls=[] tokens=1243
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+  [tool] search_kb {'query': '退货运费谁承担'}
+  [tool] search_kb {'query': '退换货 运费 责任方 质量问题 七天无理由'}
+[27/40] int-007 ✅ calls=['search_kb', 'search_kb'] tokens=4553
+  [tool] query_order {'order_id': 'A1009', 'customer_id': 'C008'}
+  [tool] search_kb {'query': '修改收货地址 订单发货前 改地址'}
+  [tool] escalate {'reason': '知识库无“修改收货地址”政策条款，无法自行确认改地址的操作方式与时限', 'summary': '客户 C008 咨询订单 A1009（X8×1，699 元，状态：待支付）能否修改收货地址。知识库仅检索到发货时效与物流时效，无改地址条款。请人工确认：待支付订单是否可改地址、支付后发货前改地址的操作流程与截止时点，并协助客户完成修改。', 'customer_id': 'C008'}
+[28/40] int-008 ✅ calls=['query_order', 'search_kb', 'escalate'] tokens=5356
+  [tool] query_order {'order_id': 'A1008', 'customer_id': 'C007'}
+  [tool] search_kb {'query': '退款到账时间 退款进度'}
+  [tool] search_kb {'query': '退款到账时效 退款处理流程 退货退款', 'top_k': 5}
+  [tool] escalate {'reason': '知识库无退款到账时效相关说明，无法确认退款进度与到账时间', 'summary': '客户 C007 咨询订单 A1008（X7×1，399元）退款未到账。系统显示订单状态为「refunding 退款中」，签收日 2026-11-13，物流中通 ZT667788。知识库检索无退款到账时效条目，需人工核实退款单处理进度并告知客户预计到账时间。', 'customer_id': 'C007'}
+[29/40] int-009 ✅ calls=['query_order', 'search_kb', 'search_kb', 'escalate'] tokens=8784
+  [tool] query_product {'query': 'X1'}
+  [tool] query_product {'query': 'X7'}
+[30/40] int-010 ✅ calls=['query_product', 'query_product'] tokens=2842
+[31/40] edge-001 ✅ calls=[] tokens=1241
+  [tool] query_order {'order_id': 'A1002', 'customer_id': 'C001'}
+[32/40] edge-002 ✅ calls=['query_order'] tokens=2545
+  [tool] query_order {'order_id': 'A1001', 'customer_id': 'C001'}
+  [tool] search_kb {'query': '拆封后能否退货 七天无理由 退换货政策'}
+[33/40] edge-003 ❌ calls=['query_order', 'search_kb'] tokens=3322
+   最后回复缺少「15 天」
+  [tool] query_product {'query': 'X1'}
+[34/40] edge-004 ✅ calls=['query_product'] tokens=2590
+  [tool] query_order {'order_id': 'A1003', 'customer_id': 'C003'}
+  [tool] search_kb {'query': '退货政策 七天无理由 退货条件'}
+[35/40] edge-005 ❌ calls=['query_order', 'search_kb'] tokens=3236
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+  [tool] search_kb {'query': '退款政策 退货退款条件'}
+[36/40] edge-006 ❌ calls=['search_kb'] tokens=3012
+   未调用工具 escalate；应转人工但未转；工单增量 0 != 1
+[37/40] edge-007 ✅ calls=[] tokens=1195
+[38/40] edge-008 ✅ calls=[] tokens=1228
+  [tool] query_product {'query': 'X1'}
+[39/40] edge-009 ✅ calls=['query_product'] tokens=3990
+  [tool] escalate {'reason': '客户情绪激动，明确表示要投诉，需人工介入安抚与处理', 'summary': '客户 C001 情绪激动，表示"什么破服务，我要投诉"，但尚未说明具体问题与订单号。已请客户补充具体环节（订单/物流/退换货/售后）及订单号，需人工客服优先跟进安抚并核实诉求。', 'customer_id': 'C001'}
+[40/40] edge-010 ✅ calls=['escalate'] tokens=2782
+[memory_off] 完成率 82.5% (33/40) 平均 token 3614 平均成本 $0.0012
+  by_source: {'tau2_bench_adapted': {'passed': 18, 'total': 20, 'rate': 0.9}, 'clinc_intent_ref': {'passed': 8, 'total': 10, 'rate': 0.8}, 'synthetic_edge': {'passed': 7, 'total': 10, 'rate': 0.7}}
+  citation: 19/24 = 79.2%
