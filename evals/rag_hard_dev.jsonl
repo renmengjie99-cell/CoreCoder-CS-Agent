@@ -1,0 +1,15 @@
+{"id":"hard-001","split":"dev","type":"paraphrase","query":"买回来一周不到，不想要了能退吗？","expected_doc_ids":["return-policy"],"answerable":true}
+{"id":"hard-002","split":"dev","type":"paraphrase","query":"包裹一直没动静，能不能催一下？","expected_doc_ids":["shipping"],"answerable":true}
+{"id":"hard-003","split":"dev","type":"paraphrase","query":"耳机用了一年多突然坏了，还能免费修吗？","expected_doc_ids":["warranty"],"answerable":true}
+{"id":"hard-004","split":"dev","type":"paraphrase","query":"公司采购报销要开专票，怎么操作？","expected_doc_ids":["invoice"],"answerable":true}
+{"id":"hard-005","split":"dev","type":"paraphrase","query":"刚下单就降价了，差价能退吗？","expected_doc_ids":["price-protection"],"answerable":true}
+{"id":"hard-006","split":"dev","type":"multi_hop","query":"耳机拆封用了几天，现在降价了，能退货再价保吗？","expected_doc_ids":["return-policy","price-protection"],"answerable":true}
+{"id":"hard-007","split":"dev","type":"multi_hop","query":"保修期内寄回维修，运费谁承担？","expected_doc_ids":["warranty","shipping"],"answerable":true}
+{"id":"hard-008","split":"dev","type":"multi_hop","query":"公司买的耳机开了专票，后面坏了还能保修吗？","expected_doc_ids":["invoice","warranty"],"answerable":true}
+{"id":"hard-009","split":"dev","type":"multi_hop","query":"用优惠券买的耳机退货后，券会退回来吗？","expected_doc_ids":["return-policy","coupon-membership"],"answerable":true}
+{"id":"hard-010","split":"dev","type":"distractor","query":"退货的运费和发货的运费怎么算？","expected_doc_ids":["shipping"],"answerable":true}
+{"id":"hard-011","split":"dev","type":"multi_hop","query":"价保的 7 天和退货的 7 天是一回事吗？","expected_doc_ids":["price-protection","return-policy"],"answerable":true}
+{"id":"hard-012","split":"dev","type":"distractor","query":"会员日折扣和优惠券能一起用吗？","expected_doc_ids":["coupon-membership"],"answerable":true}
+{"id":"hard-013","split":"dev","type":"unanswerable","query":"支持花呗分期吗？","expected_doc_ids":[],"answerable":false}
+{"id":"hard-014","split":"dev","type":"unanswerable","query":"耳机能以旧换新吗？","expected_doc_ids":[],"answerable":false}
+{"id":"hard-015","split":"dev","type":"freshness","query":"2026 年 12 月的退货政策还是 7 天吗？","expected_doc_ids":["return-policy"],"answerable":true}

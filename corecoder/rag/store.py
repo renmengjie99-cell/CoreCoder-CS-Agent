@@ -37,20 +37,39 @@ class LocalVectorStore:
                 title TEXT,
                 text TEXT,
                 embedding TEXT,
+                source TEXT,
+                effective_date TEXT,
                 PRIMARY KEY (doc_id, chunk_idx)
             )
             """
         )
+        cols = {row["name"] for row in self.conn.execute("PRAGMA table_info(chunks)")}
+        for name in ("source", "effective_date"):
+            if name not in cols:
+                self.conn.execute(f"ALTER TABLE chunks ADD COLUMN {name} TEXT")
         self.conn.commit()
         self.embedder = embedder or get_embedder()
 
-    def add_document(self, doc_id: str, title: str, text: str, size: int = 400, overlap: int = 50):
+    def add_document(
+        self,
+        doc_id: str,
+        title: str,
+        text: str,
+        size: int = 400,
+        overlap: int = 50,
+        source: str = "",
+        effective_date: str = "",
+    ):
         chunks = chunk_text(text, size=size, overlap=overlap)
         vecs = self.embedder.embed(chunks)
         for i, (chunk, vec) in enumerate(zip(chunks, vecs)):
             self.conn.execute(
-                "INSERT OR REPLACE INTO chunks VALUES (?,?,?,?,?)",
-                (doc_id, i, title, chunk, json.dumps(vec)),
+                """
+                INSERT OR REPLACE INTO chunks
+                (doc_id, chunk_idx, title, text, embedding, source, effective_date)
+                VALUES (?,?,?,?,?,?,?)
+                """,
+                (doc_id, i, title, chunk, json.dumps(vec), source, effective_date),
             )
         self.conn.commit()
         return len(chunks)
@@ -65,10 +84,13 @@ class LocalVectorStore:
         scored.sort(key=lambda x: x[0], reverse=True)
         return [
             {
+                "chunk_id": f"KB#{r['doc_id']}-{r['chunk_idx']}",
                 "doc_id": r["doc_id"],
                 "title": r["title"],
                 "text": r["text"],
                 "score": s,
+                "source": r["source"] or "",
+                "effective_date": r["effective_date"] or "",
             }
             for s, r in scored[:top_k]
         ]

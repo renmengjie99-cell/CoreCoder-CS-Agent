@@ -33,6 +33,36 @@ def _front_matter(text: str) -> tuple[dict, str]:
     return meta, parts[2].lstrip("\n")
 
 
+def _keyword_hits(query: str, top_k: int) -> list[dict]:
+    kb_dir = DATA_DIR / "kb"
+    if not kb_dir.exists():
+        return []
+
+    qchars = {ch for ch in query if not ch.isspace()}
+    scored = []
+    for md in sorted(kb_dir.glob("*.md")):
+        text = md.read_text(encoding="utf-8")
+        meta, body = _front_matter(text)
+        title = meta.get("title", md.stem)
+        score = len(qchars & set(body))
+        if title:
+            score += 2 * len(qchars & set(title))
+        if score:
+            scored.append((score, md.stem, title, body, meta))
+
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    return [
+        {
+            "chunk_id": f"KB#{doc_id}-0",
+            "text": body[:600],
+            "score": score,
+            "source": meta.get("source", ""),
+            "effective_date": meta.get("effective_date", ""),
+        }
+        for score, doc_id, title, body, meta in scored[:top_k]
+    ]
+
+
 class QueryProductTool(Tool):
     name = "query_product"
     description = (
@@ -134,6 +164,13 @@ class SearchKBTool(Tool):
     }
 
     def execute(self, query: str, top_k: int = 3) -> str:
+        backend = os.getenv("CS_KB_BACKEND", "vector").lower()
+        if backend == "keyword":
+            hits = _keyword_hits(query, max(1, top_k))
+            if not hits:
+                return "知识库没有相关内容。请转人工，不要编造政策。"
+            return json.dumps(hits, ensure_ascii=False)
+
         from ..rag.store import get_default_store
 
         min_score = float(os.getenv("CS_KB_MIN_SCORE", "0.45"))
@@ -149,10 +186,17 @@ class SearchKBTool(Tool):
         if not hits:
             return "知识库没有相关内容。请转人工，不要编造政策。"
 
-        return "\n\n".join(
-            f"[{h['doc_id']}] {h['title']}\n{h['text'][:600]}"
+        payload = [
+            {
+                "chunk_id": h["chunk_id"],
+                "text": h["text"][:600],
+                "score": round(h["score"], 4),
+                "source": h.get("source", ""),
+                "effective_date": h.get("effective_date", ""),
+            }
             for h in hits
-        )
+        ]
+        return json.dumps(payload, ensure_ascii=False)
 
 
 class EscalateTool(Tool):

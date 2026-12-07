@@ -6,9 +6,13 @@
 """
 
 import argparse
+import datetime
 import hashlib
 import json
+import math
+import os
 import re
+import subprocess
 from pathlib import Path
 
 from corecoder.config import Config
@@ -18,6 +22,16 @@ from corecoder.permissions import Permission
 from corecoder.tools.cs import CS_TOOLS
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "cs"
+
+
+def wilson_ci(success: int, n: int, z: float = 1.96) -> list[float]:
+    if n == 0:
+        return [0.0, 0.0]
+    p = success / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    margin = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return [round(max(0.0, center - margin), 4), round(min(1.0, center + margin), 4)]
 
 
 def make_llm(cfg: Config) -> LLM:
@@ -124,7 +138,7 @@ def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
         passed += int(ok)
         tokens = out["prompt_tokens"] + out["completion_tokens"]
         last_reply = out["replies"][-1] if out["replies"] else ""
-        cited = re.findall(r"\[([a-z][a-z0-9-]*)\]", last_reply)
+        cited = re.findall(r"\[(KB#[A-Za-z0-9._-]+)\]", last_reply)
         call_names = [n for n, _ in out["calls"]]
         details.append(
             {
@@ -195,15 +209,25 @@ def main() -> None:
     ap.add_argument("--out", default="evals/results/latest.json")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--ids", default="")
+    ap.add_argument("--kb-backend", choices=["keyword", "vector"], default="vector")
+    ap.add_argument("--baseline-id", default="adhoc")
+    ap.add_argument("--baseline-name", default="tools_prompt")
+    ap.add_argument("--benchmark-version", default="cs-bench-v1.0")
+    ap.add_argument("--prompt-version", default="cs-v1")
+    ap.add_argument("--tools-version", default="cs-tools-v1")
     args = ap.parse_args()
+
+    os.environ["CS_KB_BACKEND"] = args.kb_backend
 
     cfg = Config.from_env()
     if not cfg.api_key:
         raise SystemExit("缺少 API key：请在仓库根目录 .env 中配置")
 
+    scenarios_text = Path(args.set).read_text(encoding="utf-8")
+    scenarios_sha256 = hashlib.sha256(scenarios_text.encode("utf-8")).hexdigest()
     scenarios = [
         json.loads(line)
-        for line in Path(args.set).read_text(encoding="utf-8").splitlines()
+        for line in scenarios_text.splitlines()
         if line.strip()
     ]
     if args.split:
@@ -224,9 +248,42 @@ def main() -> None:
         print(f"== memory_off: {len(scenarios)} scenarios ==")
         report["memory_off"] = evaluate(scenarios, cfg, False)
 
+    primary = report.get("memory_off") or next(iter(report.values()))
+    summary = primary["summary"]
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except Exception:
+        commit = "unknown"
+
+    meta = {
+        "baseline_id": args.baseline_id,
+        "name": args.baseline_name,
+        "commit": commit,
+        "model": cfg.model,
+        "temperature": 0,
+        "max_context": 32000,
+        "prompt_version": args.prompt_version,
+        "tools_version": args.tools_version,
+        "benchmark_version": args.benchmark_version,
+        "scenarios_sha256": scenarios_sha256,
+        "date": datetime.date.today().isoformat(),
+        "kb_backend": args.kb_backend,
+        "metrics": {
+            "success": summary["completion_rate"],
+            "n": summary["total"],
+            "ci95": wilson_ci(summary["passed"], summary["total"]),
+            "citation_rate": summary["citation"]["rate"],
+        },
+    }
+    payload = {"meta": meta, **report}
+
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
     for key, res in report.items():
         s = res["summary"]
