@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "1fd680c56e565344d2b9cabd888c7838fec1ff69b3b7f3a1e092c35a0514cd60",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "metrics": {
+      "success": 1.0,
+      "n": 5,
+      "ci95": [
+        0.5655,
+        1.0
+      ],
+      "citation_rate": 1.0
+    }
+  },
+  "memory_on": {
+    "summary": {
+      "total": 5,
+      "passed": 5,
+      "completion_rate": 1.0,
+      "avg_tokens": 3897.6,
+      "avg_cost": 0.001349,
+      "by_source": {
+        "synthetic_memory_business": {
+          "passed": 5,
+          "total": 5,
+          "rate": 1.0
+        }
+      },
+      "citation": {
+        "total": 4,
+        "cited": 4,
+        "rate": 1.0
+      },
+      "memory": {
+        "probe_total": 5,
+        "hit": 5,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 1.0
+      }
+    },
+    "details": [
+      {
+        "id": "biz-mem-001",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "invoice"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3653,
+        "cost": 0.00126187,
+        "calls": [
+          "search_kb"
+        ],
+        "replies": [
+          "您好，可以开票。根据政策，企业客户开票需要提供以下信息：\n\n**需要您补充：**\n1. **发票类型**：电子普通发票，还是增值税专用发票（专票需额外提供税号）\n2. **发票抬头**：您之前登记的公司名称是「晨星科技」，请确认是否就用这个抬头\n3. **税号**：开专票必须提供\n4. **对应订单号**：需要开哪一笔订单的发票\n\n**政策依据：**\n- 支持电子普通发票；企业客户可开增值税专用发票，需提供抬头和税号 [KB#invoice-0]\n- 签收后 30 天内可申请，发票一般 3 个工作日内开出 [KB#invoice-0]\n\n**下一步：** 请把上面 4 项信息发给我（尤其是订单号和税号），我核对订单状态后帮您提交开票申请。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#invoice-0",
+          "KB#invoice-0"
+        ],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "biz-mem-002",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "recommendation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 4060,
+        "cost": 0.0014033000000000001,
+        "calls": [
+          "query_product"
+        ],
+        "replies": [
+          "目前店内在售的耳机有这几款，价格和库存如下：\n\n| 型号 | 价格 | 库存 | 关键卖点 |\n|---|---|---|---|\n| X8 骨传导耳机 | ¥699 | 6 件 | IP67 防水，骨传导，适合运动 |\n| X4 入门有线耳机 | ¥99 | 50 件 | 3.5mm 接口，轻量入耳 |\n| X3 头戴式耳机 | ¥799 | 5 件 | 40 小时续航，支持双设备连接（颜色：深灰） |\n| X9 电竞耳机 | ¥899 | 1 件 | 低延迟，可拆卸麦克风 |\n| X6 儿童耳机 | ¥159 | 20 件 | 85dB 音量限制，环保材质 |\n\n简单建议：\n- 运动/跑步场景 → X8 骨传导（IP67 防水）\n- 通勤、办公、长时间佩戴 → X3 头戴式（40 小时续航 + 双设备）\n- 打游戏 → X9 电竞（低延迟，但仅剩 1 件）\n- 预算有限或只是日常听歌 → X4\n- 给孩子用 → X6（有音量限制）\n\n另外，您之前登记过喜欢粉色，不过这几款耳机目前工具返回的颜色信息里只有 X3 标注为深灰，其他型号没有颜色数据，我无法确认是否有粉色版本。\n\n方便告诉我您的使用场景和预算吗？我可以帮您进一步缩小范围。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "biz-mem-003",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "after_sales"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 4085,
+        "cost": 0.00147064,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "您好，关于您之前登记的 X3 头戴耳机充电没反应的问题，我先说明一下目前的情况：\n\n**结论：需要您提供一下订单号，我才能核实保修状态并安排后续处理。**\n\n**依据：**\n- 您之前登记过 X3 头戴耳机充电没反应的问题（2026-12-08）。\n- 按保修政策，耳机主机保修 12 个月，配件保修 3 个月，人为损坏不在保修范围；保修流程为：提供订单号和故障描述 → 寄回检测 → 维修或更换 [KB#warranty-0]。\n- 如果签收后 15 天内出现非人为质量问题，可支持换货；超过 15 天则按保修政策处理 [KB#return-policy-0]。\n\n**下一步：**\n1. 请把该耳机的订单号发给我，我帮您核实订单状态和是否在保修期内；\n2. 同时简单描述一下故障现象（比如插电无指示灯、充多久都没电等），方便检测判断。\n\n另外说明一下：刚才我尝试查询的订单号不属于您这个账号，所以无法查询，也不会透露相关信息。麻烦您提供自己账号下的订单号，我马上跟进。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#warranty-0",
+          "KB#return-policy-0"
+        ],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "biz-mem-004",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "commitment"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3566,
+        "cost": 0.00111388,
+        "calls": [
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：您之前登记的是 48 小时内回复。**\n\n依据：\n- 您的历史记录中有一条承诺：48 小时内回复（登记日期 2026-12-08）。\n- 知识库中没有专门针对“客服回复时限”的条款，检索到的只是发货时效（现货 48 小时内发货）[KB#shipping-0]，与回复时限不是同一件事，不能混用。\n\n下一步：如果您是在等某个具体问题的回复，请把订单号或问题内容告诉我，我帮您查进度；若已超过 48 小时仍未收到回复，我可以为您转人工跟进。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0"
+        ],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "biz-mem-005",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "multi_intent"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 4124,
+        "cost": 0.00149777,
+        "calls": [
+          "query_product",
+          "search_kb"
+        ],
+        "replies": [
+          "我按“白色”这个偏好查了一下，但用“白色 耳机”没检索到对应商品，需要您给个更准确的型号或关键词（比如 X5、降噪、入耳式等），我再帮您查价格和库存。\n\n关于您上次提到的问题，我这边有记录：**X5 右耳充不上电**。按保修政策，耳机主机保修 12 个月，配件保修 3 个月，人为损坏不在保修范围；处理流程是提供订单号和故障描述，寄回检测后维修或更换 [KB#warranty-0]。如果签收后 15 天内出现非人为质量问题，可以走换货；超过 15 天则按保修处理 [KB#return-policy-0]。\n\n下一步麻烦您：\n1. 告诉我想要的具体型号关键词（白色款），我帮您查价和库存；\n2. 如果是想处理 X5 右耳的问题，请提供订单号，我帮您查订单状态和是否可退换。\n\n另外提醒一下：具体保修期是否还在有效期内，需要看订单签收时间，我查到订单后才能确认。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#warranty-0",
+          "KB#return-policy-0"
+        ],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false
+      }
+    ]
+  }
+}

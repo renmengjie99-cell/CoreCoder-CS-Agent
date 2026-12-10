@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-09T09:50:19+00:00",
+  "purpose": "public intent/tool suite; not yet a model result",
+  "variant": "full",
+  "limit_per_source_split": "full",
+  "files": {
+    "intent": {
+      "path": "evals\\public_suite\\scenarios_public_intent_full.jsonl",
+      "sha256": "97487a03f50525cd7ed67734912a115df1d803c416ec8701d2ae8860c34a1526",
+      "count": 13607
+    },
+    "tool": {
+      "path": "evals\\public_suite\\scenarios_public_tool_full.jsonl",
+      "sha256": "b6566c0453fe690a47c6256199faf2a344ba94409eb11cc994fba15e5e26419b",
+      "count": 112
+    }
+  },
+  "counts": {
+    "intent_by_source": {
+      "clinc150": 8600,
+      "massive_zh": 5007
+    },
+    "intent_by_split": {
+      "public-dev": 5133,
+      "public-test": 8474
+    },
+    "intent_by_language": {
+      "en": 8600,
+      "zh-CN": 5007
+    },
+    "tool_by_split": {
+      "public-dev": 72,
+      "public-test": 40
+    },
+    "tool_by_language": {
+      "en": 112
+    },
+    "tool_skipped_no_actions": 2
+  },
+  "licenses": {
+    "clinc150": "CC-BY-3.0",
+    "massive_zh": "CC-BY-4.0",
+    "tau2_bench_retail": "MIT"
+  },
+  "rag_suite": "pending: DuReader/public regulations not converted",
+  "notes": [
+    "public-test is frozen and must not be used for prompt tuning.",
+    "English data proves capability, not Chinese customer-service quality.",
+    "tau2 tool tasks are not yet mapped to our CS tools.",
+    "This step does not run the Agent."
+  ]
+}

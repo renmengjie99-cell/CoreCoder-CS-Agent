@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-09T09:50:25+00:00",
+  "suite": "evals\\public_suite\\scenarios_public_tool.jsonl",
+  "manifest": "public_data\\manifests\\public_suite.json",
+  "status": "pass",
+  "total": 112,
+  "by_source": {
+    "tau2_bench_retail": 112
+  },
+  "by_language": {
+    "en": 112
+  },
+  "by_category": {
+    "tool_task": 112
+  },
+  "labels": {
+    "tau2_bench_retail": {
+      "expected_intent_nonempty": 0,
+      "expected_actions_nonempty": 112
+    }
+  },
+  "manifest_files": {
+    "intent": "4c009a9a488e10c204f2f625f8fe15fa4c4c8ad58e9fb339dba770b6fed5129b",
+    "tool": "b6566c0453fe690a47c6256199faf2a344ba94409eb11cc994fba15e5e26419b"
+  },
+  "raw_files": {
+    "intent": {
+      "path": "D:\\work\\CoreCoder-CS-Agent\\evals\\public_suite\\scenarios_public_intent.jsonl",
+      "sha256_ok": true,
+      "parsed": "jsonl_ok:800"
+    },
+    "tool": {
+      "path": "D:\\work\\CoreCoder-CS-Agent\\evals\\public_suite\\scenarios_public_tool.jsonl",
+      "sha256_ok": true,
+      "parsed": "jsonl_ok:112"
+    }
+  },
+  "errors": [],
+  "notes": [
+    "This is a data-plumbing smoke, not a model benchmark.",
+    "English data proves capability only, not Chinese customer-service quality.",
+    "JDDC / real customer-service dialogue is not included."
+  ]
+}

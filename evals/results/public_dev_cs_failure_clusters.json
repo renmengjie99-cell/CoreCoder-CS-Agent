@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T03:42:38+00:00",
+    "taxonomy_version": "v1",
+    "min_support": 2,
+    "results": [
+      "evals\\results\\public\\public_dev_cs_baseline_v3.json"
+    ],
+    "scenarios": "evals\\public_dev_cs_scenarios.jsonl",
+    "note": "Only dev/public-dev should be mined. Held-out is validation only."
+  },
+  "summary": {
+    "total_failures": 3,
+    "clusters": 2,
+    "actionable_clusters": 1,
+    "diagnostic_only_clusters": 1
+  },
+  "clusters": [
+    {
+      "cluster_id": "cluster-tool_selection",
+      "failure_class": "tool_selection",
+      "failure_step": "tool_selection",
+      "count": 2,
+      "support_rate": 0.6667,
+      "source_count": 1,
+      "sources": [
+        "evals\\results\\public\\public_dev_cs_baseline_v3.json"
+      ],
+      "scenario_ids": [
+        "pdev-cs-005",
+        "pdev-cs-018"
+      ],
+      "secondary_classes": {},
+      "severity": 2.0,
+      "fixability": 1.0,
+      "cost_risk": 1.0,
+      "priority": 4.0,
+      "candidate_allowed": true,
+      "diagnostic_only": false,
+      "candidate_reason": "support_ok",
+      "candidate_types": [
+        "prompt",
+        "tool_description",
+        "router"
+      ],
+      "evidence": [
+        {
+          "id": "pdev-cs-005",
+          "source": "evals\\results\\public\\public_dev_cs_baseline_v3.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_order"
+          ],
+          "evidence": [
+            "未调用工具 search_kb"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pdev-cs-018",
+          "source": "evals\\results\\public\\public_dev_cs_baseline_v3.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_order"
+          ],
+          "evidence": [
+            "最后回复缺少「48 小时」",
+            "未调用工具 search_kb"
+          ],
+          "diagnostic_only": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "cluster-policy_miss",
+      "failure_class": "policy_miss",
+      "failure_step": "policy_reasoning",
+      "count": 1,
+      "support_rate": 0.3333,
+      "source_count": 1,
+      "sources": [
+        "evals\\results\\public\\public_dev_cs_baseline_v3.json"
+      ],
+      "scenario_ids": [
+        "pdev-cs-010"
+      ],
+      "secondary_classes": {
+        "generation": 1
+      },
+      "severity": 2.0,
+      "fixability": 0.8,
+      "cost_risk": 0.8,
+      "priority": 2.0,
+      "candidate_allowed": false,
+      "diagnostic_only": true,
+      "candidate_reason": "support<2",
+      "candidate_types": [
+        "policy_KB_FAQ",
+        "prompt",
+        "verifier"
+      ],
+      "evidence": [
+        {
+          "id": "pdev-cs-010",
+          "source": "evals\\results\\public\\public_dev_cs_baseline_v3.json",
+          "secondary_class": "generation",
+          "failure_step": "policy_reasoning",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "最后回复缺少任一关键词 ['不能', '超过', '无法']"
+          ],
+          "diagnostic_only": true
+        }
+      ]
+    }
+  ]
+}

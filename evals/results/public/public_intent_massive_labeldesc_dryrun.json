@@ -1,0 +1,17 @@
+{
+  "dry_run": true,
+  "rows": 1,
+  "labels": {
+    "massive_zh": 60
+  },
+  "prompt": [
+    {
+      "role": "system",
+      "content": "You are an intent classifier. Classify the user utterance into exactly one allowed intent. Return JSON only: {\"intent\":\"<label>\",\"is_oos\":false}. If and only if the utterance is out of scope, use \"oos\" and is_oos=true. Do not explain."
+    },
+    {
+      "role": "user",
+      "content": "Dataset: MASSIVE zh-CN\nAllowed intents:\n- alarm_query: 查询/列出已有闹钟\n- alarm_remove: 删除/取消/关闭闹钟\n- alarm_set: 新建/修改/设定闹钟\n- audio_volume_down: 明确调低音量或嫌声音太大\n- audio_volume_mute: 静音、暂停或停止播放\n- audio_volume_other: 改变或查看音量设置，但不是明确调高/调低/静音\n- audio_volume_up: 明确调高音量或表示听不清\n- calendar_query: 查询日程、会议、约会或活动\n- calendar_remove: 删除/取消日程\n- calendar_set: 新建/修改提醒或日程\n- cooking_query: 问吃什么、食材替代或烹饪建议，不是具体菜谱步骤\n- cooking_recipe: 具体菜谱、做法、所需材料或烹饪时间\n- datetime_convert: 时区换算或跨时区时间转换\n- datetime_query: 查询当前日期、时间或某地时间\n- email_addcontact: 新建邮箱联系人\n- email_query: 查询、读取或搜索邮件\n- email_querycontact: 查询联系人电话、邮箱或地址\n- email_sendemail: 发送邮件\n- general_greet: 打招呼、问候\n- general_joke: 要求讲笑话\n- general_quirky: 闲聊、奇怪问题或设备状态等杂项\n- iot_cleaning: 启动扫地/清洁设备\n- iot_coffee: 煮咖啡\n- iot_hue_lightchange: 改变灯光颜色、场景或百分比亮度\n- iot_hue_lightdim: 调暗灯光\n- iot_hue_lightoff: 关灯\n- iot_hue_lighton: 开灯/让黑暗变亮\n- iot_hue_lightup: 把灯调得更亮\n- iot_wemo_off: 关闭智能插座\n- iot_wemo_on: 打开智能插座\n- lists_createoradd: 新建清单或向清单添加事项\n- lists_query: 查询清单内容或完成情况\n- lists_remove: 从清单删除事项或删除清单\n- music_dislikeness: 不喜欢当前或某首音乐\n- music_likeness: 喜欢某首音乐或歌手\n- music_query: 查询当前播放、歌曲、歌手或专辑信息\n- music_settings: 音乐播放设置，如随机、循环或保存设置\n- news_query: 查询新闻\n- play_audiobook: 播放或控制有声书\n- play_game: 玩游戏\n- play_music: 播放音乐/歌曲\n- play_podcasts: 播放播客\n- play_radio: 播放电台\n- qa_currency: 汇率或货币兑换\n- qa_definition: 词语或概念的定义\n- qa_factoid: 事实型百科问答\n- qa_maths: 数学计算\n- qa_stock: 股票或股市\n- recommendation_events: 当地活动推荐\n- recommendation_locations: 餐厅或地点推荐\n- recommendation_movies: 电影推荐\n- social_post: 发社交媒体状态或帖子\n- social_query: 查询社交媒体动态或点赞\n- takeaway_order: 下外卖订单\n- takeaway_query: 查询或推荐外卖\n- transport_query: 路线或方向查询\n- transport_taxi: 叫出租车或网约车\n- transport_ticket: 订机票或火车票\n- transport_traffic: 交通路况\n- weather_query: 查询天气\n关键区分：alarm_query 查询已有闹钟，alarm_set 新建/修改，alarm_remove 删除；audio_volume_down/up 是明确调低/调高，mute 是静音/暂停，other 是其他音量设置；lighton 是开灯，lightup 是调亮，lightdim 是调暗，lightchange 是改变颜色/场景；cooking_recipe 是具体做法，cooking_query 是问吃什么/替代。\nUtterance: 我得定个早上起床的闹钟吗"
+    }
+  ]
+}

@@ -1,0 +1,1179 @@
+{
+  "generated_at": "2026-12-10T03:38:38+00:00",
+  "source": "evals/public_suite/scenarios_public_tool.jsonl",
+  "total": 112,
+  "counts": {
+    "mixed_identity_missing": 66,
+    "tool_missing_action": 46
+  },
+  "fair_count": 0,
+  "tool_missing_count": 112,
+  "conclusion": "No tau2 task is fully representable by the 4 CS tools; use Chinese public-dev CS scenarios for fair tool-selection evaluation.",
+  "details": [
+    {
+      "id": "pub-tau2-public-dev-0000",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0001",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0002",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0003",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0004",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0005",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0006",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0007",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0008",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_email",
+        "get_order_details",
+        "get_user_details",
+        "transfer_to_human_agents"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0009",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_email",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0010",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_email",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0011",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_email",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0012",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0013",
+      "split": "public-dev",
+      "expected_tools": [
+        "calculate",
+        "cancel_pending_order",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0014",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0015",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0016",
+      "split": "public-dev",
+      "expected_tools": [
+        "calculate",
+        "find_user_id_by_name_zip",
+        "get_item_details",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0017",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "modify_pending_order_address",
+        "modify_user_address"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0018",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0020",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0021",
+      "split": "public-dev",
+      "expected_tools": [
+        "calculate",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0022",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0023",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0024",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0025",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "modify_pending_order_address"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0026",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_email",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0027",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0028",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "modify_user_address"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0029",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "modify_user_address"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0030",
+      "split": "public-dev",
+      "expected_tools": [
+        "calculate",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0031",
+      "split": "public-dev",
+      "expected_tools": [
+        "calculate",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0032",
+      "split": "public-dev",
+      "expected_tools": [
+        "calculate",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0033",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0034",
+      "split": "public-dev",
+      "expected_tools": [
+        "transfer_to_human_agents"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0035",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0036",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order",
+        "find_user_id_by_email",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0038",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0039",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "modify_pending_order_address"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0040",
+      "split": "public-dev",
+      "expected_tools": [
+        "calculate",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0041",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0042",
+      "split": "public-dev",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0043",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-dev-0044",
+      "split": "public-dev",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0045",
+      "split": "public-dev",
+      "expected_tools": [
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0046",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0047",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0048",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order",
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0049",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0050",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0051",
+      "split": "public-dev",
+      "expected_tools": [
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0052",
+      "split": "public-dev",
+      "expected_tools": [
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0053",
+      "split": "public-dev",
+      "expected_tools": [
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0054",
+      "split": "public-dev",
+      "expected_tools": [
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0055",
+      "split": "public-dev",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0056",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0057",
+      "split": "public-dev",
+      "expected_tools": [
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0058",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0059",
+      "split": "public-dev",
+      "expected_tools": [
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0060",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0061",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0062",
+      "split": "public-dev",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0063",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order",
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0064",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0065",
+      "split": "public-dev",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0066",
+      "split": "public-dev",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0067",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0068",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0069",
+      "split": "public-dev",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0070",
+      "split": "public-dev",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "modify_user_address"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0071",
+      "split": "public-dev",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "modify_user_address"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0072",
+      "split": "public-dev",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-dev-0073",
+      "split": "public-dev",
+      "expected_tools": [
+        "cancel_pending_order"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0000",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0001",
+      "split": "public-test",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0002",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_email",
+        "get_order_details",
+        "get_user_details",
+        "transfer_to_human_agents"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0003",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "modify_pending_order_address"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0004",
+      "split": "public-test",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0005",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items",
+        "transfer_to_human_agents"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0006",
+      "split": "public-test",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0007",
+      "split": "public-test",
+      "expected_tools": [
+        "cancel_pending_order",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0008",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "modify_user_address"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0009",
+      "split": "public-test",
+      "expected_tools": [
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0010",
+      "split": "public-test",
+      "expected_tools": [
+        "calculate",
+        "cancel_pending_order",
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0011",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "modify_user_address"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0012",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_email",
+        "get_order_details",
+        "get_user_details",
+        "modify_pending_order_payment"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0013",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "modify_user_address"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0014",
+      "split": "public-test",
+      "expected_tools": [
+        "calculate",
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0015",
+      "split": "public-test",
+      "expected_tools": [
+        "calculate",
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0016",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0017",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0018",
+      "split": "public-test",
+      "expected_tools": [
+        "cancel_pending_order",
+        "find_user_id_by_email",
+        "get_order_details",
+        "get_user_details",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0019",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0020",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0021",
+      "split": "public-test",
+      "expected_tools": [
+        "calculate",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0022",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0023",
+      "split": "public-test",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0024",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0025",
+      "split": "public-test",
+      "expected_tools": [
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_user_details"
+      ],
+      "mapping_class": "mixed_identity_missing"
+    },
+    {
+      "id": "pub-tau2-public-test-0026",
+      "split": "public-test",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0027",
+      "split": "public-test",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0028",
+      "split": "public-test",
+      "expected_tools": [
+        "cancel_pending_order",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0029",
+      "split": "public-test",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0030",
+      "split": "public-test",
+      "expected_tools": [
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0031",
+      "split": "public-test",
+      "expected_tools": [
+        "modify_pending_order_items",
+        "modify_user_address"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0032",
+      "split": "public-test",
+      "expected_tools": [
+        "cancel_pending_order"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0033",
+      "split": "public-test",
+      "expected_tools": [
+        "exchange_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0034",
+      "split": "public-test",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0035",
+      "split": "public-test",
+      "expected_tools": [
+        "modify_pending_order_items",
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0036",
+      "split": "public-test",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0037",
+      "split": "public-test",
+      "expected_tools": [
+        "exchange_delivered_order_items",
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0038",
+      "split": "public-test",
+      "expected_tools": [
+        "return_delivered_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    },
+    {
+      "id": "pub-tau2-public-test-0039",
+      "split": "public-test",
+      "expected_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ],
+      "mapping_class": "tool_missing_action"
+    }
+  ]
+}

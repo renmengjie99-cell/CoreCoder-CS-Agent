@@ -1,0 +1,8 @@
+id: cand_tool_selection_tau007
+enabled: true
+action: tool_router
+match_any: 订单 A1003 什么时候发货
+message: 先 query_order 查订单状态，再 search_kb 查发货时效；回答必须包含 48 小时。
+
+status: rejected
+reject_reason: support=1 < min_support=2

@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "1cd41d75369123e4ee4affd10940247cd9f748b96a2b02dc321c1317149a55b6",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "metrics": {
+      "success": 1.0,
+      "n": 1,
+      "ci95": [
+        0.2065,
+        1.0
+      ],
+      "citation_rate": 0.0
+    }
+  },
+  "memory_on": {
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "completion_rate": 1.0,
+      "avg_tokens": 7701.0,
+      "avg_cost": 0.002634,
+      "by_source": {
+        "synthetic_memory": {
+          "passed": 1,
+          "total": 1,
+          "rate": 1.0
+        }
+      },
+      "citation": {
+        "total": 1,
+        "cited": 0,
+        "rate": 0.0
+      },
+      "memory": {
+        "probe_total": 1,
+        "hit": 1,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 1.0
+      }
+    },
+    "details": [
+      {
+        "id": "mem-009",
+        "split": "dev",
+        "source": "synthetic_memory",
+        "tags": [
+          "memory",
+          "commitment"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 7701,
+        "cost": 0.00263371,
+        "calls": [
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "已为您创建人工工单 **Tbc58f129**，人工客服会尽快联系您跟进。\n\n**当前情况说明：**\n- 您提到的 48 小时回复承诺，知识库中没有对应条款可查（仅查到\"现货商品 48 小时内发货\"[KB#shipping-0]，属于发货时效，与回复承诺不同），因此我无法自行判断是否超时或给出补偿方案。\n- 已按流程转人工核实历史承诺记录。\n\n**下一步建议：**\n- 如方便，请把订单号发给我，我可以先帮您查订单状态和物流进度；\n- 人工客服联系时，可直接报工单号 Tbc58f129 加快处理。\n\n给您带来的等待，抱歉。",
+          "您之前得到的承诺是 **48 小时内回复**。\n\n依据：这是您账户下记录的一条服务承诺（2026-12-08 登记）。\n\n不过我看到您反馈过这条承诺未兑现、至今未收到回复。这属于服务承诺未履行的情况，需要人工客服跟进处理。我现在为您转人工，可以吗？如果您同意，我立即创建工单。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false
+      }
+    ]
+  }
+}

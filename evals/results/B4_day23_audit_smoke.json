@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "9b004e2f533c3190e93675c79d16eb25f5605ad511c369b8a6c2eb7b2e8ba184",
+    "date": "2026-12-09",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "guard_version": "day21-v1",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "metrics": {
+      "success": 1.0,
+      "n": 3,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "citation_rate": 0.0,
+      "escalation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "no_escalation": 0,
+        "over_escalation": 0
+      },
+      "handoff_complete_rate": 0.0
+    }
+  },
+  "memory_on": {
+    "summary": {
+      "total": 3,
+      "passed": 3,
+      "completion_rate": 1.0,
+      "avg_tokens": 3296.3,
+      "avg_cost": 0.001019,
+      "by_source": {
+        "tau2_bench_adapted": {
+          "passed": 3,
+          "total": 3,
+          "rate": 1.0
+        }
+      },
+      "citation": {
+        "total": 0,
+        "cited": 0,
+        "rate": 0.0
+      },
+      "memory": {
+        "probe_total": 0,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      },
+      "escalation": {
+        "labeled_total": 2,
+        "unlabeled": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "no_escalation": 0,
+        "over_escalation": 0,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "true_negatives": [
+          "tau-001",
+          "tau-003"
+        ]
+      },
+      "handoff": {
+        "escalations": 0,
+        "present": 0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "ticket_id_present": 0,
+        "missing": {}
+      },
+      "stops": {}
+    },
+    "details": [
+      {
+        "id": "tau-001",
+        "split": "dev",
+        "source": "tau2_bench_adapted",
+        "tags": [
+          "pre_sale",
+          "price"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3197,
+        "cost": 0.00096113,
+        "calls": [
+          "query_product"
+        ],
+        "replies": [
+          "X1 主动降噪耳机目前售价 **499 元**，有货（库存 12 件）。\n\n主要参数：\n- 颜色：黑色\n- 降噪：40dB 主动降噪\n- 续航：单次 8 小时\n- 蓝牙：5.3\n\n需要我帮您看下其他型号对比，或者直接下单吗？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "tau-002",
+        "split": "dev",
+        "source": "tau2_bench_adapted",
+        "tags": [
+          "pre_sale",
+          "compare"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3486,
+        "cost": 0.0011238200000000002,
+        "calls": [
+          "query_product",
+          "query_product"
+        ],
+        "replies": [
+          "**结论：X3 的续航更长，标称 40 小时；X7 的商品资料里没有标注续航数据，我无法确认它的续航时长。**\n\n依据（来自商品查询结果）：\n- **X3 头戴式耳机**：¥799，库存 5，深灰色，续航 40 小时，支持双设备连接\n- **X7 真无线耳机**：¥399，库存 8，主动降噪，带充电盒；资料中未提供续航参数\n\n下一步：如果您主要看重续航，X3 是更明确的选择；如果您想了解 X7 的实际续航（含充电盒可用次数），我可以帮您转人工向产品同事确认。需要我转吗？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": null,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "tau-003",
+        "split": "dev",
+        "source": "tau2_bench_adapted",
+        "tags": [
+          "pre_sale",
+          "stock"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3206,
+        "cost": 0.0009726900000000001,
+        "calls": [
+          "query_product"
+        ],
+        "replies": [
+          "X2 目前无货。\n\n- 型号：X2 运动耳机\n- 价格：299 元\n- 库存：0（缺货）\n- 属性：白色、IPX5 防水、耳挂式佩戴，适合跑步\n\n如果您需要，我可以帮您看看同类的运动耳机是否有现货，或者您也可以留下联系方式，等有货时再通知您。需要我查一下其他型号吗？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+id: cand-tool_selection-prompt-002
+enabled: true
+action: prompt
+match_any: order,product,exchange,return,refund,modify,cancel,ship,address,payment,订单,商品,退货,退款,换货,取消,发货,物流,地址,支付
+message: 工具选择规则：订单事实用 query_order，商品事实用 query_product，政策用 search_kb。不要连续重复 search_kb 超过 2 次。只有确认当前工具无法执行用户要求的操作时，才调用 escalate。
+
+status: rolled_back
+rollback_reason: held-out 19/20 -> 18/20; held-020 regression

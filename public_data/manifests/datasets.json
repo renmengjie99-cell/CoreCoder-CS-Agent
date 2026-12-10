@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-09T09:40:14+00:00",
+  "purpose": "public data smoke; not a final benchmark",
+  "files": {
+    "clinc150": {
+      "path": "public_data\\raw\\clinc150\\data_full.json",
+      "bytes": 2495390,
+      "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0"
+    },
+    "massive_zh": {
+      "path": "public_data\\raw\\massive\\1.0\\data\\zh-CN.jsonl",
+      "bytes": 11818747,
+      "sha256": "992bf0bef3d678f08c27e514739bc851163e8f40f530bfb4d5970a2c24408ace"
+    },
+    "tau2_retail_tasks": {
+      "path": "public_data\\raw\\tau2\\tau2-bench-main\\data\\tau2\\domains\\retail\\tasks.json",
+      "bytes": 345982,
+      "sha256": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8"
+    },
+    "tau2_retail_db": {
+      "path": "public_data\\raw\\tau2\\tau2-bench-main\\data\\tau2\\domains\\retail\\db.json",
+      "bytes": 2811616,
+      "sha256": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765"
+    }
+  },
+  "smoke_counts": {
+    "clinc150": 12,
+    "massive_zh": 6,
+    "tau2_bench_retail": 5
+  },
+  "languages": {
+    "en": 17,
+    "zh-CN": 6
+  },
+  "source_urls": {
+    "clinc150": "https://github.com/clinc/oos-eval",
+    "massive_zh": "https://huggingface.co/datasets/AmazonScience/massive",
+    "tau2_bench_retail": "https://github.com/sierra-research/tau2-bench"
+  },
+  "licenses": {
+    "clinc150": "CC-BY-3.0",
+    "massive_zh": "CC-BY-4.0",
+    "tau2_bench_retail": "MIT"
+  },
+  "raw_in_git": false,
+  "notes": [
+    "Only small samples are converted.",
+    "English data proves capability, not Chinese customer-service quality.",
+    "No JDDC / real customer-service dialogue is included."
+  ]
+}

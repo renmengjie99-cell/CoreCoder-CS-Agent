@@ -1,0 +1,29 @@
+{
+  "mode": "shadow",
+  "total_evals": 40,
+  "triggered": 15,
+  "applied": 0,
+  "by_guard": {
+    "cand-tool_selection-prompt-001": 15,
+    "cand-tool_selection-prompt-002": 15,
+    "cand_tool_selection_tau007": 1
+  },
+  "expected_total": 40,
+  "tp": 1,
+  "fp": 14,
+  "fn": 0,
+  "tn": 25,
+  "precision": 0.0667,
+  "recall": 1.0,
+  "guards_dir": "guards/history",
+  "split": "dev",
+  "positive_ids": [
+    "tau-007"
+  ],
+  "all_positive": false,
+  "support": 1,
+  "extra_token_estimate": 0,
+  "extra_tool_calls": 0,
+  "over_escalation": 0,
+  "note": "shadow only records; it does not change prompt/tool or answer."
+}

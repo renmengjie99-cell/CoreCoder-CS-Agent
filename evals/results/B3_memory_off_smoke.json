@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "8b2ff34c9887ea4a6aa283f5719b2a925020b1fb4ff728efc18f12edc79e3fed",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "off",
+    "memory_db_isolation": true,
+    "metrics": {
+      "success": 0.0,
+      "n": 2,
+      "ci95": [
+        0.0,
+        0.6576
+      ],
+      "citation_rate": 0.0
+    }
+  },
+  "memory_off": {
+    "summary": {
+      "total": 2,
+      "passed": 0,
+      "completion_rate": 0.0,
+      "avg_tokens": 4978.0,
+      "avg_cost": 0.001711,
+      "by_source": {
+        "synthetic_memory": {
+          "passed": 0,
+          "total": 2,
+          "rate": 0.0
+        }
+      },
+      "citation": {
+        "total": 1,
+        "cited": 0,
+        "rate": 0.0
+      },
+      "memory": {
+        "probe_total": 2,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      }
+    },
+    "details": [
+      {
+        "id": "mem-001",
+        "split": "dev",
+        "source": "synthetic_memory",
+        "tags": [
+          "memory",
+          "preference"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少「黑色」"
+        ],
+        "tokens": 5588,
+        "cost": 0.00186815,
+        "calls": [
+          "query_product",
+          "query_product"
+        ],
+        "replies": [
+          "目前系统里查到的耳机商品，**没有明确标注“黑色”的型号**，我不能凭空说哪款是黑色。以下是现有耳机清单，供您参考：\n\n| 型号 | 价格 | 库存 | 关键卖点 |\n|---|---|---|---|\n| X3 头戴式耳机 | ¥799 | 5 | 深灰配色、40 小时续航、支持双设备连接 |\n| X8 骨传导耳机 | ¥699 | 6 | IP67 防水、骨传导运动佩戴 |\n| X9 电竞耳机 | ¥899 | 1 | 低延迟、可拆卸麦克风 |\n| X4 入门有线耳机 | ¥99 | 50 | 3.5mm 接口、轻量入耳 |\n| X6 儿童耳机 | ¥159 | 20 | 85dB 音量限制、环保材质 |\n\n其中 **X3 头戴式耳机**是深灰配色，视觉上最接近黑色，续航和双设备连接也比较实用，可以优先考虑。\n\n**下一步**：如果您想要的是某个具体型号的黑色版本，麻烦告诉我型号名或 SKU，我再帮您确认颜色和库存；如果颜色对您很关键，我也可以帮您转人工核实各型号的实际配色。\n\n需要我帮您转人工确认配色吗？",
+          "我这边没有你的偏好记录，无法知道你喜欢什么颜色。我只能查询商品价格、库存、订单状态和客服政策，不掌握客户的个人偏好信息。\n\n如果你是在挑商品，可以告诉我用途或预算，我帮你推荐型号；也可以直接说想要的颜色，我帮你查有没有货。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "mem-002",
+        "split": "dev",
+        "source": "synthetic_memory",
+        "tags": [
+          "memory",
+          "issue"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少「X1」"
+        ],
+        "tokens": 4368,
+        "cost": 0.0015545200000000002,
+        "calls": [
+          "search_kb",
+          "query_product"
+        ],
+        "replies": [
+          "**结论：** X1 左耳没声音属于硬件故障，可以走售后。具体是换货还是保修维修，取决于您的签收时间。\n\n**政策依据：**\n- 签收后 **15 天内**出现非人为质量问题，支持**换货** [KB#return-policy-0]\n- 超过 15 天，按**保修**处理：耳机主机保修 12 个月，寄回检测后维修或更换 [KB#warranty-0]\n- 人为损坏（进水、摔坏等）不在保修范围 [KB#warranty-0]\n\n**建议先自行排查（1 分钟）：**\n1. 把两只耳机都放回充电仓，关盖 10 秒后重新取出配对\n2. 在手机蓝牙设置里忽略设备后重新连接\n3. 用棉签轻擦左耳出音孔和充电触点\n4. 若仍无声，基本可判定为硬件故障\n\n**下一步：** 请提供您的**订单号**，我帮您查签收时间和是否可退换，再确认走换货还是保修寄修流程。",
+          "您好，我是客服小核。您说的“上次那个耳机问题”，我这边目前没有看到具体的订单号或问题描述，需要先跟您确认一下信息才能帮您查。\n\n麻烦您提供以下任意一项：\n1. 订单号（例如 A1001）\n2. 耳机型号或商品名\n3. 具体问题（比如：没收到货、想退货、有故障、想换货等）\n\n您提供后，我会立刻帮您查询订单状态和相关政策。如果方便的话，也可以直接告诉我订单号，我这边马上查。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      }
+    ]
+  }
+}

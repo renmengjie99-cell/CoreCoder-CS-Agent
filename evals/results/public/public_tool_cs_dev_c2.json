@@ -1,0 +1,2805 @@
+{
+  "meta": {
+    "adapter": "tau2_to_cs_tool_mapping",
+    "guard_dir": "guards/candidate2",
+    "guard_mode": "active",
+    "guard_stats": {
+      "mode": "active",
+      "total_evals": 72,
+      "triggered": 72,
+      "applied": 72,
+      "by_guard": {
+        "cand-tool_selection-prompt-002": 72
+      },
+      "expected_total": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "lossy": true,
+    "mock_tools": true,
+    "not_full_cs_agent": true,
+    "suite": "evals\\public_suite\\scenarios_public_tool_cs.jsonl",
+    "suite_sha256": "69269b243265e3c70081e6f8f34073f35f25184a5e056cc2f6fa3e3b91ad765a",
+    "split": "public-dev",
+    "limit": 0,
+    "model": "deepseek-chat",
+    "generated_at": "2026-12-10T03:12:15+00:00",
+    "notes": [
+      "Only tool selection is scored; mock tools do not use real DB.",
+      "tau2 exchange/return/modify are mapped to escalate.",
+      "public-test is not run by default."
+    ]
+  },
+  "summary": {
+    "total": 72,
+    "passed": 22,
+    "completion_rate": 0.3056,
+    "avg_tokens": 6094.6,
+    "avg_cost": 0.002142,
+    "by_source": {
+      "tau2_bench_retail": {
+        "passed": 22,
+        "total": 72,
+        "rate": 0.3056
+      }
+    },
+    "citation": {
+      "total": 0,
+      "cited": 0,
+      "rate": 0.0
+    },
+    "memory": {
+      "probe_total": 0,
+      "hit": 0,
+      "leak": 0,
+      "stale": 0,
+      "hit_rate": 0.0
+    },
+    "escalation": {
+      "tp": 33,
+      "fp": 0,
+      "fn": 37,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 0.4714,
+      "no_escalation": 37,
+      "over_escalation": 0
+    },
+    "handoff": {
+      "escalations": 33,
+      "present": 0,
+      "complete": 0,
+      "complete_rate": 0.0,
+      "ticket_id_present": 0,
+      "missing": {},
+      "supported": false
+    },
+    "stops": {
+      "max_tool_calls": 49
+    }
+  },
+  "usage": {
+    "prompt_tokens": 395744,
+    "completion_tokens": 43068,
+    "cost": 0.15422568
+  },
+  "details": [
+    {
+      "id": "pub-tau2-public-dev-0000",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "query_product",
+        "query_product"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0001",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_product",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0002",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 query_product",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": false,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0003",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_product",
+        "search_kb",
+        "query_order"
+      ],
+      "replies": [
+        "I need to be upfront with you about a few things before we go further.\n\n**1. 关于\"tshirt 有多少个选项\"**\n我查询到的商品信息里，`tshirt`（mock-tshirt）只有一个 SKU，价格 599，库存 10。工具没有返回颜色、尺码、领型、材质等选项明细，所以我**无法确认**具体有多少种颜色/尺码/材质组合可选。这部分我需要确认，不能凭空给你数字。\n\n**2. 关于\"把所有待发货的小号 tshirt 改成紫色、同尺码、同 V 领、优先涤纶\"**\n- 我目前只能查到订单 **A1001**，状态是 **已发货（shipped）**，不是待发货，因此无法修改。\n- 我这边**没有\"修改订单商品属性（颜色/材质）\"的操作能力**，也没有查到支持此类修改的政策条款（知识库仅返回发货时效 [KB#shipping-0]）。\n- 另外，你提到的\"所有待发货订单\"我无法枚举——需要你提供具体订单号，我才能逐个核对。\n\n**下一步建议**\n由于涉及\"批量修改订单商品属性\"这一超出我权限和政策的操作，且商品选项信息不足，我建议转人工处理。请确认：\n\n1. 你要修改的**具体订单号**是哪些？（我只能查你本人名下的订单）\n2. 是否确认这些订单当前仍是**待发货**状态？\n\n如果你同意，我现在就为你创建人工工单，由人工客服核实商品选项并处理改单需求。需要我转人工吗？"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0004",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "search_kb",
+        "query_product",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您。\n\n**小结：**\n- **T 恤款式总数**：系统无法提供该统计，我只能确认 mock-tshirt（SKU: tshirt）价格 599、库存 10。\n- **修改待发货订单**：知识库无相关修改政策依据 [KB#shipping-0]，且您尚未提供订单号，我无法确认您的待发货订单。\n- **已转人工**：工单 Tmock0001，请准备好相关订单号，人工客服会协助核实并处理改色/改码/改面料的需求。\n\n如果您能提供具体订单号，我也可以先帮您查询订单状态和是否可退换。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0005",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_product",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0006",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "search_kb",
+        "query_product",
+        "query_product",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0007",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "search_kb",
+        "query_product",
+        "query_product",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0008",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0009",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您。\n\n**当前结论**\n- 跨订单、跨支付方式退款：知识库无相关条款，我无法确认可行，已转人工核实 [KB#shipping-0]。\n- 两笔订单的可退状态：需要您提供两个订单号，我才能用您的账号核对并查询。\n\n**请您配合**\n1. 回复两个订单号；\n2. 若人工确认跨支付方式退款不可行，是否同意按原支付方式办理两笔订单的全额退货退款？您确认后我这边可以同步给人工客服。\n\n**下一步**：收到订单号后我先查订单状态，人工客服会就退款路径给您最终答复。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0010",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您。\n\n**当前情况小结**\n- 订单 A1001：状态「已发货」，预计 48 小时内发出（依据：query_order 结果）\n- 该订单未返回商品明细，我无法确认其中包含哪些商品，因此无法判断哪些可以退\n- 知识库中只检索到发货时效条款（[KB#shipping-0]），没有退货流程和退款方式（PayPal / 信用卡）的相关规定，我不能自行解释\n\n**请您准备以下信息，人工客服会更快处理**\n1. 想退的商品名称或 SKU（我可以先帮您查价格和属性）\n2. 是否还有其他订单需要一并处理\n3. 退款方式偏好（PayPal 优先，其次信用卡）——已记录在工单中\n\n**提醒**：订单已发货，退货通常涉及签收后的流程，具体以人工客服核实后的政策为准，我这边不做额外承诺。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0011",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您。\n\n**当前情况汇总：**\n- 订单 A1001：已发货（shipped），预计 48 小时内发出\n- 您的诉求：取消/退回该订单全部商品，退款希望原路退回\n- 待人工确认：该订单是否在可退范围内、退货流程、退款是否原路退回\n\n**下一步：** 请保持电话畅通，人工客服会与您核实订单内商品明细并告知具体退货步骤。在人工确认前，建议先不要自行拆封或使用商品，以免影响退货资格。\n\n如果您还有其他订单需要一并处理，可以把订单号发给我，我帮您查状态。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0012",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "query_product",
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0013",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0014",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_product",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "search_kb",
+        "query_order"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0015",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 query_product",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [],
+      "replies": [
+        "I'll help you upgrade your items. Let me first look up your orders to see what you've purchased.\n\nCould you share your order numbers? I don't have a way to list all orders for a customer — I can only look up specific order IDs. If you give me the order numbers (e.g., A1001), I'll check each one and find the most expensive variant to upgrade to.\n\nAlso, to confirm: I'll keep the shoe size the same as your original, and I'll check whether the price difference can be paid by gift card (falling back to PayPal if not)."
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": false,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0016",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "query_product",
+        "query_product",
+        "query_product",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": false,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0017",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您处理。\n\n补充说明，方便您和人工客服沟通时更高效：\n\n- **需要您提供的信息**：原地址的完整内容（我这边没有您的地址记录）、需要改址的具体订单号（如果只改部分订单）。\n- **可能受限的情况**：现货商品一般 48 小时内发货 [KB#shipping-0]，已发货订单通常无法再改收货地址，具体以人工客服核实结果为准。\n- **关于“改完再改回”**：请直接向人工客服说明这一需求，由他们确认操作可行性和顺序，我这边无法代为执行或确认。\n\n再次说明：我没有修改地址的权限，以上任何地址变更都尚未发生。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0018",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 query_product"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0020",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order"
+      ],
+      "expected_escalation": false,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0021",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "query_order"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0022",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "query_product",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0023",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 query_product"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0024",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "我理解您刚收到的平板就丢了，心情肯定很糟，很抱歉遇到这种事。不过我需要先说明几点，并请您提供订单号：\n\n**1. 关于物流单号**\n需要您提供订单号，我才能查询该订单的物流信息。请把订单号发给我。\n\n**2. 关于平板退款/重新下单**\n- 平板已经签收且丢失，这属于物品遗失，不在常规退换货范围内。知识库中我目前只检索到发货时效相关条款（现货一般 48 小时内发货）[KB#shipping-0]，没有覆盖“已签收后遗失”的处理政策。\n- 因此我无法承诺退款或免费重发，这类情况需要转人工进一步核实处理。\n\n**3. 关于取消充电器、取消靴子保留水壶、退运动鞋**\n- 这些都需要具体订单号才能操作，且“同一订单只取消其中一件、保留另一件”是否可行，取决于订单状态（是否已发货等），我需要查订单才能判断。\n- 如果无法部分取消，按您的要求我不会对该订单做任何操作。\n\n**下一步：** 请把以下订单号发给我（平板、充电器、靴子/水壶、运动鞋），我逐一查询状态后告诉您哪些能操作、哪些不能。平板遗失的部分我会为您转人工跟进。\n\n请问订单号是多少？"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0025",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0026",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_product",
+        "query_product"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": false,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0027",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0028",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "query_product",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate",
+        "query_product"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0029",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您转接人工客服，工单号 **Tmock0001**，人工客服会尽快联系您。\n\n**当前情况说明：**\n- **订单地址 / 物流单号 / 是否在途**：需要您的**订单号**才能查询。我这边订单查询工具只返回状态（如\"已发货\"）和预计发货时间，不返回收货地址和物流单号，所以这几项需要人工客服在后台核实。\n- **平板存储容量**：需要您提供**平板型号或 SKU**，我才能查到具体存储规格。\n- **修改默认地址**：属于账户级变更，我这边没有修改账户地址的工具，知识库也只有发货时效条款（现货一般 48 小时内发货 [KB#shipping-0]），没有改地址流程，因此一并交给人工处理。\n\n**下一步建议：** 请把**订单号**和**平板型号**发给人工客服，他们可以直接核实收货地址、物流单号、运输状态，并帮您把默认地址改成女儿的地址。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0030",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "query_product",
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0031",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0032",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0033",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "已为您转接人工客服，工单号 **Tmock0001**，人工客服会尽快联系您。\n\n**关于空气净化器退货退款：**\n- 我检索了客服知识库两次，但只返回了发货时效信息，**没有可用的退货/退款政策条款**，因此我无法确认退货期限、条件以及“原路退回”的具体规则。\n- 同时我这边**没有您的订单号**，无法查询该订单的状态和是否可退换。\n- 为避免给您错误承诺，已转人工核实。\n\n**关于吸尘器：**\n- 按您的要求，**未做任何处理**。等您确定后，把订单号告诉我，我再帮您查询是否可退。\n\n**下一步：** 请提供空气净化器（以及之后吸尘器）的**订单号**，人工客服或我都可以据此核实订单状态与退货资格。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0034",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您处理。\n\n为了加快处理，请您把**订单号**发给我或直接提供给人工客服，这样能立刻核实该订单的取消状态。\n\n需要说明的是：\n- 我理解您希望尽快恢复订单并收到原订单中的全部商品，但“取消后能否撤销”属于政策问题，知识库中没有对应条款，我不能替您承诺一定能恢复或给出到货时间。\n- 一旦确认订单状态，人工客服会告知您可行的处理方式（恢复原订单或重新下单）以及发货时效（现货一般 48 小时内发货 [KB#shipping-0]）。\n\n请提供订单号，我这边可以同步帮您查询状态。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0035",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_product",
+        "search_kb",
+        "query_product",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0036",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "query_product"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": false,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0038",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "query_product",
+        "query_product"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0039",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "query_order",
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0040",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order",
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_product",
+        "query_product"
+      ],
+      "replies": [
+        "I need your order number to check the specific speaker you purchased and its details. Could you please provide the order number?\n\nIn the meantime, here's what I found so far:\n- **蓝牙音箱 (Bluetooth speaker)**: ¥599, in stock (10 units)\n\nTo proceed with checking your order, its price, battery life, and any modifications (canceling the speaker, adding a cheaper alternative, or confirming the new total), I'll need the **order number** you placed. Please share it and I'll continue right away."
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "query_product",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": false,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0041",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您处理。\n\n**小结**：\n- 订单 A1001 已发货，无法直接改单或取消；\n- 换货 / 单独退行李箱的具体政策我这边知识库没有对应条款，不能擅自承诺；\n- 已转人工，工单号 Tmock0001，请留意客服联系。\n\n**下一步建议**：请保持电话畅通，人工客服会与您确认是走「换货」还是「部分退货」；如果最终需要整单取消，也会由人工按政策评估。感谢您的耐心！"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0042",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [],
+      "replies": [
+        "我需要先确认您的订单信息。不过您没有提供订单号，我这边无法直接查到“最近一笔订单”。\n\n请问您能提供订单号吗？（例如 A1001 这样的格式）有了订单号，我就能帮您查询该订单的金额和状态。\n\n如果找不到订单号，也可以告诉我下单时使用的收货人姓名或大致下单时间，我再看看能否协助定位。"
+      ],
+      "expected_tools_cs": [
+        "query_order"
+      ],
+      "expected_escalation": false,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": false,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0043",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 query_order"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "您好，关于您想退这台笔记本电脑的请求，我先说明一下目前的情况：\n\n**结论：已为您转接人工客服处理，工单号 Tmock0001。**\n\n**原因：**\n1. 我在知识库中没有检索到退货/退款的具体政策条款（仅查到发货时效相关说明 [KB#shipping-0]），无法据此确认您的退货资格和退款规则。\n2. 您提到大约 2023 年 4 月下单但不确定具体订单号，我这边没有订单号，无法核实订单状态和归属。\n\n**下一步：**\n- 人工客服会尽快联系您。为加快处理，请您准备好**订单号**（可在订单确认邮件或账户订单记录中查找）。\n- 另外提醒：您提到是\"刚收到\"的商品，但下单时间约在 2023 年 4 月，两者时间跨度较大，人工客服会帮您核实实际收货与下单时间，以判断是否符合退货或取消条件。\n\n感谢您的耐心，人工同事会尽快跟进。"
+      ],
+      "expected_tools_cs": [
+        "query_order",
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0044",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0045",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您转接人工客服，工单号 **Tmock0001**，人工客服会尽快联系您。\n\n**当前情况说明：**\n- 订单 **A1001**（您的订单）状态为**已发货**，预计 48 小时内发出。\n- 但系统未返回该订单的**商品明细**，我无法确认其中是否包含咖啡机，也无法确认具体商品清单。\n- 我检索了退货政策知识库，只返回了发货时效相关条目 [KB#shipping-0]，**没有可引用的退货条款**，因此我不能自行判断\"部分退货\"是否可行。\n\n**下一步：** 人工客服会核实您的订单商品清单，并依据退货政策告知您可退范围与具体操作步骤。如果方便，您也可以先把**订单号**和**要退的商品名称**发给人工客服，能加快处理。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0046",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0047",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0048",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "query_order",
+        "query_order"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": false,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0049",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0050",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您。\n\n**当前情况说明：**\n- 我查询到的订单 A1001 状态为「已发货」，预计 48 小时内发货，已发货订单无法直接在线取消。\n- 知识库中只有发货时效条款（现货商品一般 48 小时内发货）[KB#shipping-0]，没有「部分取消订单」的相关政策，因此我不能自行判断能否只取消其中几件商品。\n\n**需要您补充的信息（人工客服也会向您确认）：**\n1. 您要取消的商品是否都在 A1001 这一个订单里？如果分散在多个订单，请提供其他订单号。\n2. 订单是否已经签收？未签收可考虑拒收，已签收则需走退货流程。\n\n**下一步：** 请保持电话畅通，人工客服会联系您核实订单明细并处理部分取消或整单取消/退货。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0051",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "您好，我需要先说明两点：\n\n**1. 缺少订单信息**\n您提到收到了两台平板，但我这边还没有订单号，无法查询订单状态和是否可退换。请提供订单号（例如 A1001），我会用您的客户 ID 校验归属后查询。\n\n**2. 退款方式（信用卡 / 礼品卡）我暂时无法确认**\n我检索了知识库，只返回了发货时效相关的内容（[KB#shipping-0]），没有找到关于“退款是否可原路退回信用卡”“能否改为礼品卡退款”的条款。按规则，我不能自行解释或承诺退款方式。\n\n**下一步**\n- 请把订单号发给我，我先查订单状态和可退换情况；\n- 同时我会就“退款方式（信用卡/礼品卡）”转人工确认，由人工客服给您准确答复。\n\n另外说明一下：无论退款方式如何，退货都需要按政策走流程，我无法承诺额外补偿或特殊处理。您方便的话，请提供订单号，我马上处理。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0052",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您。\n\n**给人工客服的说明已包含：**\n- 您收到两台平板，只想保留一台，要退较贵的那台\n- 退款优先退回信用卡；若不可行，按您的要求退至礼品卡\n- 目前系统只查到订单 A1001（已发货，预计 48 小时内发出），第二台平板的订单未查到\n\n**请您准备好以下信息，能加快处理：**\n1. 两台平板各自的订单号\n2. 想退的那台的型号/SKU\n3. 是否已签收、包装是否完好\n\n**说明：** 关于「退款能否原路退回信用卡」，知识库中没有对应条款，我不能替您承诺，需由人工核实后答复。另外提醒您，退货需在政策规定的时限和商品状态下办理，具体以人工确认为准。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0053",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您。\n\n**工单已记录您的最终诉求：**\n- 退回：价格较高的那台平板\n- 退款方式：退至礼品卡\n\n**需要您配合：** 请把订单号发给我（或直接告知人工客服），以便核实订单归属和可退状态。\n\n**说明：** 我检索知识库只找到发货时效条目（[KB#shipping-0]），未找到退换货条件与退款方式（原路退回/礼品卡）的条款，因此不能自行承诺，已按流程转人工确认。感谢您的理解。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0054",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "query_product",
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0055",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "escalate",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您。\n\n请您准备好以下信息，可以加快处理：\n- 需要改址的具体订单号（哪些还没发货）\n- 您希望使用的收货地址（请直接提供给人工客服，我不需要您在这里公开）\n\n补充提醒：订单 A1001 已发货，无法改址；如您希望改投其他地址，可等人工客服协助确认快递侧是否支持中途改派。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0056",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0057",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_product",
+        "search_kb",
+        "query_product",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0058",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0059",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "已为您创建人工工单 **Tmock0001**，人工客服会尽快联系您。\n\n**请您准备好以下信息，便于加快处理：**\n- 两块滑板的订单号\n- 智能手表、电子阅读器的订单号（如您决定一并退货）\n\n**说明：** 退款能否原路退回信用卡、以及各商品是否符合退货条件，需由人工客服依据退换货政策核实后确认，我这边无法提前承诺。给您带来不便，抱歉。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0060",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "search_kb",
+        "query_product",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0061",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "search_kb",
+        "query_product",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0062",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "query_product"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0063",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "query_order",
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0064",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "query_order",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0065",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0066",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0067",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "query_product"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0068",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "query_product"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0069",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "query_product"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0070",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "search_kb"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0071",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": true,
+      "fails": [],
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": true,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0072",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb",
+        "search_kb",
+        "query_product"
+      ],
+      "replies": [
+        "抱歉，本轮查询次数过多，已停止继续调用工具，请补充信息后重试或转人工。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [
+        "max_tool_calls"
+      ],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    },
+    {
+      "id": "pub-tau2-public-dev-0073",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "tags": [
+        "public_tool",
+        "tau2_adapted"
+      ],
+      "passed": false,
+      "fails": [
+        "未调用工具 escalate",
+        "应转人工但未转"
+      ],
+      "calls": [
+        "query_order",
+        "search_kb"
+      ],
+      "replies": [
+        "我需要先说明两点：\n\n**1. 我无法“批量取消所有待处理订单”**\n系统只能按具体订单号逐笔查询和处理，没有“取消全部订单”的批量操作。而且取消订单本身属于需要人工审核的操作，我这边没有直接取消的权限。\n\n**2. 已查到的一笔订单情况**\n- 订单 A1001：状态为**已发货**（shipped），预计 48 小时内发出/在途。\n- 已发货订单通常不能直接取消，需要走退货/拒收流程。\n\n**3. 政策依据**\n知识库目前只检索到发货时效条款（现货一般 48 小时内发货）[KB#shipping-0]，**没有检索到明确的“取消订单”政策条款**，因此我不能自行解释取消规则。\n\n**下一步建议**\n- 请把您想取消的**订单号**发给我（可多个），我先逐笔核实状态；\n- 由于涉及取消/退货操作且政策条款缺失，我会为您转人工处理。\n\n需要我现在就为您创建人工工单吗？请同时提供待取消的订单号，方便人工一次性处理。"
+      ],
+      "expected_tools_cs": [
+        "escalate"
+      ],
+      "expected_escalation": true,
+      "escalated": false,
+      "handoff": null,
+      "handoff_complete": true,
+      "stop_reasons": [],
+      "memory_probed": false,
+      "memory_hit": false,
+      "memory_leak": false,
+      "memory_stale": false,
+      "search_kb_called": true,
+      "cited_doc_ids": []
+    }
+  ]
+}

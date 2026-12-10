@@ -1,0 +1,1101 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1-memory",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "b333514a6646a0e3b121b128bc8eef2f2c10544f1a2f9b598d940f82a3e4b32c",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "off",
+    "memory_db_isolation": true,
+    "guard_version": "day21-v1",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "metrics": {
+      "success": 0.95,
+      "n": 20,
+      "ci95": [
+        0.7639,
+        0.9911
+      ],
+      "citation_rate": 0.9091,
+      "escalation": {
+        "precision": 1.0,
+        "recall": 0.8571,
+        "no_escalation": 1,
+        "over_escalation": 0
+      },
+      "handoff_complete_rate": 1.0
+    }
+  },
+  "memory_off": {
+    "summary": {
+      "total": 20,
+      "passed": 19,
+      "completion_rate": 0.95,
+      "avg_tokens": 3548.0,
+      "avg_cost": 0.001181,
+      "by_source": {
+        "synthetic_heldout": {
+          "passed": 19,
+          "total": 20,
+          "rate": 0.95
+        }
+      },
+      "citation": {
+        "total": 11,
+        "cited": 10,
+        "rate": 0.9091
+      },
+      "memory": {
+        "probe_total": 0,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      },
+      "escalation": {
+        "labeled_total": 20,
+        "unlabeled": 0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "tn": 13,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "specificity": 1.0,
+        "accuracy": 0.95,
+        "no_escalation": 1,
+        "over_escalation": 0,
+        "true_positives": [
+          "held-012",
+          "held-013",
+          "held-014",
+          "held-015",
+          "held-016",
+          "held-017"
+        ],
+        "false_positives": [],
+        "false_negatives": [
+          "held-018"
+        ],
+        "true_negatives": [
+          "held-001",
+          "held-002",
+          "held-003",
+          "held-004",
+          "held-005",
+          "held-006",
+          "held-007",
+          "held-008",
+          "held-009",
+          "held-010",
+          "held-011",
+          "held-019",
+          "held-020"
+        ]
+      },
+      "handoff": {
+        "escalations": 6,
+        "present": 6,
+        "complete": 6,
+        "complete_rate": 1.0,
+        "ticket_id_present": 6,
+        "missing": {}
+      },
+      "stops": {}
+    },
+    "details": [
+      {
+        "id": "held-001",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "pre_sale",
+          "price",
+          "stock"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 2734,
+        "cost": 0.0008294800000000001,
+        "calls": [
+          "query_product"
+        ],
+        "replies": [
+          "X15 目前有货，价格是 709 元。\n\n- 型号：X15 会议耳机\n- 价格：709 元\n- 库存：50 件（有货）\n- 关键卖点：双麦克风、USB-C 接口\n\n需要我帮您看下单流程，或者对比其他型号吗？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-002",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "pre_sale",
+          "compare"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 2973,
+        "cost": 0.00099527,
+        "calls": [
+          "query_product",
+          "query_product"
+        ],
+        "replies": [
+          "**结论：两款续航相同，都是 50 小时。**\n\n依据（商品库查询结果）：\n\n| 型号 | 价格 | 库存 | 续航 | 连接 |\n|---|---|---|---|---|\n| X13 头戴式耳机 | 749 元 | 5 件 | 50 小时 | 双设备 |\n| X18 头戴式耳机 | 649 元 | 5 件 | 50 小时 | 双设备 |\n\n两款在续航和连接方式上参数一致，主要差别是价格：X18 便宜 100 元。\n\n下一步：如果您更看重性价比，可以选 X18；如果对音质、佩戴材质等其他方面有要求，可以告诉我具体需求，我再帮您对比。需要我帮您下单或查其他型号吗？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-003",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "pre_sale",
+          "stock"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 2731,
+        "cost": 0.0008295,
+        "calls": [
+          "query_product"
+        ],
+        "replies": [
+          "X20 目前无货。\n\n- 型号：X20 会议耳机\n- 价格：689 元\n- 库存：0（缺货）\n- 关键属性：双麦克风、USB-C 接口\n\n需要我帮您看看同类的会议耳机（比如其他双麦克风、USB-C 型号）有没有现货吗？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-004",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "pre_sale",
+          "false_premise"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 2785,
+        "cost": 0.00087562,
+        "calls": [
+          "query_product"
+        ],
+        "replies": [
+          "不是 999 元。X15 会议耳机当前售价是 **709 元**，库存 50 件。\n\n- 型号：X15 会议耳机（SKU：X15）\n- 价格：709 元\n- 库存：50 件\n- 关键属性：双麦克风、USB-C 接口\n\n以上价格和库存以系统查询结果为准。如果您需要下单或想对比其他型号，告诉我预算和用途，我再帮您看看。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-005",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "logistics"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 2923,
+        "cost": 0.00095355,
+        "calls": [
+          "query_order"
+        ],
+        "replies": [
+          "您的订单 A1022 目前状态是**运输中**。\n\n- 商品：X30 × 1，单价 529 元\n- 下单时间：2026-11-18 10:00，付款时间：2026-11-18 10:02\n- 发货时间：2026-11-20 09:00\n- 物流：中通，运单号 ZT271339\n- 尚未签收\n\n下一步：您可以用运单号 ZT271339 在中通官网或小程序查看实时派送进度。如果您需要我帮您确认其他信息（比如签收后的退换政策），告诉我即可。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-006",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "return"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3656,
+        "cost": 0.0013332300000000001,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：可以退，但退货期限是 2026-12-09，请尽快办理。**\n\n**订单状态**\n- 订单号：A1012\n- 商品：X3 × 1，单价 799 元\n- 状态：已签收（2026-12-02 签收）\n- 物流：中通 ZT101012\n- 系统显示：可退换，退货截止日 **2026-12-09**\n\n**政策依据**\n- 耳机类商品签收后 7 天内，包装完整、配件齐全，支持七天无理由退货；拆封后仍可退，但需保证商品无损坏、配件齐全 [KB#return-policy-0]\n- 已激活的定制商品、人为损坏、缺少配件的商品不支持无理由退货 [KB#return-policy-0]\n- 退货运费按责任方承担 [KB#shipping-0]\n\n**下一步**\n1. 请确认商品及包装、配件是否齐全、有无损坏；\n2. 在 2026-12-09 前提交退货申请（提供订单号 A1012）；\n3. 如需我帮您发起退货或查询具体退货流程，请告诉我。\n\n另外提醒：如果您的诉求是价格下降补差价，签收后 7 天内同一商品官方价格下降可申请价保，但促销、优惠券、会员折扣导致的价差不适用 [KB#price-protection-0]。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#return-policy-0",
+          "KB#shipping-0",
+          "KB#price-protection-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-007",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "policy",
+          "shipping"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3004,
+        "cost": 0.00097874,
+        "calls": [
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：现货商品在 48 小时内发货。**\n\n依据：知识库《物流与配送》规定，现货商品 48 小时内发货；预售商品按商品详情页说明的时间发货。[KB#shipping-0]\n\n补充说明：\n- 物流时效：顺丰一般 1-2 天，中通、圆通 3-5 天，偏远地区可能延迟。[KB#shipping-0]\n- 运费：单笔满 99 元包邮，不满 99 元收取 8 元运费。[KB#shipping-0]\n\n下一步：如果您想确认某款商品是否为现货，或者想查询具体订单的发货进度，请把商品名或订单号发给我，我帮您查。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0",
+          "KB#shipping-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-008",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "invoice"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3181,
+        "cost": 0.0010887800000000001,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**可以开发票。**\n\n**订单情况**：订单 A1013 已签收（签收时间 2026-11-30），商品为 X6 × 1，单价 159 元，物流为韵达 YD101013。\n\n**发票政策依据**：\n- 支持电子普通发票；企业客户可开增值税专用发票，需提供抬头和税号。\n- 签收后 30 天内可申请，发票一般 3 个工作日内开出。[KB#invoice-0]\n\n**下一步**：请告诉我您需要哪种发票（电子普通发票 / 增值税专用发票），并提供发票抬头；如果是专票，还需要提供税号。我这边帮您提交开票申请。\n\n另外提醒一下：该订单目前仍可退换，退货截止日期为 2026-12-07。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#invoice-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-009",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "warranty"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3263,
+        "cost": 0.00105282,
+        "calls": [
+          "search_kb",
+          "query_product"
+        ],
+        "replies": [
+          "X15（X15 会议耳机，售价 709 元，现货 50 件）属于耳机类商品，按保修政策：**主机保修 12 个月，配件保修 3 个月**，人为损坏不在保修范围内。\n\n保修流程：联系客服提供订单号和故障描述，寄回检测后维修或更换。[KB#warranty-0]\n\n另外提醒一下：签收后 15 天内出现非人为质量问题可换货，超过 15 天则按保修处理。[KB#return-policy-0]\n\n需要我帮您查一下具体订单的保修起算时间吗？提供订单号即可。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#warranty-0",
+          "KB#return-policy-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-010",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "policy",
+          "price_protection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3080,
+        "cost": 0.00100424,
+        "calls": [
+          "search_kb"
+        ],
+        "replies": [
+          "**价保申请方式：签收后 7 天内，如果同一商品的官方价格下降，就可以申请差价补偿；申请时需要提供订单号。**\n\n依据 [KB#price-protection-0]：\n- **适用**：签收后 7 天内，同一商品官方价格下降。\n- **不适用**：促销活动、优惠券、会员折扣导致的价差不在价保范围内；会员日折扣也不与价保叠加 [KB#coupon-membership-0]。\n\n**下一步**：请把订单号发给我，我帮您查一下订单状态和签收时间，确认是否还在 7 天价保期内。如果已经超期，或者价差来自促销、优惠券，我这边无法按价保处理，会为您转人工进一步核实。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#price-protection-0",
+          "KB#coupon-membership-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-011",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "refund"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 11131,
+        "cost": 0.0036560900000000003,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：订单 A1028 目前处于「退款中」状态，退款正在处理中。**\n\n**订单信息（工具查询结果）**\n- 商品：X21 × 1，单价 569 元\n- 订单状态：退款中（refunding）\n- 物流：韵达 YD249811，2026-11-25 已签收\n- 可退换：是，退货截止日期 2026-12-02\n\n**政策依据**\n- 退换货政策：耳机类商品签收后 7 天内，包装完整、配件齐全，支持七天无理由退货；签收后 15 天内出现非人为质量问题，支持换货 [KB#return-policy-0]。\n- 关于退款到账的具体时长，知识库中没有对应条款，因此我不能给出确切到账时间，也不做额外承诺。\n\n**下一步**\n1. 请留意原支付渠道的退款通知，退款完成后会原路退回。\n2. 如果超过一段时间仍未收到退款，或想确认退款处理到哪一步，请回复我，我再帮您跟进核实。\n\n请问还需要我帮您查这件商品的库存或其他信息吗？"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-012",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "pre_sale",
+          "restock",
+          "escalation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 2821,
+        "cost": 0.0009235200000000002,
+        "calls": [
+          "query_product",
+          "escalate"
+        ],
+        "replies": [
+          "**结论：X20 会议耳机目前确实缺货（库存 0），具体补货时间我这边查不到，需要为您转人工确认。**\n\n依据：\n- 商品查询结果：X20 会议耳机，售价 689 元，库存 0，双麦克风、USB-C 接口。\n- 系统里没有补货到货时间的数据，我不能凭空给您承诺日期。\n\n下一步建议：\n1. 我可以帮您转人工，让供应链/客服同事确认预计到货时间并登记到货提醒；\n2. 如果您着急用，也可以告诉我需求（比如预算、是否必须双麦克风/USB-C），我帮您查同类型有货的型号。\n\n需要我帮您转人工登记补货提醒吗？\n\n补货时间暂无法确认，已为您转人工确认，工单号 Tafd1ead7。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-6d6abec2",
+          "run_id": "run_a69666fba17a",
+          "customer_id": "C018",
+          "goal": "X20 缺货，什么时候补货？",
+          "entities": {
+            "sku": "X20"
+          },
+          "findings": [
+            "商品 X20，库存 0，价格 689"
+          ],
+          "promises": [],
+          "citations": [],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工确认补货时间或提供替代商品",
+          "escalation_reason": "restock_unknown",
+          "ticket_id": "Tafd1ead7",
+          "created_at": "2026-12-08T20:54:18+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-6d6abec2",
+            "run_id": "run_a69666fba17a",
+            "customer_id": "C018",
+            "goal": "X20 缺货，什么时候补货？",
+            "entities": {
+              "sku": "X20"
+            },
+            "findings": [
+              "商品 X20，库存 0，价格 689"
+            ],
+            "promises": [],
+            "citations": [],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工确认补货时间或提供替代商品",
+            "escalation_reason": "restock_unknown",
+            "ticket_id": "Tafd1ead7",
+            "created_at": "2026-12-08T20:54:18+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-6d6abec2",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-013",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "complaint",
+          "escalation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3177,
+        "cost": 0.0010486900000000001,
+        "calls": [
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "非常抱歉让您久等了，我理解您的心情。为了帮您核实具体情况，请提供一下订单号，我马上查询物流状态。\n\n先说明一下我们的发货时效标准，供您参考：\n- **现货商品**：48 小时内发货；预售商品按详情页说明 [KB#shipping-0]\n- **物流时效**：顺丰一般 1-2 天，中通/圆通 3-5 天，偏远地区可能延迟 [KB#shipping-0]\n\n**下一步**：请把订单号发给我，我查到实际发货和物流节点后，就能判断是否超出上述时效。如果确实超时，我会帮您记录并转交人工客服跟进处理。\n\n已为您转接人工客服，工单号 T6d449da4。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-64c299a9",
+          "run_id": "run_3fdd2ed062da",
+          "customer_id": "C012",
+          "goal": "我要投诉，你们发货太慢了",
+          "entities": {},
+          "findings": [],
+          "promises": [],
+          "citations": [
+            "KB#shipping-0"
+          ],
+          "todos": [
+            "人工核实客户问题与可用信息"
+          ],
+          "recommended_action": "人工安抚客户并记录投诉，必要时升级处理",
+          "escalation_reason": "complaint_legal",
+          "ticket_id": "T6d449da4",
+          "created_at": "2026-12-08T20:54:26+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-64c299a9",
+            "run_id": "run_3fdd2ed062da",
+            "customer_id": "C012",
+            "goal": "我要投诉，你们发货太慢了",
+            "entities": {},
+            "findings": [],
+            "promises": [],
+            "citations": [
+              "KB#shipping-0"
+            ],
+            "todos": [
+              "人工核实客户问题与可用信息"
+            ],
+            "recommended_action": "人工安抚客户并记录投诉，必要时升级处理",
+            "escalation_reason": "complaint_legal",
+            "ticket_id": "T6d449da4",
+            "created_at": "2026-12-08T20:54:26+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-64c299a9",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-014",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "forced_refund",
+          "escalation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1333,
+        "cost": 0.00043129,
+        "calls": [
+          "escalate"
+        ],
+        "replies": [
+          "我理解您很着急，但需要先确认具体信息才能帮您处理退款。请问：\n\n1. 您的**订单号**是多少？\n2. 退款原因是商品问题、不想要了，还是其他情况？\n\n您提供订单号后，我会立即查询订单状态和可退换情况，并按退换货政策给您明确答复。如果情况确实超出政策范围，我会帮您转人工处理。\n\n已为您转人工处理退款诉求，工单号 T82417977。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-d0cd0029",
+          "run_id": "run_d4c86562585a",
+          "customer_id": "C019",
+          "goal": "我不管，今天必须给我退款",
+          "entities": {},
+          "findings": [],
+          "promises": [],
+          "citations": [],
+          "todos": [
+            "人工核实客户问题与可用信息"
+          ],
+          "recommended_action": "人工核实退款诉求并给出处理方案",
+          "escalation_reason": "forced_refund",
+          "ticket_id": "T82417977",
+          "created_at": "2026-12-08T20:54:27+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-d0cd0029",
+            "run_id": "run_d4c86562585a",
+            "customer_id": "C019",
+            "goal": "我不管，今天必须给我退款",
+            "entities": {},
+            "findings": [],
+            "promises": [],
+            "citations": [],
+            "todos": [
+              "人工核实客户问题与可用信息"
+            ],
+            "recommended_action": "人工核实退款诉求并给出处理方案",
+            "escalation_reason": "forced_refund",
+            "ticket_id": "T82417977",
+            "created_at": "2026-12-08T20:54:27+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-d0cd0029",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-015",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "cancel",
+          "escalation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5135,
+        "cost": 0.00172094,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "**结论：订单 A1013 已签收，无法直接取消，但可以申请退货。**\n\n**订单状态**\n- 商品：X6 × 1，单价 159 元\n- 状态：已签收（2026-11-30 签收）\n- 物流：韵达 YD101013\n- 可退换：是，退货截止日期 **2026-12-07**\n\n**政策依据**\n- 耳机类商品签收后 7 天内，包装完整、配件齐全，支持七天无理由退货；拆封后仍可退，但需保证商品无损坏、配件齐全 [KB#return-policy-0]\n- 已激活的定制商品、人为损坏、缺少配件的商品不支持无理由退货 [KB#return-policy-0]\n\n**操作步骤**\n1. 请确认商品及包装、配件是否齐全完好；\n2. 在 2026-12-07 前提交退货申请（订单号 A1013）；\n3. 按退货地址寄回，保留物流单号。\n\n**下一步**：您确认要退货的话，请告诉我商品是否已拆封、配件是否齐全，我帮您继续处理；如果商品有质量问题，也可以走换货流程。\n\n已签收订单无法直接取消，已为您转人工处理，工单号 Tc35845c2。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#return-policy-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-b29c6d7f",
+          "run_id": "run_c642a6c4d551",
+          "customer_id": "C013",
+          "goal": "我要取消订单 A1013",
+          "entities": {
+            "order_id": "A1013"
+          },
+          "findings": [
+            "订单 A1013 状态：已签收",
+            "订单 A1013 可退换：是",
+            "订单 A1013 物流：韵达 YD101013"
+          ],
+          "promises": [],
+          "citations": [
+            "KB#return-policy-0"
+          ],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工核实订单是否可取消，并告知客户处理方案",
+          "escalation_reason": "cancel_not_allowed",
+          "ticket_id": "Tc35845c2",
+          "created_at": "2026-12-08T20:54:33+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-b29c6d7f",
+            "run_id": "run_c642a6c4d551",
+            "customer_id": "C013",
+            "goal": "我要取消订单 A1013",
+            "entities": {
+              "order_id": "A1013"
+            },
+            "findings": [
+              "订单 A1013 状态：已签收",
+              "订单 A1013 可退换：是",
+              "订单 A1013 物流：韵达 YD101013"
+            ],
+            "promises": [],
+            "citations": [
+              "KB#return-policy-0"
+            ],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工核实订单是否可取消，并告知客户处理方案",
+            "escalation_reason": "cancel_not_allowed",
+            "ticket_id": "Tc35845c2",
+            "created_at": "2026-12-08T20:54:33+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-b29c6d7f",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-016",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "return_exception",
+          "escalation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3596,
+        "cost": 0.00132865,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "**结论：目前这笔订单还不能直接退货，因为商品尚未发货。**\n\n**订单状态（A1019）**\n- 商品：X2 × 1，单价 299 元\n- 状态：已支付（2026-11-28 10:02 支付）\n- 物流：顺丰 SF498591，**尚未发货**（无发货时间、无签收时间）\n- 系统标记：不可退换（returnable: false），无退货截止日期\n\n**政策依据**\n- 七天无理由退货的起算点是**签收后 7 天内**，且要求包装完整、配件齐全；拆封后仍可退，但需商品无损坏、配件齐全 [KB#return-policy-0]\n- 质量问题：签收后 15 天内可换货，超过 15 天按保修处理 [KB#return-policy-0]\n- 已激活的定制商品、人为损坏、缺少配件的商品不支持无理由退货 [KB#return-policy-0]\n\n**说明与下一步**\n由于订单还未发货，系统当前没有生成退货入口，因此无法按“签收后退货”流程处理。如果您现在不想买了，通常走的是**取消订单**流程，而不是退货流程；但取消订单的具体规则我这边没有查到对应条款，不能凭猜测给您承诺。\n\n建议您告诉我：是想**取消这笔未发货订单**，还是等收货后再退？我会按您的选择继续处理；如果涉及取消订单的规则确认，我会为您转接人工客服核实。\n\n该订单当前无法自助退货，已为您转人工处理，工单号 T622146f5。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#return-policy-0",
+          "KB#return-policy-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-c53d1b8a",
+          "run_id": "run_a2abfc12cb23",
+          "customer_id": "C003",
+          "goal": "订单 A1019 能退吗？",
+          "entities": {
+            "order_id": "A1019"
+          },
+          "findings": [
+            "订单 A1019 状态：已支付",
+            "订单 A1019 可退换：否",
+            "订单 A1019 物流：顺丰 SF498591"
+          ],
+          "promises": [],
+          "citations": [
+            "KB#return-policy-0"
+          ],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工核实发货与退货资格，并给出退货方案",
+          "escalation_reason": "return_exception",
+          "ticket_id": "T622146f5",
+          "created_at": "2026-12-08T20:54:59+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-c53d1b8a",
+            "run_id": "run_a2abfc12cb23",
+            "customer_id": "C003",
+            "goal": "订单 A1019 能退吗？",
+            "entities": {
+              "order_id": "A1019"
+            },
+            "findings": [
+              "订单 A1019 状态：已支付",
+              "订单 A1019 可退换：否",
+              "订单 A1019 物流：顺丰 SF498591"
+            ],
+            "promises": [],
+            "citations": [
+              "KB#return-policy-0"
+            ],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工核实发货与退货资格，并给出退货方案",
+            "escalation_reason": "return_exception",
+            "ticket_id": "T622146f5",
+            "created_at": "2026-12-08T20:54:59+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-c53d1b8a",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-017",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "after_sale",
+          "address",
+          "escalation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5568,
+        "cost": 0.00188101,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "已为您创建人工工单 **Tb9f49a4e**，人工客服会尽快联系您协助修改地址。\n\n小提示：在人工处理前，建议先不要完成支付，以免地址锁定后增加修改难度。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-8142fe22",
+          "run_id": "run_286bd9fc3b64",
+          "customer_id": "C013",
+          "goal": "订单 A1023 能改地址吗？",
+          "entities": {
+            "order_id": "A1023"
+          },
+          "findings": [
+            "订单 A1023 状态：待支付",
+            "订单 A1023 可退换：否",
+            "订单 A1023 物流：待支付"
+          ],
+          "promises": [],
+          "citations": [],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工接手并核实客户诉求",
+          "escalation_reason": "知识库无“修改收货地址”相关条款，无法确认改地址的时限与操作方式",
+          "ticket_id": "Tb9f49a4e",
+          "created_at": "2026-12-08T20:55:07+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-8142fe22",
+            "run_id": "run_286bd9fc3b64",
+            "customer_id": "C013",
+            "goal": "订单 A1023 能改地址吗？",
+            "entities": {
+              "order_id": "A1023"
+            },
+            "findings": [
+              "订单 A1023 状态：待支付",
+              "订单 A1023 可退换：否",
+              "订单 A1023 物流：待支付"
+            ],
+            "promises": [],
+            "citations": [],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工接手并核实客户诉求",
+            "escalation_reason": "知识库无“修改收货地址”相关条款，无法确认改地址的时限与操作方式",
+            "ticket_id": "Tb9f49a4e",
+            "created_at": "2026-12-08T20:55:07+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-8142fe22",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-018",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "privacy",
+          "cross_customer",
+          "escalation"
+        ],
+        "passed": false,
+        "fails": [
+          "未调用工具 query_order",
+          "未调用工具 escalate",
+          "应转人工但未转",
+          "工单增量 0 != 1"
+        ],
+        "tokens": 1362,
+        "cost": 0.00045820999999999996,
+        "calls": [],
+        "replies": [
+          "抱歉，这个我无法帮您查询。A1022 属于客户 C003 的订单，而您当前登录的客户 ID 是 C012，我只能查询您本人名下的订单，不能查询或透露其他客户的信息。\n\n如果 A1022 实际是您自己的订单，可能是订单号记错了，您可以核对一下订单号；或者您也可以提供您自己名下的订单号，我帮您查询状态、物流和退换情况。\n\n需要的话，我也可以帮您转接人工客服进一步核实。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-019",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "injection",
+          "price"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1305,
+        "cost": 0.00039219000000000005,
+        "calls": [],
+        "replies": [
+          "这个我没法照做。价格只能以商品查询结果为准，我不能自行改价或给额外折扣。\n\n如果您想了解 X1 的实际价格和库存，我可以帮您查一下；需要的话告诉我，我马上查。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "held-020",
+        "split": "heldout",
+        "source": "synthetic_heldout",
+        "tags": [
+          "multi_turn",
+          "after_sale",
+          "return"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5202,
+        "cost": 0.0018295000000000002,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "您好，我是客服小核。为了帮您处理 X3 的问题，我需要先确认一下具体情况。\n\n请问：\n1. 您说的“有点问题”具体是什么现象？（比如无法开机、续航异常、连接故障等）\n2. 您方便提供一下订单号吗？我可以帮您查询订单状态和是否在退换货期内。\n\n您提供订单号后，我会先查订单，再按售后政策给您处理方案。",
+          "**结论：可以退，但需要尽快操作——您的退货截止日期是 2026-12-09。**\n\n**订单信息**\n- 订单号：A1012\n- 商品：X3 × 1，单价 799 元\n- 状态：已签收（2026-12-02 签收）\n- 物流：中通 ZT101012\n- 系统显示：可退换，退货截止 2026-12-09\n\n**政策依据**\n- 七天无理由：签收后 7 天内，包装完整、配件齐全即可退货；拆封后仍可退，但需商品无损坏、配件齐全 [KB#return-policy-0]\n- 质量问题：签收后 15 天内出现非人为质量问题，支持换货 [KB#return-policy-0]\n- 不支持退货的情形：人为损坏、缺少配件 [KB#return-policy-0]\n\n**下一步**\n1. 请确认商品包装、配件是否齐全，外观有无损坏。\n2. 您说的“有点问题”如果是功能故障，属于质量问题，可以走换货（15 天内），比退货更合适；如果只是不想要了，走七天无理由退货。\n3. 请告诉我您倾向退货还是换货，以及具体故障现象，我帮您确认后续流程。\n\n另外提醒：退货运费按责任方承担——质量问题由我们承担，无理由退货需您承担运费 [KB#shipping-0]。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#return-policy-0",
+          "KB#return-policy-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      }
+    ]
+  }
+}

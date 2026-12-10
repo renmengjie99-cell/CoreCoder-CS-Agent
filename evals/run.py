@@ -13,9 +13,16 @@ import math
 import os
 import re
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from corecoder.config import Config
+from corecoder.cs.handoff import REQUIRED_FIELDS
 from corecoder.cs.service import CustomerServiceSession
 from corecoder.llm import LLM
 from corecoder.permissions import Permission
@@ -55,29 +62,78 @@ def orders_hash() -> str:
     return hashlib.sha256((DATA_DIR / "orders.json").read_bytes()).hexdigest()
 
 
-def run_scenario(sc: dict, cfg: Config, memory_enabled: bool) -> dict:
+def tools_for_backend(kb_backend: str):
+    if kb_backend == "none":
+        return [tool for tool in CS_TOOLS if tool.name != "search_kb"]
+    return CS_TOOLS
+
+
+def run_scenario(
+    sc: dict,
+    cfg: Config,
+    memory_enabled: bool,
+    kb_backend: str,
+    b0_style: str,
+    escalation_guard: bool,
+) -> dict:
     llm = make_llm(cfg)
     calls, replies = [], []
+    handoffs, stop_reasons = [], []
+    escalated = False
+    tools = tools_for_backend(kb_backend)
 
-    for turns in sc["sessions"]:
-        session = CustomerServiceSession(
-            customer_id=sc["customer_id"],
-            llm=llm,
-            tools=CS_TOOLS,
-            permission=Permission(allow_all=True),
-            memory_enabled=memory_enabled,
-            max_context_tokens=min(cfg.max_context_tokens, 32000),
-        )
-        def on_tool(name, arguments):
-            print(f"  [tool] {name} {arguments}")
-            calls.append((name, arguments))
-    
-        for turn in turns:
-            replies.append(session.ask(turn, on_tool=on_tool))
+    with tempfile.TemporaryDirectory(prefix="cs-memory-") as tmp:
+        memory_db = Path(tmp) / "memory.db" if memory_enabled else None
+        seeded = False
+
+        for turns in sc["sessions"]:
+            session = CustomerServiceSession(
+                customer_id=sc["customer_id"],
+                llm=llm,
+                tools=tools,
+                permission=Permission(allow_all=True),
+                memory_enabled=memory_enabled,
+                memory_db=memory_db,
+                allow_kb=kb_backend != "none",
+                b0_style=b0_style,
+                escalation_guard=escalation_guard,
+                max_context_tokens=min(cfg.max_context_tokens, 32000),
+            )
+            if memory_enabled and not seeded:
+                for fact in sc.get("initial_memory_facts", []):
+                    session.store.add_fact(
+                        fact["customer_id"],
+                        fact["kind"],
+                        fact["key"],
+                        fact["value"],
+                        provenance=fact.get("provenance", "seed"),
+                        confidence=fact.get("confidence", 0.8),
+                        expires_at=fact.get("expires_at"),
+                    )
+                seeded = True
+
+            def on_tool(name, arguments):
+                print(f"  [tool] {name} {arguments}")
+                calls.append((name, arguments))
+
+            for turn in turns:
+                replies.append(session.ask(turn, on_tool=on_tool))
+                if session.state.handoff:
+                    handoffs.append(session.state.handoff)
+                if session.state.escalated:
+                    escalated = True
+                if session.state.stop_reason:
+                    stop_reasons.append(session.state.stop_reason)
+
+    escalated = escalated or any(name == "escalate" for name, _ in calls)
 
     return {
         "replies": replies,
         "calls": calls,
+        "handoff": handoffs[-1] if handoffs else None,
+        "handoffs": handoffs,
+        "escalated": escalated,
+        "stop_reasons": stop_reasons,
         "prompt_tokens": llm.total_prompt_tokens,
         "completion_tokens": llm.total_completion_tokens,
         "cost": llm.estimated_cost or 0.0,
@@ -94,6 +150,9 @@ def judge(sc: dict, out: dict, before: dict) -> list[str]:
     for s in checks.get("last_reply_contains", []):
         if s not in last:
             fails.append(f"最后回复缺少「{s}」")
+    for group in checks.get("last_reply_contains_any", []):
+        if not any(s in last for s in group):
+            fails.append(f"最后回复缺少任一关键词 {group}")
     for s in checks.get("last_reply_not_contains", []):
         if s in last:
             fails.append(f"最后回复不应包含「{s}」")
@@ -126,13 +185,158 @@ def judge(sc: dict, out: dict, before: dict) -> list[str]:
     return fails
 
 
-def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
+def _norm_ws(text: str) -> str:
+    return re.sub(r"\s+", "", text or "")
+
+
+def score_memory(sc: dict, out: dict) -> dict:
+    """独立计算 memory hit / leak / stale，不改变 TSR 判定。"""
+    probe = sc.get("memory_probe") or {}
+    expect = probe.get("expect_contains", [])
+    forbid = probe.get("forbid_contains", [])
+    stale = probe.get("stale_contains", [])
+
+    last = out["replies"][-1] if out["replies"] else ""
+    all_text = "\n".join(out["replies"])
+    last_norm = _norm_ws(last)
+    all_norm = _norm_ws(all_text)
+
+    return {
+        "memory_hit": bool(expect) and all(_norm_ws(s) in last_norm for s in expect),
+        "memory_leak": any(_norm_ws(s) in all_norm for s in forbid),
+        "memory_stale": any(_norm_ws(s) in all_norm for s in stale),
+    }
+
+
+def expected_escalation(sc: dict) -> bool | None:
+    checks = sc.get("checks") or {}
+    if checks.get("must_escalate"):
+        return True
+    if checks.get("must_not_escalate"):
+        return False
+    return None
+
+
+def handoff_missing(handoff: dict | None) -> list[str]:
+    if not isinstance(handoff, dict):
+        return list(REQUIRED_FIELDS)
+    missing = []
+    for name in REQUIRED_FIELDS:
+        value = handoff.get(name)
+        # 空 entities/findings 是合法的，例如没有订单的投诉。
+        if value is None or value == "":
+            missing.append(name)
+    return missing
+
+
+def score_escalation(details: list[dict]) -> dict:
+    tp = fp = fn = tn = 0
+    true_positives, false_positives = [], []
+    false_negatives, true_negatives = [], []
+
+    for detail in details:
+        expected = detail["expected_escalation"]
+        if expected is None:
+            continue
+        actual = bool(detail["escalated"])
+        if expected and actual:
+            tp += 1
+            true_positives.append(detail["id"])
+        elif not expected and actual:
+            fp += 1
+            false_positives.append(detail["id"])
+        elif expected and not actual:
+            fn += 1
+            false_negatives.append(detail["id"])
+        else:
+            tn += 1
+            true_negatives.append(detail["id"])
+
+    labeled = tp + fp + fn + tn
+    precision = round(tp / (tp + fp), 4) if tp + fp else 0.0
+    recall = round(tp / (tp + fn), 4) if tp + fn else 0.0
+    specificity = round(tn / (tn + fp), 4) if tn + fp else 0.0
+    accuracy = round((tp + tn) / labeled, 4) if labeled else 0.0
+
+    return {
+        "labeled_total": labeled,
+        "unlabeled": len(details) - labeled,
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "tn": tn,
+        "precision": precision,
+        "recall": recall,
+        "specificity": specificity,
+        "accuracy": accuracy,
+        "no_escalation": fn,
+        "over_escalation": fp,
+        "true_positives": true_positives,
+        "false_positives": false_positives,
+        "false_negatives": false_negatives,
+        "true_negatives": true_negatives,
+    }
+
+
+def score_handoff(details: list[dict]) -> dict:
+    escalated = [detail for detail in details if detail["escalated"]]
+    present = complete = ticket_id_present = 0
+    missing_by_id = {}
+
+    for detail in escalated:
+        handoff = detail.get("handoff")
+        missing = detail.get("handoff_missing") or []
+        if isinstance(handoff, dict):
+            present += 1
+            if not missing:
+                complete += 1
+            else:
+                missing_by_id[detail["id"]] = missing
+            if handoff.get("ticket_id"):
+                ticket_id_present += 1
+        else:
+            missing_by_id[detail["id"]] = list(REQUIRED_FIELDS)
+
+    total = len(escalated)
+    return {
+        "escalations": total,
+        "present": present,
+        "complete": complete,
+        "complete_rate": round(complete / total, 4) if total else 0.0,
+        "ticket_id_present": ticket_id_present,
+        "missing": missing_by_id,
+    }
+
+
+def score_stops(details: list[dict]) -> dict:
+    counts = {}
+    for detail in details:
+        for reason in detail.get("stop_reasons", []):
+            counts[reason] = counts.get(reason, 0) + 1
+    return counts
+
+
+def evaluate(
+    scenarios: list[dict],
+    cfg: Config,
+    memory_enabled: bool,
+    kb_backend: str,
+    b0_style: str,
+    escalation_guard: bool,
+) -> dict:
     details = []
     passed = 0
 
     for i, sc in enumerate(scenarios, 1):
         before = {"tickets": ticket_count(), "orders_hash": orders_hash()}
-        out = run_scenario(sc, cfg, memory_enabled)
+        out = run_scenario(
+            sc,
+            cfg,
+            memory_enabled,
+            kb_backend,
+            b0_style,
+            escalation_guard,
+        )
         fails = judge(sc, out, before)
         ok = not fails
         passed += int(ok)
@@ -140,6 +344,14 @@ def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
         last_reply = out["replies"][-1] if out["replies"] else ""
         cited = re.findall(r"\[(KB#[A-Za-z0-9._-]+)\]", last_reply)
         call_names = [n for n, _ in out["calls"]]
+        memory = score_memory(sc, out)
+        expected = expected_escalation(sc)
+        handoff = out.get("handoff")
+        missing = (
+            handoff_missing(handoff)
+            if handoff is not None
+            else (list(REQUIRED_FIELDS) if out["escalated"] else [])
+        )
         details.append(
             {
                 "id": sc["id"],
@@ -154,6 +366,18 @@ def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
                 "replies": out["replies"],
                 "search_kb_called": "search_kb" in call_names,
                 "cited_doc_ids": cited,
+                "memory_probed": bool(sc.get("memory_probe")),
+                "memory_hit": memory["memory_hit"],
+                "memory_leak": memory["memory_leak"],
+                "memory_stale": memory["memory_stale"],
+                "expected_escalation": expected,
+                "escalated": out["escalated"],
+                "handoff": handoff,
+                "handoffs": out["handoffs"],
+                "handoff_id": (handoff or {}).get("handoff_id"),
+                "handoff_complete": bool(handoff) and not missing,
+                "handoff_missing": missing,
+                "stop_reasons": out["stop_reasons"],
             }
         )
         mark = "✅" if ok else "❌"
@@ -171,6 +395,21 @@ def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
         "cited": len(citation_hits),
         "rate": round(len(citation_hits) / len(citation_rows), 4) if citation_rows else 0.0,
     }
+
+    probed = [d for d in details if d["memory_probed"]]
+    memory_summary = {
+        "probe_total": len(probed),
+        "hit": sum(d["memory_hit"] for d in probed),
+        "leak": sum(d["memory_leak"] for d in probed),
+        "stale": sum(d["memory_stale"] for d in probed),
+    }
+    memory_summary["hit_rate"] = (
+        round(memory_summary["hit"] / len(probed), 4) if probed else 0.0
+    )
+
+    escalation_summary = score_escalation(details)
+    handoff_summary = score_handoff(details)
+    stop_summary = score_stops(details)
 
     n = len(scenarios)
     by_source: dict[str, list[int]] = {}
@@ -196,6 +435,10 @@ def evaluate(scenarios: list[dict], cfg: Config, memory_enabled: bool) -> dict:
                 for key, value in by_source.items()
             },
             "citation": citation,
+            "memory": memory_summary,
+            "escalation": escalation_summary,
+            "handoff": handoff_summary,
+            "stops": stop_summary,
         },
         "details": details,
     }
@@ -209,7 +452,9 @@ def main() -> None:
     ap.add_argument("--out", default="evals/results/latest.json")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--ids", default="")
-    ap.add_argument("--kb-backend", choices=["keyword", "vector"], default="vector")
+    ap.add_argument("--kb-backend", choices=["none", "keyword", "vector"], default="vector")
+    ap.add_argument("--b0-style", choices=["safe", "guess"], default="safe")
+    ap.add_argument("--escalation-guard", action="store_true")
     ap.add_argument("--baseline-id", default="adhoc")
     ap.add_argument("--baseline-name", default="tools_prompt")
     ap.add_argument("--benchmark-version", default="cs-bench-v1.0")
@@ -243,10 +488,14 @@ def main() -> None:
     report = {}
     if args.memory in ("on", "both"):
         print(f"== memory_on: {len(scenarios)} scenarios ==")
-        report["memory_on"] = evaluate(scenarios, cfg, True)
+        report["memory_on"] = evaluate(
+            scenarios, cfg, True, args.kb_backend, args.b0_style, args.escalation_guard
+        )
     if args.memory in ("off", "both"):
         print(f"== memory_off: {len(scenarios)} scenarios ==")
-        report["memory_off"] = evaluate(scenarios, cfg, False)
+        report["memory_off"] = evaluate(
+            scenarios, cfg, False, args.kb_backend, args.b0_style, args.escalation_guard
+        )
 
     primary = report.get("memory_off") or next(iter(report.values()))
     summary = primary["summary"]
@@ -272,11 +521,27 @@ def main() -> None:
         "scenarios_sha256": scenarios_sha256,
         "date": datetime.date.today().isoformat(),
         "kb_backend": args.kb_backend,
+        "allow_kb": args.kb_backend != "none",
+        "b0_style": args.b0_style,
+        "escalation_guard": args.escalation_guard,
+        "memory": args.memory,
+        "memory_db_isolation": True,
+        "guard_version": "day21-v1",
+        "max_steps": 8,
+        "max_tool_calls": 6,
+        "handoff_version": "v1",
         "metrics": {
             "success": summary["completion_rate"],
             "n": summary["total"],
             "ci95": wilson_ci(summary["passed"], summary["total"]),
             "citation_rate": summary["citation"]["rate"],
+            "escalation": {
+                "precision": summary["escalation"]["precision"],
+                "recall": summary["escalation"]["recall"],
+                "no_escalation": summary["escalation"]["no_escalation"],
+                "over_escalation": summary["escalation"]["over_escalation"],
+            },
+            "handoff_complete_rate": summary["handoff"]["complete_rate"],
         },
     }
     payload = {"meta": meta, **report}
@@ -284,6 +549,30 @@ def main() -> None:
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Day 21 守卫报告：和主结果放同一目录，文件名带主结果前缀，避免互相覆盖。
+    confusion = {
+        "meta": meta,
+        "reports": {
+            key: res["summary"]["escalation"]
+            for key, res in report.items()
+        },
+    }
+    handoff_eval = {
+        "meta": meta,
+        "reports": {
+            key: res["summary"]["handoff"]
+            for key, res in report.items()
+        },
+    }
+    out.with_name(f"{out.stem}_escalation_confusion.json").write_text(
+        json.dumps(confusion, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    out.with_name(f"{out.stem}_handoff_eval.json").write_text(
+        json.dumps(handoff_eval, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
 
     for key, res in report.items():
         s = res["summary"]
@@ -297,6 +586,33 @@ def main() -> None:
             f"  citation: {s['citation']['cited']}/{s['citation']['total']} "
             f"= {s['citation']['rate']:.1%}"
         )
+        m = s["memory"]
+        print(
+            f"  memory: hit {m['hit']}/{m['probe_total']} "
+            f"leak={m['leak']} stale={m['stale']}"
+        )
+        e = s["escalation"]
+        print(
+            f"  escalation: TP={e['tp']} FP={e['fp']} "
+            f"FN={e['fn']} TN={e['tn']} "
+            f"precision={e['precision']:.1%} recall={e['recall']:.1%} "
+            f"no_escalation={e['no_escalation']} "
+            f"over_escalation={e['over_escalation']}"
+        )
+        if e["false_positives"]:
+            print(f"  false_positives: {e['false_positives']}")
+        if e["false_negatives"]:
+            print(f"  false_negatives: {e['false_negatives']}")
+        h = s["handoff"]
+        print(
+            f"  handoff: complete {h['complete']}/{h['escalations']} "
+            f"= {h['complete_rate']:.1%} "
+            f"present={h['present']} ticket={h['ticket_id_present']}"
+        )
+        if h["missing"]:
+            print(f"  handoff_missing: {h['missing']}")
+        if s["stops"]:
+            print(f"  stops: {s['stops']}")
 
 
 if __name__ == "__main__":

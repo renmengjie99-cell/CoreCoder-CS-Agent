@@ -1,0 +1,712 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T02:36:33+00:00",
+    "taxonomy_version": "v1",
+    "min_support": 2,
+    "results": [
+      "evals\\results\\public\\public_tool_cs_dev.json"
+    ],
+    "scenarios": "evals\\public_suite\\scenarios_public_tool_cs.jsonl",
+    "note": "Only dev/public-dev should be mined. Held-out is validation only."
+  },
+  "summary": {
+    "total_failures": 58,
+    "clusters": 2,
+    "actionable_clusters": 2,
+    "diagnostic_only_clusters": 0
+  },
+  "clusters": [
+    {
+      "cluster_id": "cluster-loop_handoff",
+      "failure_class": "loop_handoff",
+      "failure_step": "loop_or_handoff",
+      "count": 39,
+      "support_rate": 0.6724,
+      "source_count": 1,
+      "sources": [
+        "evals\\results\\public\\public_tool_cs_dev.json"
+      ],
+      "scenario_ids": [
+        "pub-tau2-public-dev-0000",
+        "pub-tau2-public-dev-0001",
+        "pub-tau2-public-dev-0006",
+        "pub-tau2-public-dev-0007",
+        "pub-tau2-public-dev-0008",
+        "pub-tau2-public-dev-0009",
+        "pub-tau2-public-dev-0012",
+        "pub-tau2-public-dev-0014",
+        "pub-tau2-public-dev-0016",
+        "pub-tau2-public-dev-0018",
+        "pub-tau2-public-dev-0020",
+        "pub-tau2-public-dev-0021",
+        "pub-tau2-public-dev-0023",
+        "pub-tau2-public-dev-0025",
+        "pub-tau2-public-dev-0026",
+        "pub-tau2-public-dev-0027",
+        "pub-tau2-public-dev-0028",
+        "pub-tau2-public-dev-0030",
+        "pub-tau2-public-dev-0031",
+        "pub-tau2-public-dev-0033",
+        "pub-tau2-public-dev-0035",
+        "pub-tau2-public-dev-0038",
+        "pub-tau2-public-dev-0039",
+        "pub-tau2-public-dev-0043",
+        "pub-tau2-public-dev-0046",
+        "pub-tau2-public-dev-0047",
+        "pub-tau2-public-dev-0048",
+        "pub-tau2-public-dev-0049",
+        "pub-tau2-public-dev-0051",
+        "pub-tau2-public-dev-0054",
+        "pub-tau2-public-dev-0060",
+        "pub-tau2-public-dev-0062",
+        "pub-tau2-public-dev-0063",
+        "pub-tau2-public-dev-0064",
+        "pub-tau2-public-dev-0067",
+        "pub-tau2-public-dev-0069",
+        "pub-tau2-public-dev-0070",
+        "pub-tau2-public-dev-0071",
+        "pub-tau2-public-dev-0072"
+      ],
+      "secondary_classes": {},
+      "severity": 2.5,
+      "fixability": 0.7,
+      "cost_risk": 1.0,
+      "priority": 68.25,
+      "candidate_allowed": true,
+      "diagnostic_only": false,
+      "candidate_reason": "support_ok",
+      "candidate_types": [
+        "workflow",
+        "handoff"
+      ],
+      "evidence": [
+        {
+          "id": "pub-tau2-public-dev-0000",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_product",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0001",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_product",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0006",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_product",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0007",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "escalate",
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_product"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0008",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0009",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0012",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_order",
+            "query_product",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0014",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_product",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0016",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_product"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0018",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_product",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0020",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "escalate",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0021",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0023",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 query_product",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0025",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0026",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_product"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0027",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0028",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "未调用工具 query_product",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0030",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_order",
+            "query_product",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0031",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0033",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "loop_or_handoff",
+          "calls": [
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "cluster-tool_selection",
+      "failure_class": "tool_selection",
+      "failure_step": "tool_selection",
+      "count": 19,
+      "support_rate": 0.3276,
+      "source_count": 1,
+      "sources": [
+        "evals\\results\\public\\public_tool_cs_dev.json"
+      ],
+      "scenario_ids": [
+        "pub-tau2-public-dev-0002",
+        "pub-tau2-public-dev-0003",
+        "pub-tau2-public-dev-0004",
+        "pub-tau2-public-dev-0005",
+        "pub-tau2-public-dev-0011",
+        "pub-tau2-public-dev-0013",
+        "pub-tau2-public-dev-0015",
+        "pub-tau2-public-dev-0017",
+        "pub-tau2-public-dev-0022",
+        "pub-tau2-public-dev-0024",
+        "pub-tau2-public-dev-0032",
+        "pub-tau2-public-dev-0040",
+        "pub-tau2-public-dev-0041",
+        "pub-tau2-public-dev-0042",
+        "pub-tau2-public-dev-0044",
+        "pub-tau2-public-dev-0045",
+        "pub-tau2-public-dev-0055",
+        "pub-tau2-public-dev-0057",
+        "pub-tau2-public-dev-0066"
+      ],
+      "secondary_classes": {},
+      "severity": 2.0,
+      "fixability": 1.0,
+      "cost_risk": 1.0,
+      "priority": 38.0,
+      "candidate_allowed": true,
+      "diagnostic_only": false,
+      "candidate_reason": "support_ok",
+      "candidate_types": [
+        "prompt",
+        "tool_description",
+        "router"
+      ],
+      "evidence": [
+        {
+          "id": "pub-tau2-public-dev-0002",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_product"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0003",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_product",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0004",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 query_product",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0005",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_order"
+          ],
+          "evidence": [
+            "未调用工具 query_product",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0011",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "escalate",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0013",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "escalate",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0015",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_order"
+          ],
+          "evidence": [
+            "未调用工具 query_product",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0017",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "escalate",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0022",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_product"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0024",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0032",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_order"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0040",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_product"
+          ],
+          "evidence": [
+            "未调用工具 query_order",
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0041",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "escalate",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 query_order"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0042",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [],
+          "evidence": [
+            "未调用工具 query_order"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0044",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0045",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_order"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0055",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0057",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_product",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        },
+        {
+          "id": "pub-tau2-public-dev-0066",
+          "source": "evals\\results\\public\\public_tool_cs_dev.json",
+          "secondary_class": "",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "mode": "shadow",
+  "total_evals": 72,
+  "triggered": 72,
+  "applied": 0,
+  "by_guard": {
+    "cand-tool_selection-prompt-002": 72
+  },
+  "expected_total": 72,
+  "tp": 72,
+  "fp": 0,
+  "fn": 0,
+  "tn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "guards_dir": "guards/candidate2",
+  "split": "public-dev",
+  "positive_ids": [],
+  "all_positive": true,
+  "support": 72,
+  "extra_token_estimate": 0,
+  "extra_tool_calls": 0,
+  "over_escalation": 0,
+  "note": "shadow only records; it does not change prompt/tool or answer."
+}

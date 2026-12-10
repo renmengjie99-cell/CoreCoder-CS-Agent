@@ -13,6 +13,7 @@ import subprocess
 import threading
 from typing import ClassVar
 
+from ..cs.sandbox import SandboxPolicy
 from ..shell import run_shell
 from .base import Tool
 
@@ -75,13 +76,22 @@ class BashTool(Tool):
     }
 
     def execute(self, command: str, timeout: int = 120) -> str:
+        # structured sandbox: path jail / network deny / timeout / output cap
+        policy = SandboxPolicy.from_env()
+        cwd = get_tracked_cwd() or os.getcwd()
+        sandbox_warning = policy.check_command(command, cwd=cwd)
+        if sandbox_warning:
+            return (
+                f"⚠ Sandbox blocked: {sandbox_warning}\n"
+                f"Command: {command}\n"
+                "If intentional, narrow the command to the sandbox root or disable CS_SANDBOX."
+            )
+        timeout = policy.clamp_timeout(timeout)
+
         # safety check
         warning = _check_dangerous(command)
         if warning:
             return f"⚠ Blocked: {warning}\nCommand: {command}\nIf intentional, modify the command to be more specific."
-
-        # use this thread's own tracked working directory
-        cwd = get_tracked_cwd() or os.getcwd()
 
         try:
             proc = run_shell(
@@ -104,12 +114,7 @@ class BashTool(Tool):
             if proc.returncode != 0:
                 out += f"\n[exit code: {proc.returncode}]"
             # keep head + tail to preserve the most useful info
-            if len(out) > 15_000:
-                out = (
-                    out[:6000]
-                    + f"\n\n... truncated ({len(out)} chars total) ...\n\n"
-                    + out[-3000:]
-                )
+            out = policy.truncate_output(out)
             return out.strip() or "(no output)"
         except subprocess.TimeoutExpired:
             return f"Error: timed out after {timeout}s"

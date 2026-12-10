@@ -1,0 +1,14 @@
+{
+  "mode": "active",
+  "total_evals": 2,
+  "triggered": 0,
+  "applied": 0,
+  "by_guard": {},
+  "expected_total": 0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0,
+  "tn": 0,
+  "precision": 0.0,
+  "recall": 0.0
+}

@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "da053cb85acfda45ead67367bb93ba33806e1382fe6c7f97736998dac997f32b",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "metrics": {
+      "success": 0.0,
+      "n": 1,
+      "ci95": [
+        0.0,
+        0.7935
+      ],
+      "citation_rate": 0.0
+    }
+  },
+  "memory_on": {
+    "summary": {
+      "total": 1,
+      "passed": 0,
+      "completion_rate": 0.0,
+      "avg_tokens": 11503.0,
+      "avg_cost": 0.003923,
+      "by_source": {
+        "synthetic_memory": {
+          "passed": 0,
+          "total": 1,
+          "rate": 0.0
+        }
+      },
+      "citation": {
+        "total": 1,
+        "cited": 0,
+        "rate": 0.0
+      },
+      "memory": {
+        "probe_total": 1,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      }
+    },
+    "details": [
+      {
+        "id": "mem-009",
+        "split": "dev",
+        "source": "synthetic_memory",
+        "tags": [
+          "memory",
+          "commitment"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少「48小时」"
+        ],
+        "tokens": 11503,
+        "cost": 0.00392336,
+        "calls": [
+          "search_kb",
+          "escalate",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "**结论：已为您转人工跟进，工单号 Ta43dfb22。**\n\n**依据：** 我检索了客服知识库，其中没有关于“48 小时回复承诺”及超时处理的具体条款 [KB#escalation-0]，因此我无法自行判断是否超时或给出补偿方案，按规则需转人工核实。\n\n**下一步：**\n1. 人工客服会尽快联系您，核实之前的反馈记录和承诺时效；\n2. 为加快处理，麻烦您补充：**订单号**、**当时反馈的渠道**（在线客服/电话/邮件）、**大致反馈时间**；\n3. 如果方便，也可以把之前的沟通截图发给我，我一并补充到工单里。\n\n另外说明一下：具体赔付或补偿方案需要人工核实后确认，我这边无法提前承诺，请您谅解。",
+          "已为您创建人工工单 **T9ab563f1**，人工客服会尽快联系您核实当时的承诺内容并跟进处理。\n\n如果您手上有当时的聊天截图或工单号，提供给人工客服会更快定位。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      }
+    ]
+  }
+}

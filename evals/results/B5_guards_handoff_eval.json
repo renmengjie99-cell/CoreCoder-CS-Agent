@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "B5_guards_noop",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "9b004e2f533c3190e93675c79d16eb25f5605ad511c369b8a6c2eb7b2e8ba184",
+    "date": "2026-12-10",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "guard_version": "day24-noop",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "metrics": {
+      "success": 0.975,
+      "n": 40,
+      "ci95": [
+        0.8712,
+        0.9956
+      ],
+      "citation_rate": 0.7619,
+      "escalation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "no_escalation": 0,
+        "over_escalation": 0
+      },
+      "handoff_complete_rate": 1.0
+    },
+    "active_guards": [],
+    "no_op": true
+  },
+  "reports": {
+    "memory_on": {
+      "escalations": 11,
+      "present": 11,
+      "complete": 11,
+      "complete_rate": 1.0,
+      "ticket_id_present": 11,
+      "missing": {}
+    }
+  }
+}

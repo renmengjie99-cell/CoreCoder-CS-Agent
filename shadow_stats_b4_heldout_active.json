@@ -1,0 +1,16 @@
+{
+  "mode": "active",
+  "total_evals": 2,
+  "triggered": 1,
+  "applied": 1,
+  "by_guard": {
+    "cand-tool_selection-prompt-002": 1
+  },
+  "expected_total": 0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0,
+  "tn": 0,
+  "precision": 0.0,
+  "recall": 0.0
+}

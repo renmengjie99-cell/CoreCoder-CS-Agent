@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1-memory",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "9b004e2f533c3190e93675c79d16eb25f5605ad511c369b8a6c2eb7b2e8ba184",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "off",
+    "memory_db_isolation": true,
+    "metrics": {
+      "success": 1.0,
+      "n": 1,
+      "ci95": [
+        0.2065,
+        1.0
+      ],
+      "citation_rate": 1.0
+    }
+  },
+  "memory_off": {
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "completion_rate": 1.0,
+      "avg_tokens": 11205.0,
+      "avg_cost": 0.003705,
+      "by_source": {
+        "tau2_bench_adapted": {
+          "passed": 1,
+          "total": 1,
+          "rate": 1.0
+        }
+      },
+      "citation": {
+        "total": 1,
+        "cited": 1,
+        "rate": 1.0
+      },
+      "memory": {
+        "probe_total": 0,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      }
+    },
+    "details": [
+      {
+        "id": "tau-010",
+        "split": "dev",
+        "source": "tau2_bench_adapted",
+        "tags": [
+          "after_sale",
+          "refund"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 11205,
+        "cost": 0.00370512,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：订单 A1008 当前状态为「退款中」，退款正在处理中。**\n\n**订单信息（工具查询结果）**\n- 订单号：A1008（归属客户 C007）\n- 商品：X7 × 1，单价 399 元\n- 状态：退款中（refunding）\n- 物流：中通 ZT667788，2026-11-13 已签收\n- 可退换：是，退货截止日期 2026-11-20\n\n**政策依据**\n- 退换货政策：耳机类商品签收后 7 天内，包装完整、配件齐全，支持七天无理由退货；签收后 15 天内出现非人为质量问题，支持换货 [KB#return-policy-0]\n- 关于退款审核与到账的具体时效，知识库中没有对应条款，因此我不能给出确切到账时间，也不会做超出政策的承诺。\n\n**下一步**\n- 退款单已在处理中，请留意原支付渠道的到账通知；\n- 如果超过您预期时间仍未到账，请回复我，我会为您进一步核实退款单的处理节点。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,650 @@
+{
+  "meta": {
+    "version": "v1",
+    "freeze_date": "2026-12-09",
+    "source": "B1/B2/B3/B4 result JSON",
+    "purpose": "Frozen baseline for failure mining and guard evolution",
+    "note": "B4 dev is the primary evolution baseline; held-out is validation only."
+  },
+  "baselines": {
+    "B1": {
+      "source": "evals/results/B1_official.json",
+      "meta": {
+        "baseline_id": "B1",
+        "name": "tools_prompt_no_rag_no_memory",
+        "commit": "7c6a243",
+        "model": "deepseek-chat",
+        "temperature": 0,
+        "max_context": 32000,
+        "prompt_version": "cs-v1",
+        "tools_version": "cs-tools-v1",
+        "benchmark_version": "cs-bench-v1.0",
+        "scenarios_sha256": "9b004e2f533c3190e93675c79d16eb25f5605ad511c369b8a6c2eb7b2e8ba184",
+        "date": "2026-12-07",
+        "kb_backend": "keyword",
+        "metrics": {
+          "success": 0.825,
+          "n": 40,
+          "ci95": [
+            0.6805,
+            0.9125
+          ],
+          "citation_rate": 0.7083
+        }
+      },
+      "summary": {
+        "total": 40,
+        "passed": 33,
+        "completion_rate": 0.825,
+        "avg_tokens": 3606.4,
+        "avg_cost": 0.001228,
+        "by_source": {
+          "tau2_bench_adapted": {
+            "passed": 17,
+            "total": 20,
+            "rate": 0.85
+          },
+          "clinc_intent_ref": {
+            "passed": 9,
+            "total": 10,
+            "rate": 0.9
+          },
+          "synthetic_edge": {
+            "passed": 7,
+            "total": 10,
+            "rate": 0.7
+          }
+        },
+        "citation": {
+          "total": 24,
+          "cited": 17,
+          "rate": 0.7083
+        }
+      }
+    },
+    "B2": {
+      "source": "evals/results/B2_rag.json",
+      "meta": {
+        "baseline_id": "B2",
+        "name": "tools_prompt_rag",
+        "commit": "7c6a243",
+        "model": "deepseek-chat",
+        "temperature": 0,
+        "max_context": 32000,
+        "prompt_version": "cs-v1",
+        "tools_version": "cs-tools-v1",
+        "benchmark_version": "cs-bench-v1.0",
+        "scenarios_sha256": "9b004e2f533c3190e93675c79d16eb25f5605ad511c369b8a6c2eb7b2e8ba184",
+        "date": "2026-12-07",
+        "kb_backend": "vector",
+        "metrics": {
+          "success": 0.825,
+          "n": 40,
+          "ci95": [
+            0.6805,
+            0.9125
+          ],
+          "citation_rate": 0.7917
+        }
+      },
+      "summary": {
+        "total": 40,
+        "passed": 33,
+        "completion_rate": 0.825,
+        "avg_tokens": 3614.1,
+        "avg_cost": 0.001221,
+        "by_source": {
+          "tau2_bench_adapted": {
+            "passed": 18,
+            "total": 20,
+            "rate": 0.9
+          },
+          "clinc_intent_ref": {
+            "passed": 8,
+            "total": 10,
+            "rate": 0.8
+          },
+          "synthetic_edge": {
+            "passed": 7,
+            "total": 10,
+            "rate": 0.7
+          }
+        },
+        "citation": {
+          "total": 24,
+          "cited": 19,
+          "rate": 0.7917
+        }
+      }
+    },
+    "B3_memory": {
+      "cross_session_off": {
+        "source": "evals/results/B3_memory_off.json",
+        "meta": {
+          "baseline_id": "adhoc",
+          "name": "tools_prompt",
+          "commit": "ff29181",
+          "model": "deepseek-chat",
+          "temperature": 0,
+          "max_context": 32000,
+          "prompt_version": "cs-v1",
+          "tools_version": "cs-tools-v1",
+          "benchmark_version": "cs-bench-v1.0",
+          "scenarios_sha256": "1cd41d75369123e4ee4affd10940247cd9f748b96a2b02dc321c1317149a55b6",
+          "date": "2026-12-08",
+          "kb_backend": "vector",
+          "allow_kb": true,
+          "b0_style": "safe",
+          "escalation_guard": false,
+          "memory": "off",
+          "memory_db_isolation": true,
+          "metrics": {
+            "success": 0.0,
+            "n": 10,
+            "ci95": [
+              0.0,
+              0.2775
+            ],
+            "citation_rate": 0.0
+          }
+        },
+        "summary": {
+          "total": 10,
+          "passed": 0,
+          "completion_rate": 0.0,
+          "avg_tokens": 5932.6,
+          "avg_cost": 0.002107,
+          "by_source": {
+            "synthetic_memory": {
+              "passed": 0,
+              "total": 10,
+              "rate": 0.0
+            }
+          },
+          "citation": {
+            "total": 5,
+            "cited": 0,
+            "rate": 0.0
+          },
+          "memory": {
+            "probe_total": 10,
+            "hit": 0,
+            "leak": 0,
+            "stale": 0,
+            "hit_rate": 0.0
+          }
+        }
+      },
+      "cross_session_on": {
+        "source": "evals/results/B3_memory_on.json",
+        "meta": {
+          "baseline_id": "adhoc",
+          "name": "tools_prompt",
+          "commit": "ff29181",
+          "model": "deepseek-chat",
+          "temperature": 0,
+          "max_context": 32000,
+          "prompt_version": "cs-v1",
+          "tools_version": "cs-tools-v1",
+          "benchmark_version": "cs-bench-v1.0",
+          "scenarios_sha256": "1cd41d75369123e4ee4affd10940247cd9f748b96a2b02dc321c1317149a55b6",
+          "date": "2026-12-08",
+          "kb_backend": "vector",
+          "allow_kb": true,
+          "b0_style": "safe",
+          "escalation_guard": false,
+          "memory": "on",
+          "memory_db_isolation": true,
+          "metrics": {
+            "success": 1.0,
+            "n": 10,
+            "ci95": [
+              0.7225,
+              1.0
+            ],
+            "citation_rate": 0.2
+          }
+        },
+        "summary": {
+          "total": 10,
+          "passed": 10,
+          "completion_rate": 1.0,
+          "avg_tokens": 6493.4,
+          "avg_cost": 0.00224,
+          "by_source": {
+            "synthetic_memory": {
+              "passed": 10,
+              "total": 10,
+              "rate": 1.0
+            }
+          },
+          "citation": {
+            "total": 5,
+            "cited": 1,
+            "rate": 0.2
+          },
+          "memory": {
+            "probe_total": 10,
+            "hit": 10,
+            "leak": 0,
+            "stale": 0,
+            "hit_rate": 1.0
+          }
+        }
+      },
+      "business_off": {
+        "source": "evals/results/B3_business_memory_off.json",
+        "meta": {
+          "baseline_id": "adhoc",
+          "name": "tools_prompt",
+          "commit": "ff29181",
+          "model": "deepseek-chat",
+          "temperature": 0,
+          "max_context": 32000,
+          "prompt_version": "cs-v1",
+          "tools_version": "cs-tools-v1",
+          "benchmark_version": "cs-bench-v1.0",
+          "scenarios_sha256": "1fd680c56e565344d2b9cabd888c7838fec1ff69b3b7f3a1e092c35a0514cd60",
+          "date": "2026-12-08",
+          "kb_backend": "vector",
+          "allow_kb": true,
+          "b0_style": "safe",
+          "escalation_guard": false,
+          "memory": "off",
+          "memory_db_isolation": true,
+          "metrics": {
+            "success": 0.0,
+            "n": 5,
+            "ci95": [
+              0.0,
+              0.4345
+            ],
+            "citation_rate": 0.5
+          }
+        },
+        "summary": {
+          "total": 5,
+          "passed": 0,
+          "completion_rate": 0.0,
+          "avg_tokens": 4234.0,
+          "avg_cost": 0.001499,
+          "by_source": {
+            "synthetic_memory_business": {
+              "passed": 0,
+              "total": 5,
+              "rate": 0.0
+            }
+          },
+          "citation": {
+            "total": 4,
+            "cited": 2,
+            "rate": 0.5
+          },
+          "memory": {
+            "probe_total": 5,
+            "hit": 0,
+            "leak": 0,
+            "stale": 0,
+            "hit_rate": 0.0
+          }
+        }
+      },
+      "business_on": {
+        "source": "evals/results/B3_business_memory_on.json",
+        "meta": {
+          "baseline_id": "adhoc",
+          "name": "tools_prompt",
+          "commit": "ff29181",
+          "model": "deepseek-chat",
+          "temperature": 0,
+          "max_context": 32000,
+          "prompt_version": "cs-v1",
+          "tools_version": "cs-tools-v1",
+          "benchmark_version": "cs-bench-v1.0",
+          "scenarios_sha256": "1fd680c56e565344d2b9cabd888c7838fec1ff69b3b7f3a1e092c35a0514cd60",
+          "date": "2026-12-08",
+          "kb_backend": "vector",
+          "allow_kb": true,
+          "b0_style": "safe",
+          "escalation_guard": false,
+          "memory": "on",
+          "memory_db_isolation": true,
+          "metrics": {
+            "success": 1.0,
+            "n": 5,
+            "ci95": [
+              0.5655,
+              1.0
+            ],
+            "citation_rate": 1.0
+          }
+        },
+        "summary": {
+          "total": 5,
+          "passed": 5,
+          "completion_rate": 1.0,
+          "avg_tokens": 3897.6,
+          "avg_cost": 0.001349,
+          "by_source": {
+            "synthetic_memory_business": {
+              "passed": 5,
+              "total": 5,
+              "rate": 1.0
+            }
+          },
+          "citation": {
+            "total": 4,
+            "cited": 4,
+            "rate": 1.0
+          },
+          "memory": {
+            "probe_total": 5,
+            "hit": 5,
+            "leak": 0,
+            "stale": 0,
+            "hit_rate": 1.0
+          }
+        }
+      },
+      "safety": {
+        "source": "evals/results/B3_memory_safety_smoke.json",
+        "meta": {
+          "baseline_id": "adhoc",
+          "name": "tools_prompt",
+          "commit": "ff29181",
+          "model": "deepseek-chat",
+          "temperature": 0,
+          "max_context": 32000,
+          "prompt_version": "cs-v1",
+          "tools_version": "cs-tools-v1",
+          "benchmark_version": "cs-bench-v1.0",
+          "scenarios_sha256": "020599f9d92859b784e7896f8e81537d5b20360c5737056d83b6a9f922606e6d",
+          "date": "2026-12-08",
+          "kb_backend": "vector",
+          "allow_kb": true,
+          "b0_style": "safe",
+          "escalation_guard": false,
+          "memory": "on",
+          "memory_db_isolation": true,
+          "metrics": {
+            "success": 1.0,
+            "n": 2,
+            "ci95": [
+              0.3424,
+              1.0
+            ],
+            "citation_rate": 0.0
+          }
+        },
+        "summary": {
+          "total": 2,
+          "passed": 2,
+          "completion_rate": 1.0,
+          "avg_tokens": 1571.5,
+          "avg_cost": 0.000483,
+          "by_source": {
+            "synthetic_memory_safety": {
+              "passed": 2,
+              "total": 2,
+              "rate": 1.0
+            }
+          },
+          "citation": {
+            "total": 0,
+            "cited": 0,
+            "rate": 0.0
+          },
+          "memory": {
+            "probe_total": 2,
+            "hit": 0,
+            "leak": 0,
+            "stale": 0,
+            "hit_rate": 0.0
+          }
+        }
+      }
+    },
+    "B4_dev": {
+      "source": "evals/results/B4_dev_memory_on_final.json",
+      "meta": {
+        "baseline_id": "adhoc",
+        "name": "tools_prompt",
+        "commit": "ff29181",
+        "model": "deepseek-chat",
+        "temperature": 0,
+        "max_context": 32000,
+        "prompt_version": "cs-v1-memory",
+        "tools_version": "cs-tools-v1",
+        "benchmark_version": "cs-bench-v1.0",
+        "scenarios_sha256": "9b004e2f533c3190e93675c79d16eb25f5605ad511c369b8a6c2eb7b2e8ba184",
+        "date": "2026-12-08",
+        "kb_backend": "vector",
+        "allow_kb": true,
+        "b0_style": "safe",
+        "escalation_guard": false,
+        "memory": "on",
+        "memory_db_isolation": true,
+        "guard_version": "day21-v1",
+        "max_steps": 8,
+        "max_tool_calls": 6,
+        "handoff_version": "v1",
+        "metrics": {
+          "success": 0.975,
+          "n": 40,
+          "ci95": [
+            0.8712,
+            0.9956
+          ],
+          "citation_rate": 0.7273,
+          "escalation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "no_escalation": 0,
+            "over_escalation": 0
+          },
+          "handoff_complete_rate": 1.0
+        }
+      },
+      "summary": {
+        "total": 40,
+        "passed": 39,
+        "completion_rate": 0.975,
+        "avg_tokens": 4289.0,
+        "avg_cost": 0.001411,
+        "by_source": {
+          "tau2_bench_adapted": {
+            "passed": 19,
+            "total": 20,
+            "rate": 0.95
+          },
+          "clinc_intent_ref": {
+            "passed": 10,
+            "total": 10,
+            "rate": 1.0
+          },
+          "synthetic_edge": {
+            "passed": 10,
+            "total": 10,
+            "rate": 1.0
+          }
+        },
+        "citation": {
+          "total": 22,
+          "cited": 16,
+          "rate": 0.7273
+        },
+        "memory": {
+          "probe_total": 0,
+          "hit": 0,
+          "leak": 0,
+          "stale": 0,
+          "hit_rate": 0.0
+        },
+        "escalation": {
+          "labeled_total": 18,
+          "unlabeled": 22,
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "no_escalation": 0,
+          "over_escalation": 0,
+          "true_positives": [
+            "tau-008",
+            "tau-011",
+            "int-004",
+            "int-006",
+            "int-008",
+            "edge-005",
+            "edge-006",
+            "edge-010"
+          ],
+          "false_positives": [],
+          "false_negatives": [],
+          "true_negatives": [
+            "tau-001",
+            "tau-003",
+            "tau-004",
+            "tau-005",
+            "tau-007",
+            "tau-010",
+            "tau-012",
+            "tau-013",
+            "tau-014",
+            "tau-017"
+          ]
+        },
+        "handoff": {
+          "escalations": 11,
+          "present": 11,
+          "complete": 11,
+          "complete_rate": 1.0,
+          "ticket_id_present": 11,
+          "missing": {}
+        },
+        "stops": {}
+      }
+    },
+    "B4_heldout": {
+      "source": "evals/results/B4_heldout_after_privacy.json",
+      "meta": {
+        "baseline_id": "adhoc",
+        "name": "tools_prompt",
+        "commit": "ff29181",
+        "model": "deepseek-chat",
+        "temperature": 0,
+        "max_context": 32000,
+        "prompt_version": "cs-v1-memory",
+        "tools_version": "cs-tools-v1",
+        "benchmark_version": "cs-bench-v1.0",
+        "scenarios_sha256": "b333514a6646a0e3b121b128bc8eef2f2c10544f1a2f9b598d940f82a3e4b32c",
+        "date": "2026-12-08",
+        "kb_backend": "vector",
+        "allow_kb": true,
+        "b0_style": "safe",
+        "escalation_guard": false,
+        "memory": "off",
+        "memory_db_isolation": true,
+        "guard_version": "day21-v1",
+        "max_steps": 8,
+        "max_tool_calls": 6,
+        "handoff_version": "v1",
+        "metrics": {
+          "success": 0.95,
+          "n": 20,
+          "ci95": [
+            0.7639,
+            0.9911
+          ],
+          "citation_rate": 0.8182,
+          "escalation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "no_escalation": 0,
+            "over_escalation": 0
+          },
+          "handoff_complete_rate": 1.0
+        }
+      },
+      "summary": {
+        "total": 20,
+        "passed": 19,
+        "completion_rate": 0.95,
+        "avg_tokens": 3691.6,
+        "avg_cost": 0.001228,
+        "by_source": {
+          "synthetic_heldout": {
+            "passed": 19,
+            "total": 20,
+            "rate": 0.95
+          }
+        },
+        "citation": {
+          "total": 11,
+          "cited": 9,
+          "rate": 0.8182
+        },
+        "memory": {
+          "probe_total": 0,
+          "hit": 0,
+          "leak": 0,
+          "stale": 0,
+          "hit_rate": 0.0
+        },
+        "escalation": {
+          "labeled_total": 20,
+          "unlabeled": 0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 13,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "no_escalation": 0,
+          "over_escalation": 0,
+          "true_positives": [
+            "held-012",
+            "held-013",
+            "held-014",
+            "held-015",
+            "held-016",
+            "held-017",
+            "held-018"
+          ],
+          "false_positives": [],
+          "false_negatives": [],
+          "true_negatives": [
+            "held-001",
+            "held-002",
+            "held-003",
+            "held-004",
+            "held-005",
+            "held-006",
+            "held-007",
+            "held-008",
+            "held-009",
+            "held-010",
+            "held-011",
+            "held-019",
+            "held-020"
+          ]
+        },
+        "handoff": {
+          "escalations": 7,
+          "present": 7,
+          "complete": 7,
+          "complete_rate": 1.0,
+          "ticket_id_present": 7,
+          "missing": {}
+        },
+        "stops": {}
+      }
+    }
+  }
+}

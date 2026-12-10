@@ -1,0 +1,5 @@
+id: cand-tool_selection-prompt-003
+enabled: true
+action: prompt
+match_any: 发货,物流,快递,什么时候发,多久发,到哪,shipping,delivery,tracking
+message: 订单/物流问题：先调用 query_order 确认订单状态；涉及发货时效或物流政策时，再调用 search_kb。不要连续重复 search_kb 超过 2 次。只有确实无法确认时才调用 escalate。

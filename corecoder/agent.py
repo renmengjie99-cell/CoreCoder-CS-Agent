@@ -148,7 +148,11 @@ class Agent:
             )
         if self.permission is None:
             return None
-        return self.permission.check(tc.name, tc.arguments)
+        return self.permission.check(
+            tc.name,
+            tc.arguments,
+            tool=self._tool_by_name.get(tc.name),
+        )
 
     def _exec_tool(self, tc) -> str:
         """Execute a single tool call, returning the result string."""

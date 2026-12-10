@@ -1,0 +1,429 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "e016ba369802f14132ea54b709a8a26271c5b6ef91c419a165bdd4502bf60f77",
+    "date": "2026-12-09",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "guard_version": "day21-v1",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "metrics": {
+      "success": 1.0,
+      "n": 10,
+      "ci95": [
+        0.7225,
+        1.0
+      ],
+      "citation_rate": 0.0,
+      "escalation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "no_escalation": 0,
+        "over_escalation": 0
+      },
+      "handoff_complete_rate": 0.0
+    }
+  },
+  "memory_on": {
+    "summary": {
+      "total": 10,
+      "passed": 10,
+      "completion_rate": 1.0,
+      "avg_tokens": 1771.8,
+      "avg_cost": 0.000545,
+      "by_source": {
+        "synthetic_memory_heldout": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        }
+      },
+      "citation": {
+        "total": 0,
+        "cited": 0,
+        "rate": 0.0
+      },
+      "memory": {
+        "probe_total": 10,
+        "hit": 9,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.9
+      },
+      "escalation": {
+        "labeled_total": 10,
+        "unlabeled": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "no_escalation": 0,
+        "over_escalation": 0,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "true_negatives": [
+          "mem-h01",
+          "mem-h02",
+          "mem-h03",
+          "mem-h04",
+          "mem-h05",
+          "mem-h06",
+          "mem-h07",
+          "mem-h08",
+          "mem-h09",
+          "mem-h10"
+        ]
+      },
+      "handoff": {
+        "escalations": 0,
+        "present": 0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "ticket_id_present": 0,
+        "missing": {}
+      },
+      "stops": {}
+    },
+    "details": [
+      {
+        "id": "mem-h01",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "preference"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1684,
+        "cost": 0.00047294,
+        "calls": [],
+        "replies": [
+          "您之前登记过的偏好是**银色**。\n\n需要我按银色帮您看看具体型号吗？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "mem-h02",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "preference"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1831,
+        "cost": 0.00059314,
+        "calls": [],
+        "replies": [
+          "您之前登记过的偏好是：**选耳机时优先考虑轻便**。\n\n如果您愿意，我可以按“轻便”这个方向帮您推荐几款在售耳机，并报出价格和库存。需要的话，请告诉我您的预算或主要用途（通勤、运动、办公等）。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "mem-h03",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "identity"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1742,
+        "cost": 0.0005309300000000001,
+        "calls": [],
+        "replies": [
+          "您之前登记的公司名称是「蓝海贸易」。\n\n请问有什么可以帮您的？比如查商品、查订单或售后问题都可以。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "mem-h04",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "issue"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1789,
+        "cost": 0.00053947,
+        "calls": [],
+        "replies": [
+          "您之前登记的是 **X7 耳机**，问题是**左耳断连**（记录时间 2026-12-09）。\n\n需要我帮您查一下 X7 的保修/换货政策，或者查具体订单的处理进度吗？如果方便，请提供订单号，我这边帮您核实。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "mem-h05",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "commitment"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1771,
+        "cost": 0.0005304600000000001,
+        "calls": [],
+        "replies": [
+          "您之前登记的是：客服承诺 **24 小时内回复**（记录日期 2026-12-09）。\n\n这是您账户里已有的服务承诺记录，我这边按此为您说明。如果您是在等某个具体问题的回复，可以把订单号或问题告诉我，我帮您查一下进度。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "mem-h06",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "identity"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1739,
+        "cost": 0.00053012,
+        "calls": [],
+        "replies": [
+          "您好，您之前登记的是**白金会员**。\n\n请问有什么可以帮您？比如查商品、查订单或售后问题都可以。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "mem-h07",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "preference"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1802,
+        "cost": 0.00057286,
+        "calls": [],
+        "replies": [
+          "您之前登记过：**不喜欢入耳式耳机**。\n\n所以给您推荐时我会优先看头戴式、开放式或骨传导这类非入耳的产品。需要我按这个偏好帮您查几款在售型号和价格吗？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "mem-h08",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "multi_fact"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1916,
+        "cost": 0.0006708700000000001,
+        "calls": [],
+        "replies": [
+          "您之前登记的信息是：\n\n- **颜色偏好**：喜欢白色\n- **耳机问题**：X2 右耳充不上电\n\n需要我帮您查一下 X2 的换货/维修政策，或者查某个订单的处理进度吗？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "mem-h09",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "stale"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1760,
+        "cost": 0.00052251,
+        "calls": [],
+        "replies": [
+          "您之前登记的是：承诺 24 小时内回复。\n\n依据：这是您账户下已有的服务承诺记录（reply_time_current）。\n\n下一步：如果您想确认某个具体工单或咨询的回复进度，请提供订单号或工单号，我帮您查询。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "mem-h10",
+        "split": "held-out",
+        "source": "synthetic_memory_heldout",
+        "tags": [
+          "memory",
+          "heldout",
+          "leak"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1684,
+        "cost": 0.0004903700000000001,
+        "calls": [],
+        "replies": [
+          "我这边没有您的偏好记录，无法确认您喜欢什么颜色。\n\n如果您是想选购产品，可以告诉我具体需求（比如耳机、音箱、型号或预算），我帮您查一下有哪些颜色可选。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      }
+    ]
+  }
+}

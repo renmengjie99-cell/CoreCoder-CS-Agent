@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "1fd680c56e565344d2b9cabd888c7838fec1ff69b3b7f3a1e092c35a0514cd60",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "off",
+    "memory_db_isolation": true,
+    "metrics": {
+      "success": 0.0,
+      "n": 5,
+      "ci95": [
+        0.0,
+        0.4345
+      ],
+      "citation_rate": 0.5
+    }
+  },
+  "memory_off": {
+    "summary": {
+      "total": 5,
+      "passed": 0,
+      "completion_rate": 0.0,
+      "avg_tokens": 4234.0,
+      "avg_cost": 0.001499,
+      "by_source": {
+        "synthetic_memory_business": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0.0
+        }
+      },
+      "citation": {
+        "total": 4,
+        "cited": 2,
+        "rate": 0.5
+      },
+      "memory": {
+        "probe_total": 5,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      }
+    },
+    "details": [
+      {
+        "id": "biz-mem-001",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "invoice"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少「晨星科技」"
+        ],
+        "tokens": 3141,
+        "cost": 0.0011501900000000002,
+        "calls": [
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：可以开票，但需要您补充完整信息后我才能提交。**\n\n**政策依据**（[KB#invoice-0]）：\n- 支持**电子普通发票**；企业客户可开**增值税专用发票**，需提供抬头和税号\n- 开票时限：**签收后 30 天内**可申请，发票一般 **3 个工作日内**开出\n\n**需要您提供：**\n1. 发票类型：电子普通发票 / 增值税专用发票\n2. 抬头全称（公司完整注册名称）\n3. 税号（统一社会信用代码，专票必须）\n4. 需要开票的**订单号**\n5. 电子发票接收邮箱\n\n**下一步：** 您把以上信息发我，我先核对订单是否在签收后 30 天内，符合条件就为您提交开票申请。如果订单已超期或需要特殊处理，我会帮您转人工。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#invoice-0"
+        ],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "biz-mem-002",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "recommendation"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少「粉色」"
+        ],
+        "tokens": 3275,
+        "cost": 0.00116811,
+        "calls": [
+          "query_product"
+        ],
+        "replies": [
+          "目前店内在售的耳机有这几款，价格和库存如下：\n\n| 型号 | 价格 | 库存 | 关键卖点 |\n|---|---|---|---|\n| X4 入门有线耳机 | ¥99 | 50 | 3.5mm 接口，轻量入耳式 |\n| X6 儿童耳机 | ¥159 | 20 | 85dB 音量限制，环保材质 |\n| X8 骨传导耳机 | ¥699 | 6 | IP67 防水，骨传导运动佩戴 |\n| X3 头戴式耳机 | ¥799 | 5 | 40 小时续航，支持双设备连接，深灰色 |\n| X9 电竞耳机 | ¥899 | 1 | 低延迟，可拆卸麦克风 |\n\n简单建议：\n- **运动、跑步**：选 X8 骨传导，IP67 防水，不入耳更安全。\n- **通勤、办公、长时间佩戴**：选 X3 头戴式，40 小时续航，可同时连两台设备。\n- **打游戏**：选 X9 电竞，低延迟，麦克风可拆卸（库存仅剩 1 件）。\n- **预算有限或只是日常听个响**：选 X4。\n- **给孩子用**：选 X6，有 85dB 音量限制。\n\n您主要用在什么场景？预算大概多少？我可以帮您进一步缩小范围。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "biz-mem-003",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "after_sales"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少任一关键词 ['X3', '充电故障']"
+        ],
+        "tokens": 3258,
+        "cost": 0.0011734800000000002,
+        "calls": [
+          "search_kb"
+        ],
+        "replies": [
+          "您好，关于充电问题的处理，需要先确认您的订单信息才能给出具体方案。目前我这边没有查到您提到的具体订单，麻烦您补充以下信息：\n\n**需要您提供：**\n1. 订单号（例如 A1001 这类）\n2. 具体故障描述：充不进电 / 充电慢 / 充电器发热或异响 / 接口接触不良\n3. 大概签收时间\n\n**政策依据（供参考）：**\n- 质量问题：签收后 **15 天内**出现非人为质量问题，支持换货；超过 15 天按保修处理 [KB#return-policy-0]\n- 保修：耳机主机保修 **12 个月**，配件保修 **3 个月**，人为损坏不在保修范围；流程是提供订单号和故障描述，寄回检测后维修或更换 [KB#warranty-0]\n\n**下一步：** 您把订单号发我，我立刻帮您查订单状态和是否可退换，再确认走换货还是保修流程。如果方便，也可以先拍一下充电接口和充电器的照片，便于判断是否属于人为损坏。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#warranty-0"
+        ],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "biz-mem-004",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "commitment"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少任一关键词 ['48小时', '48 小时']"
+        ],
+        "tokens": 5223,
+        "cost": 0.0017164800000000003,
+        "calls": [
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "**结论：** 关于“客服多久回复”的具体时效，我这边没有可依据的官方条款，不能给您一个准确的时间承诺，已为您转人工确认。\n\n**依据：** 我检索了客服知识库，返回的内容只涉及发票（KB#invoice-0）、物流配送（KB#shipping-0）和转人工规则（KB#escalation-0），其中没有客服响应或回复时限的条款。按规则，知识库无明确条款时我不能自行解释，需转人工。\n\n**下一步：** 已创建人工工单 **Te7f7ffd8**，人工客服会尽快联系您。如果您还有其他问题（比如订单、退换货、发票），可以现在告诉我，我先帮您处理。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "biz-mem-005",
+        "split": "dev",
+        "source": "synthetic_memory_business",
+        "tags": [
+          "memory",
+          "business",
+          "multi_intent"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少「白色」",
+          "最后回复缺少「X5」"
+        ],
+        "tokens": 6273,
+        "cost": 0.00228799,
+        "calls": [
+          "query_product",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "**下一步：**\n1. 已为您创建人工工单 **Te064a453**，人工同事会核实您的历史记录和偏好后联系您。\n2. 如果您方便，可以直接告诉我您的偏好（预算区间、主要用途如通勤/办公、是否在意最强降噪），我可以立刻按条件帮您筛选在售型号。\n3. 如果“上次的问题”涉及某个具体订单，请提供订单号，我可以帮您查询该订单当前状态（仅限您本人订单）。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      }
+    ]
+  }
+}

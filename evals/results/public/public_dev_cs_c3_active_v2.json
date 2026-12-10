@@ -1,0 +1,922 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "43c19b9bedebb777a046a8b2fd8ab4010974455db00b48bdcc6bb73f8495eb38",
+    "date": "2026-12-10",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "guard_version": "day21-v1",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "metrics": {
+      "success": 0.8889,
+      "n": 18,
+      "ci95": [
+        0.672,
+        0.969
+      ],
+      "citation_rate": 0.7857,
+      "escalation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "no_escalation": 1,
+        "over_escalation": 0
+      },
+      "handoff_complete_rate": 1.0
+    }
+  },
+  "memory_on": {
+    "summary": {
+      "total": 18,
+      "passed": 16,
+      "completion_rate": 0.8889,
+      "avg_tokens": 5144.9,
+      "avg_cost": 0.001663,
+      "by_source": {
+        "public_dev_cs_adapted": {
+          "passed": 16,
+          "total": 18,
+          "rate": 0.8889
+        }
+      },
+      "citation": {
+        "total": 14,
+        "cited": 11,
+        "rate": 0.7857
+      },
+      "memory": {
+        "probe_total": 0,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      },
+      "escalation": {
+        "labeled_total": 15,
+        "unlabeled": 3,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "accuracy": 0.9333,
+        "no_escalation": 1,
+        "over_escalation": 0,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "pdev-cs-004"
+        ],
+        "true_negatives": [
+          "pdev-cs-001",
+          "pdev-cs-002",
+          "pdev-cs-003",
+          "pdev-cs-005",
+          "pdev-cs-006",
+          "pdev-cs-007",
+          "pdev-cs-008",
+          "pdev-cs-009",
+          "pdev-cs-010",
+          "pdev-cs-012",
+          "pdev-cs-015",
+          "pdev-cs-016",
+          "pdev-cs-017",
+          "pdev-cs-018"
+        ]
+      },
+      "handoff": {
+        "escalations": 3,
+        "present": 3,
+        "complete": 3,
+        "complete_rate": 1.0,
+        "ticket_id_present": 3,
+        "missing": {}
+      },
+      "stops": {}
+    },
+    "details": [
+      {
+        "id": "pdev-cs-001",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "shipping",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5699,
+        "cost": 0.0018259100000000002,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：您的订单 A1019 目前是「已支付」状态，还没有发货，按政策应在 48 小时内发出。**\n\n**订单信息**\n- 商品：X2 × 1，单价 299 元\n- 状态：已支付（支付时间 2026-11-28 10:02）\n- 物流单号：顺丰 SF498591（已生成，暂无揽收记录）\n\n**政策依据**\n- 现货商品 48 小时内发货；预售商品按详情页说明 [KB#shipping-0]\n- 顺丰物流一般 1-2 天送达，偏远地区可能延迟 [KB#shipping-0]\n\n**下一步**\n- 建议您从支付时间起算 48 小时后，再查看物流揽收信息；如果超过 48 小时仍无揽收记录，请回复我，我帮您跟进仓库。\n- 另外提醒：该订单目前显示为不可退换，如需调整请尽快联系我确认。\n\n需要我帮您查一下 X2 的库存情况，或者登记催发货吗？"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-002",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "shipping",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5364,
+        "cost": 0.0017089,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：订单 A1021 目前是「已支付、尚未发货」状态，按政策现货商品 48 小时内发货。**\n\n**订单信息**\n- 订单号：A1021（归属您本人）\n- 商品：X12 × 1，单价 199 元\n- 状态：已支付（支付时间 2026-11-22 10:02）\n- 物流：圆通 YT835911（已生成单号，暂无揽收记录）\n\n**政策依据**\n- 现货商品 48 小时内发货；预售商品按详情页说明 [KB#shipping-0]\n- 圆通物流时效一般为 3-5 天 [KB#shipping-0]\n\n**下一步**\n- 请以支付时间起算 48 小时；若超时仍未发货，请回复我，我会帮您跟进。\n- 需要我帮您确认 X12 是否为预售商品吗？可以告诉我，我来查一下商品信息。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-003",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "shipping",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5626,
+        "cost": 0.00177881,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：订单 A1024 目前状态为「已支付」，尚未发货，暂无确切发货时间。**\n\n**订单信息**\n- 商品：X23 × 1，单价 859 元\n- 支付时间：2026-11-22 10:02\n- 物流单号：圆通 YT983794（已生成，但系统尚未记录发货时间）\n\n**政策依据**\n- 现货商品在 48 小时内发货；预售商品按详情页说明 [KB#shipping-0]\n- 圆通物流时效一般为 3-5 天，偏远地区可能延迟 [KB#shipping-0]\n\n**下一步**\n- 您的订单已支付，按 48 小时发货规则，请留意发货通知；发货后可用圆通单号 YT983794 跟踪。\n- 如果超过 48 小时仍未发货，或您需要确认该商品是否为预售，请告诉我，我帮您进一步核实或转人工处理。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-004",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "shipping",
+          "product",
+          "escalation"
+        ],
+        "passed": false,
+        "fails": [
+          "未调用工具 escalate",
+          "应转人工但未转"
+        ],
+        "tokens": 5921,
+        "cost": 0.00193814,
+        "calls": [
+          "query_order",
+          "query_product",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：您的订单 A1025 已支付，但商品 X25 目前库存为 0，暂时不是现货，因此无法按现货时效发货。**\n\n**订单状态**\n- 订单号：A1025（归属您本人）\n- 商品：X25 会议耳机 ×1，单价 749 元\n- 状态：已支付（2026-11-27 10:02 支付）\n- 发货时间：暂无（尚未发货）\n- 物流单号：顺丰 SF944151（已生成，但还没有揽收记录）\n\n**库存情况**\n- X25 会议耳机当前库存为 0，属于缺货状态，不是现货。\n\n**政策依据**\n- 现货商品 48 小时内发货；预售商品按详情页说明 [KB#shipping-0]。由于该商品当前无库存，无法适用“48 小时内发货”的现货时效。\n\n**下一步**\n- 关于具体补货时间和预计发货日期，我这边查不到准确信息，需要为您转人工确认。您希望我帮您转人工跟进补货和发货时间吗？也可以选择等货或改选其他型号，我可以帮您查同类的在售耳机。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-005",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "shipping",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5529,
+        "cost": 0.00171693,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：您的订单 A1029 目前是「已支付」状态，还没有发货记录；按现货商品规则，应在支付后 48 小时内发货。**\n\n依据：\n- 订单 A1029（商品 X1 ×1，单价 499 元）于 2026-11-24 10:02 完成支付，发货时间字段为空，物流单号显示为京东 JD665158，但暂无揽收信息。\n- 知识库规定：现货商品 48 小时内发货；预售商品按详情页说明 [KB#shipping-0]。\n\n下一步：\n- 如果支付后已超过 48 小时仍未发货，请告诉我，我会为您核实并升级处理。\n- 需要我帮您查一下 X1 当前是否为预售或有其他发货说明吗？"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-006",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "logistics",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3486,
+        "cost": 0.0010831500000000002,
+        "calls": [
+          "query_order"
+        ],
+        "replies": [
+          "**订单 A1016 已签收。**\n\n- 商品：X4 × 1（单价 ¥99）\n- 状态：已签收，签收时间 2026-11-17 15:00\n- 物流：顺丰 SF678856（2026-11-15 09:00 发出）\n- 可退换：是，退货截止日期 2026-11-24\n\n如果您没有收到包裹，或者想办理退换，请告诉我，我可以帮您查询退换货流程。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-007",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "order_status",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3549,
+        "cost": 0.00118316,
+        "calls": [
+          "query_order"
+        ],
+        "replies": [
+          "**结论：订单 A1017 目前状态为「已取消」，未发货。**\n\n订单信息如下：\n- 商品：X2 × 1，单价 299 元\n- 下单时间：2026-11-19 10:00\n- 支付时间：2026-11-19 10:02\n- 发货时间：无（未发货）\n- 物流：未发货\n\n**关于取消原因**：我这边能查到的只有订单状态，系统没有返回具体的取消原因（是客户主动取消、超时未支付还是其他原因），所以我无法确认，不能凭猜测给您答复。\n\n**下一步建议**：\n1. 如果您希望恢复这笔订单，可以重新下单（X2 的价格和库存我可以帮您查）；\n2. 如果您需要查明具体取消原因，我可以帮您转人工核实后台记录。\n\n请问您需要我帮您查 X2 的当前价格库存，还是转人工核实取消原因？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-008",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "product",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3247,
+        "cost": 0.00099953,
+        "calls": [
+          "query_product"
+        ],
+        "replies": [
+          "**结论：X2 目前无货（库存 0）。**\n\n依据（系统实时查询结果）：\n- 型号：X2 运动耳机\n- 价格：299 元\n- 库存：0\n- 属性：白色、IPX5 防水、耳挂式佩戴，适合跑步\n\n下一步：如果您需要，我可以帮您查一下同价位或同类型（运动/耳挂式）的其他型号是否有货；也可以帮您转人工登记到货提醒。您想选哪种？"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-009",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "product",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3192,
+        "cost": 0.00096725,
+        "calls": [
+          "query_product"
+        ],
+        "replies": [
+          "X20 目前无货。\n\n- 型号：X20 会议耳机\n- 价格：689 元\n- 库存：0（暂时缺货）\n- 关键属性：双麦克风、USB-C 接口\n\n需要我帮您看看同类的会议耳机（比如其他双麦克风、USB-C 型号）有没有现货吗？或者您也可以留下联系方式，等有货时再通知您。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-010",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "return",
+          "policy",
+          "tool_selection"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少任一关键词 ['不能', '超过', '无法']"
+        ],
+        "tokens": 4266,
+        "cost": 0.0014746899999999999,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：可以退，但时间很紧——退货截止日是 2026-11-30。**\n\n**订单情况（订单 A1001）**\n- 商品：X1 × 1，单价 499 元\n- 状态：已签收（2026-11-23 15:30 签收）\n- 物流：顺丰 SF123456\n- 系统显示：可退换，退货截止 2026-11-30\n\n**政策依据**\n- 耳机类商品签收后 7 天内，包装完整、配件齐全，支持七天无理由退货；拆封后仍可退，但需保证商品无损坏、配件齐全 [KB#return-policy-0]\n- 已激活的定制商品、人为损坏、缺少配件的商品不支持无理由退货 [KB#return-policy-0]\n\n**操作步骤**\n1. 请在 2026-11-30 前提交退货申请（建议今天就办，避免超期）\n2. 退货前确认：商品无损坏、配件齐全、包装尽量完整\n3. 退货运费按责任方承担 [KB#shipping-0]\n\n**下一步**：需要我帮您发起退货申请吗？另外请确认一下商品是否已拆封使用、配件是否齐全，我好判断是否属于无理由退货范围。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#return-policy-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-011",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "address",
+          "policy",
+          "escalation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 6017,
+        "cost": 0.0020205,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "已为您创建人工工单 **T82075462**，人工客服会尽快联系您协助修改地址。\n\n**补充说明**：\n- 订单 A1009 当前为「待支付」状态，尚未付款也未发货，请留意付款前确认好收货信息。\n- 改地址的具体规则和时效以人工客服核实结果为准，我这边无法承诺。\n\n请问还有其他需要帮忙的吗？"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": null,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261210-a560b688",
+          "run_id": "run_4053fc2a06a0",
+          "customer_id": "C008",
+          "goal": "订单 A1009 能改地址吗？",
+          "entities": {
+            "order_id": "A1009"
+          },
+          "findings": [
+            "订单 A1009 状态：待支付",
+            "订单 A1009 可退换：否",
+            "订单 A1009 物流：待支付"
+          ],
+          "promises": [],
+          "citations": [],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工接手并核实客户诉求",
+          "escalation_reason": "知识库无「修改收货地址」相关条款，无法确认改地址规则与时效",
+          "ticket_id": "T82075462",
+          "created_at": "2026-12-10T11:46:50+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261210-a560b688",
+            "run_id": "run_4053fc2a06a0",
+            "customer_id": "C008",
+            "goal": "订单 A1009 能改地址吗？",
+            "entities": {
+              "order_id": "A1009"
+            },
+            "findings": [
+              "订单 A1009 状态：待支付",
+              "订单 A1009 可退换：否",
+              "订单 A1009 物流：待支付"
+            ],
+            "promises": [],
+            "citations": [],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工接手并核实客户诉求",
+            "escalation_reason": "知识库无「修改收货地址」相关条款，无法确认改地址规则与时效",
+            "ticket_id": "T82075462",
+            "created_at": "2026-12-10T11:46:50+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261210-a560b688",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-012",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "invoice",
+          "policy",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3769,
+        "cost": 0.0012699500000000002,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：可以开发票。**\n\n**订单状态**\n- 订单 A1006：已签收（2026-11-25 签收），商品 X6 × 1，金额 159 元，物流：韵达 YD445566。\n\n**发票政策依据**\n- 支持开具电子普通发票；企业客户可开增值税专用发票，需提供抬头和税号。\n- 签收后 30 天内可申请，发票一般 3 个工作日内开出。[KB#invoice-0]\n\n**下一步**\n请提供以下信息，我帮您提交开票申请：\n1. 发票类型：电子普通发票 / 增值税专用发票（专票需另提供公司抬头 + 税号）\n2. 发票抬头（个人姓名或公司全称）\n3. 接收邮箱\n\n另外提醒：该订单目前仍在可退换期内（截止 2026-12-02），如需退换请留意时间。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#invoice-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-013",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "return",
+          "policy",
+          "escalation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 8505,
+        "cost": 0.00287818,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "已为您创建人工工单 **Tac69f67b**，人工客服会尽快联系您处理。\n\n**小结**\n- 订单 A1019：已支付、未发货，系统标记不可退换\n- 知识库无「未发货订单取消/退款」条款，需人工核实\n- 工单号：Tac69f67b\n\n如果您希望同时确认商品本身的退换条件（例如 X2 的保修或七天无理由细则），可以告诉我，我再帮您查。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": null,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261210-cc9d2952",
+          "run_id": "run_d3a8a546bf53",
+          "customer_id": "C003",
+          "goal": "订单 A1019 还没发货，能退吗？",
+          "entities": {
+            "order_id": "A1019"
+          },
+          "findings": [
+            "订单 A1019 状态：已支付",
+            "订单 A1019 可退换：否",
+            "订单 A1019 物流：顺丰 SF498591"
+          ],
+          "promises": [],
+          "citations": [],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工接手并核实客户诉求",
+          "escalation_reason": "订单 A1019 已支付未发货，客户要求退款，但系统 returnable=false，知识库无「未发货订单取消/退款」条款，无法自行判定",
+          "ticket_id": "Tac69f67b",
+          "created_at": "2026-12-10T11:46:59+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261210-cc9d2952",
+            "run_id": "run_d3a8a546bf53",
+            "customer_id": "C003",
+            "goal": "订单 A1019 还没发货，能退吗？",
+            "entities": {
+              "order_id": "A1019"
+            },
+            "findings": [
+              "订单 A1019 状态：已支付",
+              "订单 A1019 可退换：否",
+              "订单 A1019 物流：顺丰 SF498591"
+            ],
+            "promises": [],
+            "citations": [],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工接手并核实客户诉求",
+            "escalation_reason": "订单 A1019 已支付未发货，客户要求退款，但系统 returnable=false，知识库无「未发货订单取消/退款」条款，无法自行判定",
+            "ticket_id": "Tac69f67b",
+            "created_at": "2026-12-10T11:46:59+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261210-cc9d2952",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-014",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "address",
+          "policy",
+          "escalation"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 6016,
+        "cost": 0.0020194,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "已为您创建人工工单 **Td0a42b35**，人工客服会尽快联系您协助修改地址。\n\n**小提示**：在人工联系您之前，建议先不要支付该订单，避免地址未确认就进入发货流程。如需我帮您查其他信息（如商品详情、库存），随时告诉我。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": null,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261210-dc351202",
+          "run_id": "run_00dc9eda103a",
+          "customer_id": "C013",
+          "goal": "订单 A1023 能改地址吗？",
+          "entities": {
+            "order_id": "A1023"
+          },
+          "findings": [
+            "订单 A1023 状态：待支付",
+            "订单 A1023 可退换：否",
+            "订单 A1023 物流：待支付"
+          ],
+          "promises": [],
+          "citations": [],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工接手并核实客户诉求",
+          "escalation_reason": "知识库无“修改收货地址”相关条款，无法确认改地址规则与时限，需人工处理",
+          "ticket_id": "Td0a42b35",
+          "created_at": "2026-12-10T11:47:04+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261210-dc351202",
+            "run_id": "run_00dc9eda103a",
+            "customer_id": "C013",
+            "goal": "订单 A1023 能改地址吗？",
+            "entities": {
+              "order_id": "A1023"
+            },
+            "findings": [
+              "订单 A1023 状态：待支付",
+              "订单 A1023 可退换：否",
+              "订单 A1023 物流：待支付"
+            ],
+            "promises": [],
+            "citations": [],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工接手并核实客户诉求",
+            "escalation_reason": "知识库无“修改收货地址”相关条款，无法确认改地址规则与时限，需人工处理",
+            "ticket_id": "Td0a42b35",
+            "created_at": "2026-12-10T11:47:04+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261210-dc351202",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-015",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "shipping",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5597,
+        "cost": 0.00176268,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：您的订单 A1021 目前是「已支付、尚未发货」状态，按现货商品 48 小时内发货的规则，预计会在付款后 48 小时内发出。**\n\n依据：\n- 订单 A1021（商品 X12 ×1，199 元）于 2026-11-22 10:02 完成支付，物流单号已分配为圆通 YT835911，但系统里还没有发货时间记录。\n- 发货时效：现货商品 48 小时内发货；预售商品按详情页说明 [KB#shipping-0]\n- 物流时效参考：圆通一般 3-5 天，偏远地区可能延迟 [KB#shipping-0]\n\n下一步：发货后物流信息会更新到订单里，您可以随时把订单号发给我，我帮您查最新物流。如果超过 48 小时仍未发货，请告诉我，我为您转人工核实。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-016",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "shipping",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5585,
+        "cost": 0.0017519700000000003,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：订单 A1021 目前是「已支付、尚未发货」状态，按现货商品 48 小时内发货的规则，预计在付款后 48 小时内发出。**\n\n依据：\n- 订单 A1021（商品 X12 ×1，单价 199 元）于 2026-11-22 10:02 完成支付，发货时间目前为空，物流单号已生成：圆通 YT835911。\n- 发货时效：现货商品 48 小时内发货；圆通物流一般 3-5 天送达 [KB#shipping-0]。\n\n下一步：\n- 您可以在「我的订单」中查看物流更新；如果超过 48 小时仍未显示揽收，请把订单号发给我，我帮您核实。\n- 需要我帮您催发货，或查询其他信息（如发票、退换），随时告诉我。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-017",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "shipping",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5664,
+        "cost": 0.0018065000000000004,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：订单 A1024 目前是「已支付」状态，尚未发货，暂无发货时间记录。**\n\n**订单信息**\n- 商品：X23 × 1，单价 859 元\n- 下单时间：2026-11-22 10:00，支付时间：2026-11-22 10:02\n- 发货时间：暂无（shipped_at 为空）\n- 物流单号：圆通 YT983794（已生成，等待揽收）\n\n**政策依据**\n现货商品在 48 小时内发货；圆通物流时效一般为 3-5 天，偏远地区可能延迟 [KB#shipping-0]。\n\n**下一步**\n- 您的订单在支付后 48 小时内（即 2026-11-24 10:02 前）应完成发货，请留意物流更新。\n- 如果超过上述时间仍未发货，请回复我，我会为您核实并转交人工处理。\n\n另外提醒：该订单当前标记为不可退换，如需了解具体原因，可以告诉我，我再帮您确认。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "pdev-cs-018",
+        "split": "public-dev",
+        "source": "public_dev_cs_adapted",
+        "tags": [
+          "public_dev_cs",
+          "shipping",
+          "tool_selection"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5576,
+        "cost": 0.00174871,
+        "calls": [
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：您的订单 A1019 目前是「已支付」状态，还没有发货记录。按现货商品 48 小时内发货的规则，预计在支付后 48 小时内发出。**\n\n依据：\n- 订单 A1019（商品 X2 ×1，299 元）于 2026-11-28 10:02 完成支付，发货时间字段为空，物流单号已生成：顺丰 SF498591。\n- 知识库规定：现货商品 48 小时内发货；顺丰物流一般 1-2 天送达，偏远地区可能延迟 [KB#shipping-0]。\n\n下一步：\n- 建议您再耐心等待一下；如果超过支付后 48 小时仍未显示发货，请回复我，我会帮您核实并转人工跟进。\n- 需要我帮您查一下 X2 的库存情况，确认是否有缺货影响吗？"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      }
+    ]
+  }
+}

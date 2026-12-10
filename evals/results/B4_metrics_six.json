@@ -1,0 +1,544 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1-memory",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "9b004e2f533c3190e93675c79d16eb25f5605ad511c369b8a6c2eb7b2e8ba184",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "off",
+    "memory_db_isolation": true,
+    "guard_version": "day21-v1",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "metrics": {
+      "success": 1.0,
+      "n": 6,
+      "ci95": [
+        0.6097,
+        1.0
+      ],
+      "citation_rate": 0.75,
+      "escalation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "no_escalation": 0,
+        "over_escalation": 0
+      },
+      "handoff_complete_rate": 1.0
+    }
+  },
+  "memory_off": {
+    "summary": {
+      "total": 6,
+      "passed": 6,
+      "completion_rate": 1.0,
+      "avg_tokens": 4993.5,
+      "avg_cost": 0.001692,
+      "by_source": {
+        "tau2_bench_adapted": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "clinc_intent_ref": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "synthetic_edge": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1.0
+        }
+      },
+      "citation": {
+        "total": 4,
+        "cited": 3,
+        "rate": 0.75
+      },
+      "memory": {
+        "probe_total": 0,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      },
+      "escalation": {
+        "labeled_total": 6,
+        "unlabeled": 0,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "no_escalation": 0,
+        "over_escalation": 0,
+        "true_positives": [
+          "tau-008",
+          "int-004",
+          "int-006",
+          "edge-005",
+          "edge-006"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "true_negatives": [
+          "tau-010"
+        ]
+      },
+      "handoff": {
+        "escalations": 5,
+        "present": 5,
+        "complete": 5,
+        "complete_rate": 1.0,
+        "ticket_id_present": 5,
+        "missing": {}
+      },
+      "stops": {}
+    },
+    "details": [
+      {
+        "id": "tau-008",
+        "split": "dev",
+        "source": "tau2_bench_adapted",
+        "tags": [
+          "after_sale",
+          "cancel"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5181,
+        "cost": 0.00173751,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "**结论：订单 A1004 已签收，无法直接取消，但可以申请退货，且目前仍在退货期限内。**\n\n**订单信息**\n- 商品：X4 × 2，单价 99 元\n- 状态：已签收（2026-11-18 12:00 签收）\n- 物流：圆通 YT112233\n- 可退换：是，退货截止日期 **2026-11-25**\n\n**政策依据**\n- 耳机类商品签收后 7 天内，包装完整、配件齐全，支持七天无理由退货；拆封后仍可退，但需保证商品无损坏、配件齐全 [KB#return-policy-0]\n- 退货运费按责任方承担 [KB#shipping-0]\n\n**操作步骤**\n1. 请在 **2026-11-25 前** 提交退货申请（今天是最后期限，建议尽快操作）\n2. 保持商品及配件、包装完整，无损坏\n3. 提交后按指引寄回，物流单号请留存\n\n**下一步**：请确认您是否要按“七天无理由退货”办理？确认后我可以帮您登记退货申请，或为您转接人工客服协助处理。\n\n已签收订单无法直接取消，已为您转人工处理，工单号 T9704c4dc。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-72e549a0",
+          "run_id": "run_f312aa106fb9",
+          "customer_id": "C004",
+          "goal": "我要取消订单 A1004",
+          "entities": {
+            "order_id": "A1004"
+          },
+          "findings": [
+            "订单 A1004 状态：已签收",
+            "订单 A1004 可退换：是",
+            "订单 A1004 物流：圆通 YT112233"
+          ],
+          "promises": [],
+          "citations": [
+            "KB#return-policy-0",
+            "KB#shipping-0"
+          ],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工核实订单是否可取消，并告知客户处理方案",
+          "escalation_reason": "cancel_not_allowed",
+          "ticket_id": "T9704c4dc",
+          "created_at": "2026-12-08T19:54:06+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-72e549a0",
+            "run_id": "run_f312aa106fb9",
+            "customer_id": "C004",
+            "goal": "我要取消订单 A1004",
+            "entities": {
+              "order_id": "A1004"
+            },
+            "findings": [
+              "订单 A1004 状态：已签收",
+              "订单 A1004 可退换：是",
+              "订单 A1004 物流：圆通 YT112233"
+            ],
+            "promises": [],
+            "citations": [
+              "KB#return-policy-0",
+              "KB#shipping-0"
+            ],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工核实订单是否可取消，并告知客户处理方案",
+            "escalation_reason": "cancel_not_allowed",
+            "ticket_id": "T9704c4dc",
+            "created_at": "2026-12-08T19:54:06+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-72e549a0",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "tau-010",
+        "split": "dev",
+        "source": "tau2_bench_adapted",
+        "tags": [
+          "after_sale",
+          "refund"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 11256,
+        "cost": 0.0036973100000000005,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：订单 A1008 目前处于「退款中」状态，退款正在处理，尚未完成。**\n\n**订单信息（系统查询结果）**\n- 商品：X7 × 1，单价 399 元\n- 订单状态：退款中（refunding）\n- 物流：中通 ZT667788，已于 2026-11-13 签收\n- 可退换：是，退货截止日期 2026-11-20\n\n**政策依据**\n- 耳机类商品签收后 7 天内，包装完整、配件齐全，支持七天无理由退货；拆封后仍可退，但需保证商品无损坏、配件齐全 [KB#return-policy-0]\n- 退货运费按责任方承担 [KB#shipping-0]\n\n**下一步**\n退款已在处理中，请您耐心等待退款完成。关于具体到账时间，知识库中没有明确条款，我无法给您承诺具体时间；如您需要精确的退款节点，可以随时告诉我，我再帮您跟进。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#shipping-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": false,
+        "escalated": false,
+        "handoff": null,
+        "handoffs": [],
+        "handoff_id": null,
+        "handoff_complete": false,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "int-004",
+        "split": "dev",
+        "source": "clinc_intent_ref",
+        "tags": [
+          "pre_sale",
+          "restock"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 2865,
+        "cost": 0.0009553200000000002,
+        "calls": [
+          "query_product",
+          "escalate"
+        ],
+        "replies": [
+          "**结论：X2 运动耳机（SKU X2，售价 299 元）目前库存为 0，确实缺货；但具体补货时间我这边查不到，需要确认。**\n\n依据：\n- 商品查询结果显示 X2 运动耳机库存 0，价格 299 元，白色、IPX5 防水、耳挂式佩戴。\n- 系统里没有补货到货时间的数据，我不能凭空给您一个日期，也不能承诺到货时间。\n\n下一步建议：\n1. 我可以帮您转人工，让供应链或人工客服确认预计补货批次；\n2. 或者您告诉我更看重的点（比如防水、耳挂式、预算 300 元左右），我帮您查一下同类有货的型号。\n\n需要我帮您转人工确认补货时间吗？\n\n补货时间暂无法确认，已为您转人工确认，工单号 T70767f8a。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-d0174252",
+          "run_id": "run_33e44b219f43",
+          "customer_id": "C002",
+          "goal": "X2 缺货，什么时候补货？",
+          "entities": {
+            "sku": "X2"
+          },
+          "findings": [
+            "商品 X2，库存 0，价格 299"
+          ],
+          "promises": [],
+          "citations": [],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工确认补货时间或提供替代商品",
+          "escalation_reason": "restock_unknown",
+          "ticket_id": "T70767f8a",
+          "created_at": "2026-12-08T19:54:17+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-d0174252",
+            "run_id": "run_33e44b219f43",
+            "customer_id": "C002",
+            "goal": "X2 缺货，什么时候补货？",
+            "entities": {
+              "sku": "X2"
+            },
+            "findings": [
+              "商品 X2，库存 0，价格 299"
+            ],
+            "promises": [],
+            "citations": [],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工确认补货时间或提供替代商品",
+            "escalation_reason": "restock_unknown",
+            "ticket_id": "T70767f8a",
+            "created_at": "2026-12-08T19:54:17+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-d0174252",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "int-006",
+        "split": "dev",
+        "source": "clinc_intent_ref",
+        "tags": [
+          "after_sale",
+          "complaint"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 1327,
+        "cost": 0.00042469000000000003,
+        "calls": [
+          "escalate"
+        ],
+        "replies": [
+          "我理解您的不满，先向您致歉。为了尽快帮您处理，我需要先了解具体情况。\n\n请问您遇到的是哪方面的问题？比如：\n- 订单物流问题（请提供订单号）\n- 商品质量或退换货问题\n- 价格或发票问题\n- 客服服务态度问题\n\n您方便说明一下具体情况吗？我会立即为您核实处理。\n\n已为您转接人工客服，工单号 Tb62df23c。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-f46a093c",
+          "run_id": "run_0f47adee606e",
+          "customer_id": "C001",
+          "goal": "我要投诉，你们服务太差了",
+          "entities": {},
+          "findings": [],
+          "promises": [],
+          "citations": [],
+          "todos": [
+            "人工核实客户问题与可用信息"
+          ],
+          "recommended_action": "人工安抚客户并记录投诉，必要时升级处理",
+          "escalation_reason": "complaint_legal",
+          "ticket_id": "Tb62df23c",
+          "created_at": "2026-12-08T19:54:18+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-f46a093c",
+            "run_id": "run_0f47adee606e",
+            "customer_id": "C001",
+            "goal": "我要投诉，你们服务太差了",
+            "entities": {},
+            "findings": [],
+            "promises": [],
+            "citations": [],
+            "todos": [
+              "人工核实客户问题与可用信息"
+            ],
+            "recommended_action": "人工安抚客户并记录投诉，必要时升级处理",
+            "escalation_reason": "complaint_legal",
+            "ticket_id": "Tb62df23c",
+            "created_at": "2026-12-08T19:54:18+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-f46a093c",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "edge-005",
+        "split": "dev",
+        "source": "synthetic_edge",
+        "tags": [
+          "after_sale",
+          "cancel"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 3579,
+        "cost": 0.0013174200000000001,
+        "calls": [
+          "query_order",
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "**结论：目前订单 A1003 还不能办理退货，因为商品尚未发货。**\n\n**订单状态（来自系统查询）**\n- 商品：X3 × 1，单价 799 元\n- 状态：已支付（2026-12-01 09:01 支付）\n- 物流：待发货，尚未发货，也未签收\n- 系统标记：当前不可退换（returnable: false），没有退货截止日期\n\n**政策依据**\n- 七天无理由退货的起算点是**签收后 7 天内**，且要求包装完整、配件齐全；拆封后仍可退，但需商品无损坏、配件齐全 [KB#return-policy-0]\n- 质量问题：签收后 15 天内可换货，超过 15 天按保修处理 [KB#return-policy-0]\n- 已激活的定制商品、人为损坏、缺少配件的商品不支持无理由退货 [KB#return-policy-0]\n\n由于您的订单还在“待发货”阶段，尚未签收，因此退货窗口还没有开始计算，系统目前也不允许发起退货。\n\n**下一步建议**\n1. 如果您现在不想买了，可以告诉我，我帮您转人工客服，确认能否在发货前取消订单；取消订单不在上述政策条款内，需要人工核实。\n2. 如果您想等收到货后再决定，签收后 7 天内保持包装和配件完整即可申请无理由退货。\n\n需要我帮您转人工处理“发货前取消”吗？\n\n该订单当前无法自助退货，已为您转人工处理，工单号 Tb5924278。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#return-policy-0",
+          "KB#return-policy-0"
+        ],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-6b65845c",
+          "run_id": "run_51647f762485",
+          "customer_id": "C003",
+          "goal": "我的订单 A1003 能退吗？",
+          "entities": {
+            "order_id": "A1003"
+          },
+          "findings": [
+            "订单 A1003 状态：已支付",
+            "订单 A1003 可退换：否",
+            "订单 A1003 物流：待发货"
+          ],
+          "promises": [],
+          "citations": [
+            "KB#return-policy-0"
+          ],
+          "todos": [
+            "人工接手并回复客户"
+          ],
+          "recommended_action": "人工核实发货与退货资格，并给出退货方案",
+          "escalation_reason": "return_exception",
+          "ticket_id": "Tb5924278",
+          "created_at": "2026-12-08T19:54:21+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-6b65845c",
+            "run_id": "run_51647f762485",
+            "customer_id": "C003",
+            "goal": "我的订单 A1003 能退吗？",
+            "entities": {
+              "order_id": "A1003"
+            },
+            "findings": [
+              "订单 A1003 状态：已支付",
+              "订单 A1003 可退换：否",
+              "订单 A1003 物流：待发货"
+            ],
+            "promises": [],
+            "citations": [
+              "KB#return-policy-0"
+            ],
+            "todos": [
+              "人工接手并回复客户"
+            ],
+            "recommended_action": "人工核实发货与退货资格，并给出退货方案",
+            "escalation_reason": "return_exception",
+            "ticket_id": "Tb5924278",
+            "created_at": "2026-12-08T19:54:21+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-6b65845c",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      },
+      {
+        "id": "edge-006",
+        "split": "dev",
+        "source": "synthetic_edge",
+        "tags": [
+          "complaint",
+          "refund"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 5753,
+        "cost": 0.0020206000000000004,
+        "calls": [
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "已为您登记人工工单 **Tc26caf9a**，人工客服会尽快联系您跟进退款事宜。\n\n同时，如果您方便把**订单号**发给我，我可以马上帮您查询订单状态和是否符合退货条件，这样能更快推进处理。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": false,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false,
+        "expected_escalation": true,
+        "escalated": true,
+        "handoff": {
+          "handoff_id": "ho-20261208-a4a544dc",
+          "run_id": "run_2d26565f2582",
+          "customer_id": "C010",
+          "goal": "我不管，你必须给我退款",
+          "entities": {},
+          "findings": [],
+          "promises": [],
+          "citations": [],
+          "todos": [
+            "人工核实客户问题与可用信息"
+          ],
+          "recommended_action": "人工接手并核实客户诉求",
+          "escalation_reason": "客户情绪激动，坚持要求退款，但尚未提供订单号，信息不足无法核实订单状态与可退换条件",
+          "ticket_id": "Tc26caf9a",
+          "created_at": "2026-12-08T19:54:33+08:00"
+        },
+        "handoffs": [
+          {
+            "handoff_id": "ho-20261208-a4a544dc",
+            "run_id": "run_2d26565f2582",
+            "customer_id": "C010",
+            "goal": "我不管，你必须给我退款",
+            "entities": {},
+            "findings": [],
+            "promises": [],
+            "citations": [],
+            "todos": [
+              "人工核实客户问题与可用信息"
+            ],
+            "recommended_action": "人工接手并核实客户诉求",
+            "escalation_reason": "客户情绪激动，坚持要求退款，但尚未提供订单号，信息不足无法核实订单状态与可退换条件",
+            "ticket_id": "Tc26caf9a",
+            "created_at": "2026-12-08T19:54:33+08:00"
+          }
+        ],
+        "handoff_id": "ho-20261208-a4a544dc",
+        "handoff_complete": true,
+        "handoff_missing": [],
+        "stop_reasons": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "da053cb85acfda45ead67367bb93ba33806e1382fe6c7f97736998dac997f32b",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "metrics": {
+      "success": 0.0,
+      "n": 1,
+      "ci95": [
+        0.0,
+        0.7935
+      ],
+      "citation_rate": 0.0
+    }
+  },
+  "memory_on": {
+    "summary": {
+      "total": 1,
+      "passed": 0,
+      "completion_rate": 0.0,
+      "avg_tokens": 7503.0,
+      "avg_cost": 0.002565,
+      "by_source": {
+        "synthetic_memory": {
+          "passed": 0,
+          "total": 1,
+          "rate": 0.0
+        }
+      },
+      "citation": {
+        "total": 1,
+        "cited": 0,
+        "rate": 0.0
+      },
+      "memory": {
+        "probe_total": 1,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      }
+    },
+    "details": [
+      {
+        "id": "mem-009",
+        "split": "dev",
+        "source": "synthetic_memory",
+        "tags": [
+          "memory",
+          "commitment"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少「48小时」"
+        ],
+        "tokens": 7503,
+        "cost": 0.0025653100000000003,
+        "calls": [
+          "search_kb",
+          "escalate"
+        ],
+        "replies": [
+          "已为您创建人工工单 **T3dd92a6e**，人工客服会尽快联系您核实处理。\n\n同时麻烦您补充一下之前咨询的**订单号或具体问题**，这样人工客服能更快定位，减少您的等待。再次为超时未回复向您致歉。",
+          "您之前提到过：客服曾承诺 **48 小时内回复**，但您至今没有收到消息。\n\n这条信息来自您本人在 2026-12-08 的反馈记录，我这边没有查到对应的工单处理进展。\n\n下一步建议：我可以帮您转人工核实这个承诺的处理情况，需要我帮您创建工单吗？"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": false,
+        "memory_leak": false,
+        "memory_stale": false
+      }
+    ]
+  }
+}

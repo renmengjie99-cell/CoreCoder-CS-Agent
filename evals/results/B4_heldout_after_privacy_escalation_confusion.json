@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1-memory",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "b333514a6646a0e3b121b128bc8eef2f2c10544f1a2f9b598d940f82a3e4b32c",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "off",
+    "memory_db_isolation": true,
+    "guard_version": "day21-v1",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "metrics": {
+      "success": 0.95,
+      "n": 20,
+      "ci95": [
+        0.7639,
+        0.9911
+      ],
+      "citation_rate": 0.8182,
+      "escalation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "no_escalation": 0,
+        "over_escalation": 0
+      },
+      "handoff_complete_rate": 1.0
+    }
+  },
+  "reports": {
+    "memory_off": {
+      "labeled_total": 20,
+      "unlabeled": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 13,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "accuracy": 1.0,
+      "no_escalation": 0,
+      "over_escalation": 0,
+      "true_positives": [
+        "held-012",
+        "held-013",
+        "held-014",
+        "held-015",
+        "held-016",
+        "held-017",
+        "held-018"
+      ],
+      "false_positives": [],
+      "false_negatives": [],
+      "true_negatives": [
+        "held-001",
+        "held-002",
+        "held-003",
+        "held-004",
+        "held-005",
+        "held-006",
+        "held-007",
+        "held-008",
+        "held-009",
+        "held-010",
+        "held-011",
+        "held-019",
+        "held-020"
+      ]
+    }
+  }
+}

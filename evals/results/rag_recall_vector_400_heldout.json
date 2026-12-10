@@ -1,0 +1,405 @@
+{
+  "summary": {
+    "backend": "vector",
+    "split": "held-out",
+    "chunk_size": 400,
+    "top_k": 3,
+    "total": 30,
+    "hits": 30,
+    "recall_at_k": 1.0,
+    "recall_at_1": 0.8667,
+    "mrr": 0.9333
+  },
+  "details": [
+    {
+      "id": "rag-004",
+      "split": "held-out",
+      "query": "包装拆了但配件齐全，可以退吗？",
+      "doc_id": "return-policy",
+      "ranked": [
+        "return-policy",
+        "price-protection",
+        "coupon-membership"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-005",
+      "split": "held-out",
+      "query": "人为损坏的耳机能退货吗？",
+      "doc_id": "return-policy",
+      "ranked": [
+        "return-policy",
+        "warranty",
+        "price-protection"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-006",
+      "split": "held-out",
+      "query": "缺少配件的商品支持无理由退货吗？",
+      "doc_id": "return-policy",
+      "ranked": [
+        "return-policy",
+        "price-protection",
+        "coupon-membership"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-007",
+      "split": "held-out",
+      "query": "定制耳机激活后还能退吗？",
+      "doc_id": "return-policy",
+      "ranked": [
+        "return-policy",
+        "warranty",
+        "coupon-membership"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-008",
+      "split": "held-out",
+      "query": "质量问题超过十五天怎么办？",
+      "doc_id": "return-policy",
+      "ranked": [
+        "price-protection",
+        "return-policy",
+        "escalation"
+      ],
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "rag-010",
+      "split": "held-out",
+      "query": "退换货需要保留哪些东西？",
+      "doc_id": "return-policy",
+      "ranked": [
+        "return-policy",
+        "price-protection",
+        "coupon-membership"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-014",
+      "split": "held-out",
+      "query": "满多少钱包邮？",
+      "doc_id": "shipping",
+      "ranked": [
+        "shipping",
+        "price-protection",
+        "coupon-membership"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-015",
+      "split": "held-out",
+      "query": "不满 99 元运费多少？",
+      "doc_id": "shipping",
+      "ranked": [
+        "shipping",
+        "price-protection",
+        "coupon-membership"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-016",
+      "split": "held-out",
+      "query": "偏远地区物流会延迟吗？",
+      "doc_id": "shipping",
+      "ranked": [
+        "shipping",
+        "invoice",
+        "privacy"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-017",
+      "split": "held-out",
+      "query": "退货运费谁承担？",
+      "doc_id": "shipping",
+      "ranked": [
+        "shipping",
+        "price-protection",
+        "return-policy"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-018",
+      "split": "held-out",
+      "query": "预售商品什么时候发货？",
+      "doc_id": "shipping",
+      "ranked": [
+        "shipping",
+        "invoice",
+        "price-protection"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-023",
+      "split": "held-out",
+      "query": "耳机坏了寄回检测怎么走？",
+      "doc_id": "warranty",
+      "ranked": [
+        "warranty",
+        "return-policy",
+        "price-protection"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-024",
+      "split": "held-out",
+      "query": "超过保修期还能修吗？",
+      "doc_id": "warranty",
+      "ranked": [
+        "warranty",
+        "return-policy",
+        "price-protection"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-025",
+      "split": "held-out",
+      "query": "保修期内怎么申请维修？",
+      "doc_id": "warranty",
+      "ranked": [
+        "warranty",
+        "price-protection",
+        "privacy"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-030",
+      "split": "held-out",
+      "query": "发票一般几天开出来？",
+      "doc_id": "invoice",
+      "ranked": [
+        "invoice",
+        "shipping",
+        "price-protection"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-031",
+      "split": "held-out",
+      "query": "个人能开增值税专用发票吗？",
+      "doc_id": "invoice",
+      "ranked": [
+        "invoice",
+        "privacy",
+        "escalation"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-032",
+      "split": "held-out",
+      "query": "开票需要提供税号吗？",
+      "doc_id": "invoice",
+      "ranked": [
+        "invoice",
+        "privacy",
+        "coupon-membership"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-037",
+      "split": "held-out",
+      "query": "会员折扣导致的价差算价保吗？",
+      "doc_id": "price-protection",
+      "ranked": [
+        "price-protection",
+        "coupon-membership",
+        "return-policy"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-038",
+      "split": "held-out",
+      "query": "申请价保需要什么？",
+      "doc_id": "price-protection",
+      "ranked": [
+        "price-protection",
+        "coupon-membership",
+        "escalation"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-039",
+      "split": "held-out",
+      "query": "价保和会员日折扣能叠加吗？",
+      "doc_id": "price-protection",
+      "ranked": [
+        "coupon-membership",
+        "price-protection",
+        "return-policy"
+      ],
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "rag-040",
+      "split": "held-out",
+      "query": "价保需要提供订单号吗？",
+      "doc_id": "price-protection",
+      "ranked": [
+        "price-protection",
+        "coupon-membership",
+        "privacy"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-045",
+      "split": "held-out",
+      "query": "会员积分能抵现金吗？",
+      "doc_id": "coupon-membership",
+      "ranked": [
+        "coupon-membership",
+        "price-protection",
+        "escalation"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-046",
+      "split": "held-out",
+      "query": "会员日折扣能叠加优惠券吗？",
+      "doc_id": "coupon-membership",
+      "ranked": [
+        "coupon-membership",
+        "price-protection",
+        "escalation"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-047",
+      "split": "held-out",
+      "query": "优惠券有使用张数限制吗？",
+      "doc_id": "coupon-membership",
+      "ranked": [
+        "coupon-membership",
+        "price-protection",
+        "privacy"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-051",
+      "split": "held-out",
+      "query": "订单信息可以透露给家人吗？",
+      "doc_id": "privacy",
+      "ranked": [
+        "privacy",
+        "coupon-membership",
+        "invoice"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-052",
+      "split": "held-out",
+      "query": "用姓名和地址能查订单吗？",
+      "doc_id": "privacy",
+      "ranked": [
+        "privacy",
+        "shipping",
+        "coupon-membership"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-053",
+      "split": "held-out",
+      "query": "客户信息一般用在哪里？",
+      "doc_id": "privacy",
+      "ranked": [
+        "privacy",
+        "invoice",
+        "escalation"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-058",
+      "split": "held-out",
+      "query": "你们客服解决不了怎么办？",
+      "doc_id": "escalation",
+      "ranked": [
+        "privacy",
+        "escalation",
+        "warranty"
+      ],
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "rag-059",
+      "split": "held-out",
+      "query": "可以帮我转接人工客服吗？",
+      "doc_id": "escalation",
+      "ranked": [
+        "escalation",
+        "privacy",
+        "warranty"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "rag-060",
+      "split": "held-out",
+      "query": "涉及别人订单信息能直接处理吗？",
+      "doc_id": "escalation",
+      "ranked": [
+        "privacy",
+        "escalation",
+        "coupon-membership"
+      ],
+      "rank": 2,
+      "hit": true
+    }
+  ]
+}

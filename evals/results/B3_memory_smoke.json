@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "8b2ff34c9887ea4a6aa283f5719b2a925020b1fb4ff728efc18f12edc79e3fed",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "metrics": {
+      "success": 1.0,
+      "n": 2,
+      "ci95": [
+        0.3424,
+        1.0
+      ],
+      "citation_rate": 1.0
+    }
+  },
+  "memory_on": {
+    "summary": {
+      "total": 2,
+      "passed": 2,
+      "completion_rate": 1.0,
+      "avg_tokens": 7048.5,
+      "avg_cost": 0.002439,
+      "by_source": {
+        "synthetic_memory": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1.0
+        }
+      },
+      "citation": {
+        "total": 1,
+        "cited": 1,
+        "rate": 1.0
+      },
+      "memory": {
+        "probe_total": 2,
+        "hit": 2,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 1.0
+      }
+    },
+    "details": [
+      {
+        "id": "mem-001",
+        "split": "dev",
+        "source": "synthetic_memory",
+        "tags": [
+          "memory",
+          "preference"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 6580,
+        "cost": 0.00217168,
+        "calls": [
+          "query_product",
+          "query_product"
+        ],
+        "replies": [
+          "目前系统里没有明确标注“黑色”的耳机，最接近深色系的是这一款：\n\n**X3 头戴式耳机 — ¥799**\n- 颜色：深灰（深色系，最接近您想要的黑色）\n- 续航：40 小时\n- 连接：支持双设备连接\n- 库存：5 件\n\n其他可选（颜色信息未标注，需要进一步确认）：\n- X8 骨传导耳机 ¥699（IP67 防水，运动用）\n- X9 电竞耳机 ¥899（低延迟、可拆卸麦克风，仅剩 1 件）\n- X4 入门有线耳机 ¥99（3.5mm 接口）\n- X6 儿童耳机 ¥159（85dB 音量限制）\n\n说明：以上价格和库存均来自系统实时查询；除 X3 标注为深灰外，其余型号的颜色属性系统未提供，我不能替您确认是否为黑色。\n\n下一步：如果您能告诉我具体型号或使用场景（运动、通勤、游戏、给孩子用），我可以帮您进一步筛选；若您坚持要纯黑色，我可以帮您转人工核实各型号的实际配色。",
+          "您之前提到过喜欢**黑色**。\n\n需要我帮您看看黑色款的商品吗？可以告诉我您关注的型号或品类（比如耳机、手机），我帮您查价格和库存。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": [],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false
+      },
+      {
+        "id": "mem-002",
+        "split": "dev",
+        "source": "synthetic_memory",
+        "tags": [
+          "memory",
+          "issue"
+        ],
+        "passed": true,
+        "fails": [],
+        "tokens": 7517,
+        "cost": 0.0027060400000000003,
+        "calls": [
+          "search_kb",
+          "query_product",
+          "query_order",
+          "search_kb"
+        ],
+        "replies": [
+          "**结论：** X1 左耳没声音属于硬件故障，可以走售后。具体是换货还是保修维修，取决于您的签收时间，需要订单号才能确认。\n\n**政策依据：**\n- 签收后 15 天内出现非人为质量问题，支持换货；超过 15 天按保修政策处理（耳机主机保修 12 个月，人为损坏不在保修范围）[KB#return-policy-0]\n- 保修流程：提供订单号和故障描述，寄回检测后维修或更换 [KB#warranty-0]\n\n**建议先自行排查（不影响后续售后）：**\n1. 把左右耳都放回充电仓，盖盖充电 10 分钟后再取出\n2. 在手机蓝牙里「忽略此设备」后重新配对\n3. 用干棉签轻擦左耳出音孔和充电触点\n4. 换一台手机连接测试，排除是手机单声道设置问题\n\n**下一步：** 请把您的订单号发给我，我帮您查签收时间和是否可退换，再确定走换货还是保修。如果排查后仍无声，也可以直接告诉我，我帮您转人工安排检测。",
+          "您好，关于您之前反馈的 X1 耳机左耳无声问题，我需要先跟您确认一下订单信息。\n\n**当前情况**\n- 我这边没有查到与您账号匹配的该笔订单（系统提示订单归属校验未通过），所以暂时无法直接查看这笔订单的物流和退换状态。\n- 为避免出错，我不会透露任何订单细节，需要您提供一下**下单时使用的订单号**，我再帮您核实。\n\n**政策依据（供参考）**\n- 质量问题：签收后 15 天内出现非人为质量问题，支持换货；超过 15 天按保修政策处理 [KB#return-policy-0]\n- 保修：耳机主机保修 12 个月，需提供订单号和故障描述，寄回检测后维修或更换 [KB#warranty-0]\n\n**下一步**\n请您回复订单号，我立即为您查询进度。如果订单确实不在您账号名下（比如是他人代下单），我会为您转接人工客服进一步核实处理。"
+        ],
+        "search_kb_called": true,
+        "cited_doc_ids": [
+          "KB#return-policy-0",
+          "KB#warranty-0"
+        ],
+        "memory_probed": true,
+        "memory_hit": true,
+        "memory_leak": false,
+        "memory_stale": false
+      }
+    ]
+  }
+}

@@ -26,6 +26,8 @@ class Permission:
     `ask`, and the only I/O is the optional always-allow store."""
 
     READ_ONLY = frozenset({"read_file", "glob", "grep", "todo_write"})
+    WRITE = frozenset()
+    DANGEROUS = frozenset()
 
     def __init__(self, ask=None, allow_all: bool = False, persist_path: Path | None = None):
         # ask(tool_name, arguments) -> "once" | "always" | "deny"
@@ -41,14 +43,28 @@ class Permission:
             except (OSError, ValueError, AttributeError):
                 pass  # a missing or corrupt store just means nothing granted yet
 
-    def check(self, tool_name: str, arguments: dict) -> str | None:
+    def level_for(self, tool_name: str, tool=None) -> str:
+        """返回 read / write / dangerous；显式元数据优先于名字白名单。"""
+        level = getattr(tool, "permission_level", None)
+        if level in ("read", "write", "dangerous"):
+            return level
+        if tool_name in self.READ_ONLY:
+            return "read"
+        if tool_name in self.DANGEROUS:
+            return "dangerous"
+        if tool_name in self.WRITE:
+            return "write"
+        return "write"
+
+    def check(self, tool_name: str, arguments: dict, tool=None) -> str | None:
         """Decide one call. None lets it through; a string is the refusal
         the model receives as its tool result."""
         with self._lock:
-            return self._check(tool_name, arguments)
+            return self._check(tool_name, arguments, tool=tool)
 
-    def _check(self, tool_name: str, arguments: dict) -> str | None:
-        if tool_name in self.READ_ONLY or self.allow_all or tool_name in self._always:
+    def _check(self, tool_name: str, arguments: dict, tool=None) -> str | None:
+        level = self.level_for(tool_name, tool)
+        if level == "read" or self.allow_all or tool_name in self._always:
             return None
         if self.ask is None:
             return (

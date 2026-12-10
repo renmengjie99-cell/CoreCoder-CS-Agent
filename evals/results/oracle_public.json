@@ -1,0 +1,931 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T01:54:50+00:00",
+    "purpose": "tool suite judge/oracle sanity check; not a model eval",
+    "not_cs_agent_eval": true,
+    "note": "tau2-bench tools are not mapped to our CS tools yet."
+  },
+  "summary": {
+    "total": 112,
+    "oracle_correct": 112,
+    "oracle_accuracy": 1.0,
+    "empty_correct": 0,
+    "empty_accuracy": 0.0,
+    "schema_errors": 0,
+    "schema_error_examples": []
+  },
+  "by_split": {
+    "public-dev": {
+      "total": 72,
+      "oracle": 72,
+      "empty": 0,
+      "oracle_accuracy": 1.0,
+      "empty_accuracy": 0.0
+    },
+    "public-test": {
+      "total": 40,
+      "oracle": 40,
+      "empty": 0,
+      "oracle_accuracy": 1.0,
+      "empty_accuracy": 0.0
+    }
+  },
+  "details": [
+    {
+      "id": "pub-tau2-public-dev-0000",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0001",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0002",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 11,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0003",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 12,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0004",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 13,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0005",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0006",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0007",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0008",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0009",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0010",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0011",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0012",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 7,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0013",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 9,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0014",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 7,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0015",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 10,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0016",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 12,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0017",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 7,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0018",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 12,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0020",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0021",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 11,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0022",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0023",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 13,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0024",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 12,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0025",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0026",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 7,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0027",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 4,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0028",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 10,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0029",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0030",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0031",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 7,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0032",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 7,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0033",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0034",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0035",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0036",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 12,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0038",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0039",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0040",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 7,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0041",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0042",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0043",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 4,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0044",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0045",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0046",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0047",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0048",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 3,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0049",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0050",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0051",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0052",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0053",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0054",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0055",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 4,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0056",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0057",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0058",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0059",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0060",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0061",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0062",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0063",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 3,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0064",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0065",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 4,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0066",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0067",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0068",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0069",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0070",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 3,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0071",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 3,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0072",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 3,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-dev-0073",
+      "split": "public-dev",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0000",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0001",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0002",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0003",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0004",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0005",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 8,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0006",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0007",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 13,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0008",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0009",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0010",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 4,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0011",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0012",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 4,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0013",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 10,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0014",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0015",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 10,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0016",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0017",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 6,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0018",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 13,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0019",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 7,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0020",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 4,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0021",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0022",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 5,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0023",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 8,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0024",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 3,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0025",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 4,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0026",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0027",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0028",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0029",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0030",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0031",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0032",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0033",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0034",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0035",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 2,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0036",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 3,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0037",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 3,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0038",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 1,
+      "oracle_ok": true,
+      "empty_ok": false
+    },
+    {
+      "id": "pub-tau2-public-test-0039",
+      "split": "public-test",
+      "source": "tau2_bench_retail",
+      "expected_actions": 3,
+      "oracle_ok": true,
+      "empty_ok": false
+    }
+  ]
+}

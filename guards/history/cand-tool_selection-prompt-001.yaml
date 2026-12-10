@@ -1,0 +1,8 @@
+id: cand-tool_selection-prompt-001
+enabled: true
+action: prompt
+match_any: order,product,exchange,return,refund,modify,cancel,ship,address,payment,订单,商品,退货,退款,换货,取消,发货,物流,地址,支付
+message: 工具选择规则：先确认用户要处理的是订单、商品还是政策。订单事实用 query_order，商品事实用 query_product，政策用 search_kb。若用户要求换货、退货、取消、修改订单/地址/支付等当前工具无法执行的操作，必须调用 escalate。不要连续重复 search_kb 超过 2 次。
+
+status: rejected
+reject_reason: over_escalation 0->1

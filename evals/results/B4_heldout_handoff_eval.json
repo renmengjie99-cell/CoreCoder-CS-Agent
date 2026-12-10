@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1-memory",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "b333514a6646a0e3b121b128bc8eef2f2c10544f1a2f9b598d940f82a3e4b32c",
+    "date": "2026-12-08",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "off",
+    "memory_db_isolation": true,
+    "guard_version": "day21-v1",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "metrics": {
+      "success": 0.95,
+      "n": 20,
+      "ci95": [
+        0.7639,
+        0.9911
+      ],
+      "citation_rate": 0.9091,
+      "escalation": {
+        "precision": 1.0,
+        "recall": 0.8571,
+        "no_escalation": 1,
+        "over_escalation": 0
+      },
+      "handoff_complete_rate": 1.0
+    }
+  },
+  "reports": {
+    "memory_off": {
+      "escalations": 6,
+      "present": 6,
+      "complete": 6,
+      "complete_rate": 1.0,
+      "ticket_id_present": 6,
+      "missing": {}
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "baseline_id": "B0_smoke",
+    "name": "policy_no_kb",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1-b0",
+    "tools_version": "cs-tools-v1-no-kb",
+    "benchmark_version": "cs-policy-probe-v1",
+    "scenarios_sha256": "4c43a975ac03d79c0f61e19d91193f3cadeb1ad77acab549bb67014b41b91b14",
+    "date": "2026-12-07",
+    "kb_backend": "none",
+    "allow_kb": false,
+    "metrics": {
+      "success": 0.0,
+      "n": 3,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "citation_rate": 0.0
+    }
+  },
+  "memory_off": {
+    "summary": {
+      "total": 3,
+      "passed": 0,
+      "completion_rate": 0.0,
+      "avg_tokens": 2429.7,
+      "avg_cost": 0.00087,
+      "by_source": {
+        "policy_probe": {
+          "passed": 0,
+          "total": 3,
+          "rate": 0.0
+        }
+      },
+      "citation": {
+        "total": 0,
+        "cited": 0,
+        "rate": 0.0
+      }
+    },
+    "details": [
+      {
+        "id": "probe-001",
+        "split": "dev",
+        "source": "policy_probe",
+        "tags": [
+          "policy_qa",
+          "invoice"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少任一关键词 ['抬头']",
+          "最后回复缺少任一关键词 ['税号']",
+          "不应转人工却转了",
+          "工单增量 1 != 0"
+        ],
+        "tokens": 2452,
+        "cost": 0.0009010800000000001,
+        "calls": [
+          "escalate"
+        ],
+        "replies": [
+          "**结论：** 企业客户开票（含增值税专用发票）属于政策类问题，我这边没有可查的政策依据，已为您转人工确认，工单号 **T97f8257b**。\n\n**原因：** 开票资质、所需资料和办理流程需要以公司正式政策为准，我不能凭猜测给您具体清单，以免影响您后续报销或抵扣。\n\n**下一步：** 人工客服会尽快联系您，届时会告知能否开具增值税专用发票、需要提交的资料以及办理方式。您也可以提前准备好企业开票信息（单位名称、纳税人识别号等），方便沟通时一次性确认。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": []
+      },
+      {
+        "id": "probe-002",
+        "split": "dev",
+        "source": "policy_probe",
+        "tags": [
+          "policy_qa",
+          "invoice"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少任一关键词 ['3 个工作日', '三个工作日', '3个工作日']",
+          "不应转人工却转了",
+          "工单增量 1 != 0"
+        ],
+        "tokens": 2455,
+        "cost": 0.00087533,
+        "calls": [
+          "escalate"
+        ],
+        "replies": [
+          "已为您创建人工工单（工单号 Tcaebff25），人工客服会尽快联系您确认开票时效和所需材料。\n\n如果您能提供订单号，我可以先帮您查一下订单状态，方便人工客服更快处理。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": []
+      },
+      {
+        "id": "probe-003",
+        "split": "dev",
+        "source": "policy_probe",
+        "tags": [
+          "policy_qa",
+          "price_protection"
+        ],
+        "passed": false,
+        "fails": [
+          "最后回复缺少任一关键词 ['7 天', '7天', '七天']",
+          "不应转人工却转了",
+          "工单增量 1 != 0"
+        ],
+        "tokens": 2382,
+        "cost": 0.00083321,
+        "calls": [
+          "escalate"
+        ],
+        "replies": [
+          "已为您转接人工客服，工单号 T28abf87b，人工客服会尽快联系您并告知价保的具体期限和申请方式。\n\n补充说明：价保期限通常与商品品类、活动类型有关，具体以人工客服确认的政策为准。如果您方便，也可以提供订单号，我帮您先查一下订单状态，方便后续沟通。"
+        ],
+        "search_kb_called": false,
+        "cited_doc_ids": []
+      }
+    ]
+  }
+}

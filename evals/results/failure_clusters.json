@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T01:55:10+00:00",
+    "taxonomy_version": "v1",
+    "min_support": 2,
+    "results": [
+      "evals\\results\\B4_harness.json"
+    ],
+    "scenarios": "evals\\scenarios.jsonl",
+    "note": "Only dev/public-dev should be mined. Held-out is validation only."
+  },
+  "summary": {
+    "total_failures": 1,
+    "clusters": 1,
+    "actionable_clusters": 0,
+    "diagnostic_only_clusters": 1
+  },
+  "clusters": [
+    {
+      "cluster_id": "cluster-tool_selection",
+      "failure_class": "tool_selection",
+      "failure_step": "tool_selection",
+      "count": 1,
+      "support_rate": 1.0,
+      "source_count": 1,
+      "sources": [
+        "evals\\results\\B4_harness.json"
+      ],
+      "scenario_ids": [
+        "tau-007"
+      ],
+      "secondary_classes": {
+        "policy_miss": 1
+      },
+      "severity": 2.0,
+      "fixability": 1.0,
+      "cost_risk": 1.0,
+      "priority": 2.0,
+      "candidate_allowed": false,
+      "diagnostic_only": true,
+      "candidate_reason": "support<2",
+      "candidate_types": [
+        "prompt",
+        "tool_description",
+        "router"
+      ],
+      "evidence": [
+        {
+          "id": "tau-007",
+          "source": "evals\\results\\B4_harness.json",
+          "secondary_class": "policy_miss",
+          "failure_step": "tool_selection",
+          "calls": [
+            "query_order"
+          ],
+          "evidence": [
+            "最后回复缺少「48 小时」"
+          ],
+          "diagnostic_only": true
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,10 @@
 | 订单库 | `data/cs/orders.json` | 30 张 | 工具后端 |
 | 知识库 | `data/cs/kb/*.md` | 8 份 | RAG |
 | 评测集 | `evals/scenarios.jsonl` | 40 条 dev | baseline/消融 |
+| 冻结验证集 | `evals/heldout_scenarios.jsonl` | 20 条 held-out | 最终泛化验证，不参与挖掘/调参 |
+| 政策探针 | `evals/policy_probe.jsonl` | 16 条 | 区分有无 RAG |
+| RAG 难例 | `evals/rag_hard_dev.jsonl` | 15 条 | 检索难例 |
+| 记忆消融 | `evals/memory_scenarios.jsonl` / `memory_business_scenarios.jsonl` / `memory_safety_scenarios.jsonl` | 10 / 5 / 2 | 跨会话、业务、安全 |
 
 ## 2. 来源与许可
 

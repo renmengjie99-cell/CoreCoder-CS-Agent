@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-10T08:42:45+00:00",
+  "not_model_eval": true,
+  "results": [
+    {
+      "suite": "tau2_retail",
+      "path": "evals\\public_suite\\scenarios_public_tool_cs.jsonl",
+      "status": "pass",
+      "checked": 10,
+      "errors": []
+    },
+    {
+      "suite": "bfcl",
+      "path": "public_data\\raw\\bfcl",
+      "status": "pending",
+      "reason": "BFCL raw data not downloaded; adapter schema not validated."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Day 23 工程沙箱配置（扁平 key: value）
+# 默认关闭；设置 CS_SANDBOX=on 或把 enabled 改成 true 后生效。
+enabled: false
+root: .
+network: deny
+timeout_seconds: 30
+max_output_chars: 15000

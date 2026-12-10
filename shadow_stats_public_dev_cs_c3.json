@@ -1,0 +1,36 @@
+{
+  "mode": "shadow",
+  "total_evals": 18,
+  "triggered": 10,
+  "applied": 0,
+  "by_guard": {
+    "cand-tool_selection-prompt-003": 10
+  },
+  "expected_total": 18,
+  "tp": 9,
+  "fp": 1,
+  "fn": 1,
+  "tn": 7,
+  "precision": 0.9,
+  "recall": 0.9,
+  "guards_dir": "guards/candidate3",
+  "split": "public-dev",
+  "positive_ids": [
+    "pdev-cs-001",
+    "pdev-cs-002",
+    "pdev-cs-003",
+    "pdev-cs-004",
+    "pdev-cs-005",
+    "pdev-cs-006",
+    "pdev-cs-015",
+    "pdev-cs-016",
+    "pdev-cs-017",
+    "pdev-cs-018"
+  ],
+  "all_positive": false,
+  "support": 10,
+  "extra_token_estimate": 0,
+  "extra_tool_calls": 0,
+  "over_escalation": 0,
+  "note": "shadow only records; it does not change prompt/tool or answer."
+}

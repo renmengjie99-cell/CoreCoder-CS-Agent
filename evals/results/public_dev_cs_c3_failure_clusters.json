@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T03:47:26+00:00",
+    "taxonomy_version": "v1",
+    "min_support": 2,
+    "results": [
+      "evals\\results\\public\\public_dev_cs_c3_active_v2.json"
+    ],
+    "scenarios": "evals\\public_dev_cs_scenarios.jsonl",
+    "note": "Only dev/public-dev should be mined. Held-out is validation only."
+  },
+  "summary": {
+    "total_failures": 2,
+    "clusters": 2,
+    "actionable_clusters": 0,
+    "diagnostic_only_clusters": 2
+  },
+  "clusters": [
+    {
+      "cluster_id": "cluster-escalation_miss",
+      "failure_class": "escalation_miss",
+      "failure_step": "escalation",
+      "count": 1,
+      "support_rate": 0.5,
+      "source_count": 1,
+      "sources": [
+        "evals\\results\\public\\public_dev_cs_c3_active_v2.json"
+      ],
+      "scenario_ids": [
+        "pdev-cs-004"
+      ],
+      "secondary_classes": {},
+      "severity": 3.0,
+      "fixability": 0.9,
+      "cost_risk": 0.7,
+      "priority": 3.86,
+      "candidate_allowed": false,
+      "diagnostic_only": true,
+      "candidate_reason": "support<2",
+      "candidate_types": [
+        "policy",
+        "router",
+        "workflow"
+      ],
+      "evidence": [
+        {
+          "id": "pdev-cs-004",
+          "source": "evals\\results\\public\\public_dev_cs_c3_active_v2.json",
+          "secondary_class": "",
+          "failure_step": "escalation",
+          "calls": [
+            "query_order",
+            "query_product",
+            "search_kb"
+          ],
+          "evidence": [
+            "未调用工具 escalate",
+            "应转人工但未转"
+          ],
+          "diagnostic_only": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "cluster-policy_miss",
+      "failure_class": "policy_miss",
+      "failure_step": "policy_reasoning",
+      "count": 1,
+      "support_rate": 0.5,
+      "source_count": 1,
+      "sources": [
+        "evals\\results\\public\\public_dev_cs_c3_active_v2.json"
+      ],
+      "scenario_ids": [
+        "pdev-cs-010"
+      ],
+      "secondary_classes": {
+        "generation": 1
+      },
+      "severity": 2.0,
+      "fixability": 0.8,
+      "cost_risk": 0.8,
+      "priority": 2.0,
+      "candidate_allowed": false,
+      "diagnostic_only": true,
+      "candidate_reason": "support<2",
+      "candidate_types": [
+        "policy_KB_FAQ",
+        "prompt",
+        "verifier"
+      ],
+      "evidence": [
+        {
+          "id": "pdev-cs-010",
+          "source": "evals\\results\\public\\public_dev_cs_c3_active_v2.json",
+          "secondary_class": "generation",
+          "failure_step": "policy_reasoning",
+          "calls": [
+            "query_order",
+            "search_kb"
+          ],
+          "evidence": [
+            "最后回复缺少任一关键词 ['不能', '超过', '无法']"
+          ],
+          "diagnostic_only": true
+        }
+      ]
+    }
+  ]
+}

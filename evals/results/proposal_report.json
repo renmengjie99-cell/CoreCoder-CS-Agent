@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-10T01:55:10+00:00",
+  "source": {
+    "generated_at": "2026-12-10T01:55:10+00:00",
+    "taxonomy_version": "v1",
+    "min_support": 2,
+    "results": [
+      "evals\\results\\B4_harness.json"
+    ],
+    "scenarios": "evals\\scenarios.jsonl",
+    "note": "Only dev/public-dev should be mined. Held-out is validation only."
+  },
+  "summary": {
+    "clusters": 1,
+    "eligible": 0,
+    "candidates": 0,
+    "controls": 0,
+    "skipped": 1
+  },
+  "skipped": [
+    {
+      "cluster_id": "cluster-tool_selection",
+      "failure_class": "tool_selection",
+      "reason": "support<2"
+    }
+  ],
+  "candidates": [],
+  "controls": [],
+  "note": "Draft only. Do not activate without shadow/gate/ledger."
+}

@@ -19,3 +19,8 @@ venv/
 # customer-service runtime data
 data/cs/tickets.jsonl
 data/cs/*.db
+logs/
+
+# public data: raw downloads/archives are not committed
+public_data/raw/
+public_data/processed/*.tmp

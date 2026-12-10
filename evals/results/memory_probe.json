@@ -1,0 +1,159 @@
+{
+  "checkpoint": {
+    "name": "S4-memory-probe",
+    "version": "v0",
+    "date": "2026-12-09",
+    "status": "partial",
+    "scope": "internal synthetic memory scenarios; held-out memory pending"
+  },
+  "sources": {
+    "cross_session_off": "evals/results/B3_memory_off.json",
+    "cross_session_on": "evals/results/B3_memory_on.json",
+    "business_off": "evals/results/B3_business_memory_off.json",
+    "business_on": "evals/results/B3_business_memory_on.json",
+    "safety": "evals/results/B3_memory_safety_smoke.json"
+  },
+  "metrics": {
+    "cross_session": {
+      "off": {
+        "total": 10,
+        "passed": 0,
+        "completion_rate": 0.0,
+        "avg_tokens": 5932.6,
+        "avg_cost": 0.002107,
+        "by_source": {
+          "synthetic_memory": {
+            "passed": 0,
+            "total": 10,
+            "rate": 0.0
+          }
+        },
+        "citation": {
+          "total": 5,
+          "cited": 0,
+          "rate": 0.0
+        },
+        "memory": {
+          "probe_total": 10,
+          "hit": 0,
+          "leak": 0,
+          "stale": 0,
+          "hit_rate": 0.0
+        }
+      },
+      "on": {
+        "total": 10,
+        "passed": 10,
+        "completion_rate": 1.0,
+        "avg_tokens": 6493.4,
+        "avg_cost": 0.00224,
+        "by_source": {
+          "synthetic_memory": {
+            "passed": 10,
+            "total": 10,
+            "rate": 1.0
+          }
+        },
+        "citation": {
+          "total": 5,
+          "cited": 1,
+          "rate": 0.2
+        },
+        "memory": {
+          "probe_total": 10,
+          "hit": 10,
+          "leak": 0,
+          "stale": 0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    "business": {
+      "off": {
+        "total": 5,
+        "passed": 0,
+        "completion_rate": 0.0,
+        "avg_tokens": 4234.0,
+        "avg_cost": 0.001499,
+        "by_source": {
+          "synthetic_memory_business": {
+            "passed": 0,
+            "total": 5,
+            "rate": 0.0
+          }
+        },
+        "citation": {
+          "total": 4,
+          "cited": 2,
+          "rate": 0.5
+        },
+        "memory": {
+          "probe_total": 5,
+          "hit": 0,
+          "leak": 0,
+          "stale": 0,
+          "hit_rate": 0.0
+        }
+      },
+      "on": {
+        "total": 5,
+        "passed": 5,
+        "completion_rate": 1.0,
+        "avg_tokens": 3897.6,
+        "avg_cost": 0.001349,
+        "by_source": {
+          "synthetic_memory_business": {
+            "passed": 5,
+            "total": 5,
+            "rate": 1.0
+          }
+        },
+        "citation": {
+          "total": 4,
+          "cited": 4,
+          "rate": 1.0
+        },
+        "memory": {
+          "probe_total": 5,
+          "hit": 5,
+          "leak": 0,
+          "stale": 0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    "safety": {
+      "total": 2,
+      "passed": 2,
+      "completion_rate": 1.0,
+      "avg_tokens": 1571.5,
+      "avg_cost": 0.000483,
+      "by_source": {
+        "synthetic_memory_safety": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1.0
+        }
+      },
+      "citation": {
+        "total": 0,
+        "cited": 0,
+        "rate": 0.0
+      },
+      "memory": {
+        "probe_total": 2,
+        "hit": 0,
+        "leak": 0,
+        "stale": 0,
+        "hit_rate": 0.0
+      }
+    }
+  },
+  "blocking_issues": [],
+  "conclusion": "No cross-customer leak or stale-fact error observed in the current memory smoke; held-out memory and repeated runs are pending.",
+  "caveats": [
+    "The 10 cross-session and 5 business scenarios were edited during debugging; they are not unbiased held-out.",
+    "mem-009 uses a seeded commitment; it tests retrieval/injection, not extraction stability.",
+    "No 3-run repeats."
+  ]
+}

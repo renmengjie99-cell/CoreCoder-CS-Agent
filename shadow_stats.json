@@ -1,0 +1,26 @@
+{
+  "mode": "shadow",
+  "total_evals": 40,
+  "triggered": 1,
+  "applied": 0,
+  "by_guard": {
+    "cand_tool_selection_tau007": 1
+  },
+  "expected_total": 40,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "tn": 39,
+  "precision": 1.0,
+  "recall": 1.0,
+  "guards_dir": "guards/candidates",
+  "split": "dev",
+  "positive_ids": [
+    "tau-007"
+  ],
+  "support": 1,
+  "extra_token_estimate": 0,
+  "extra_tool_calls": 0,
+  "over_escalation": 0,
+  "note": "shadow only records; it does not change prompt/tool or answer."
+}

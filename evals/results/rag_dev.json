@@ -1,0 +1,331 @@
+{
+  "checkpoint": {
+    "name": "S4-rag-dev",
+    "version": "v0",
+    "date": "2026-12-09",
+    "status": "partial",
+    "scope": "internal synthetic dev; public RAG dev pending"
+  },
+  "sources": {
+    "recall_vector_400": "evals/results/rag_recall_vector_400.json",
+    "recall_keyword": "evals/results/rag_recall_keyword_dev.json",
+    "hard_vector": "evals/results/rag_hard_vector.json",
+    "hard_keyword": "evals/results/rag_hard_keyword.json",
+    "B1_citation": "evals/results/B1_official.json",
+    "B2_citation": "evals/results/B2_rag.json"
+  },
+  "metrics": {
+    "recall_dev": {
+      "corpus_total": 60,
+      "evaluated_split": "dev",
+      "evaluated_total": 30,
+      "heldout_status": "30 held-out queries exist but not included in this result file",
+      "vector_400": {
+        "backend": "vector",
+        "split": "dev",
+        "chunk_size": 400,
+        "top_k": 3,
+        "total": 30,
+        "hits": 30,
+        "recall_at_k": 1.0,
+        "recall_at_1": 0.9333,
+        "mrr": 0.9611
+      },
+      "keyword": {
+        "backend": "keyword",
+        "split": "dev",
+        "chunk_size": null,
+        "top_k": 3,
+        "total": 30,
+        "hits": 30,
+        "recall_at_k": 1.0,
+        "recall_at_1": 0.8667,
+        "mrr": 0.9278
+      }
+    },
+    "hard_15": {
+      "vector": {
+        "backend": "vector",
+        "n_answerable": 13,
+        "n_unanswerable": 2,
+        "recall@3": 0.9231,
+        "recall@1": 0.8077,
+        "mrr": 1.0,
+        "ndcg@5": 0.9749,
+        "refusal_accuracy": 0.5
+      },
+      "keyword": {
+        "backend": "keyword",
+        "n_answerable": 13,
+        "n_unanswerable": 2,
+        "recall@3": 0.9231,
+        "recall@1": 0.5769,
+        "mrr": 0.8654,
+        "ndcg@5": 0.8933,
+        "refusal_accuracy": 0.0
+      },
+      "cases": [
+        {
+          "id": "hard-001",
+          "type": "paraphrase",
+          "query": "买回来一周不到，不想要了能退吗？",
+          "ranked": [
+            "return-policy",
+            "price-protection",
+            "coupon-membership",
+            "shipping",
+            "warranty"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "hard-002",
+          "type": "paraphrase",
+          "query": "包裹一直没动静，能不能催一下？",
+          "ranked": [
+            "shipping",
+            "invoice",
+            "privacy",
+            "coupon-membership",
+            "return-policy"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "hard-003",
+          "type": "paraphrase",
+          "query": "耳机用了一年多突然坏了，还能免费修吗？",
+          "ranked": [
+            "warranty",
+            "return-policy",
+            "price-protection",
+            "coupon-membership",
+            "privacy"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "hard-004",
+          "type": "paraphrase",
+          "query": "公司采购报销要开专票，怎么操作？",
+          "ranked": [
+            "invoice",
+            "coupon-membership",
+            "price-protection",
+            "privacy",
+            "escalation"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "hard-005",
+          "type": "paraphrase",
+          "query": "刚下单就降价了，差价能退吗？",
+          "ranked": [
+            "price-protection",
+            "coupon-membership",
+            "return-policy",
+            "shipping",
+            "escalation"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "hard-006",
+          "type": "multi_hop",
+          "query": "耳机拆封用了几天，现在降价了，能退货再价保吗？",
+          "ranked": [
+            "return-policy",
+            "warranty",
+            "price-protection",
+            "coupon-membership",
+            "shipping"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197
+        },
+        {
+          "id": "hard-007",
+          "type": "multi_hop",
+          "query": "保修期内寄回维修，运费谁承担？",
+          "ranked": [
+            "warranty",
+            "return-policy",
+            "price-protection",
+            "shipping",
+            "escalation"
+          ],
+          "recall@3": 0.5,
+          "recall@1": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772
+        },
+        {
+          "id": "hard-008",
+          "type": "multi_hop",
+          "query": "公司买的耳机开了专票，后面坏了还能保修吗？",
+          "ranked": [
+            "warranty",
+            "return-policy",
+            "price-protection",
+            "invoice",
+            "coupon-membership"
+          ],
+          "recall@3": 0.5,
+          "recall@1": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772
+        },
+        {
+          "id": "hard-009",
+          "type": "multi_hop",
+          "query": "用优惠券买的耳机退货后，券会退回来吗？",
+          "ranked": [
+            "return-policy",
+            "coupon-membership",
+            "price-protection",
+            "warranty",
+            "shipping"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "hard-010",
+          "type": "distractor",
+          "query": "退货的运费和发货的运费怎么算？",
+          "ranked": [
+            "shipping",
+            "price-protection",
+            "coupon-membership",
+            "return-policy",
+            "invoice"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "hard-011",
+          "type": "multi_hop",
+          "query": "价保的 7 天和退货的 7 天是一回事吗？",
+          "ranked": [
+            "price-protection",
+            "return-policy",
+            "coupon-membership",
+            "shipping",
+            "warranty"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "hard-012",
+          "type": "distractor",
+          "query": "会员日折扣和优惠券能一起用吗？",
+          "ranked": [
+            "coupon-membership",
+            "price-protection",
+            "privacy",
+            "return-policy",
+            "escalation"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "id": "hard-013",
+          "type": "unanswerable",
+          "query": "支持花呗分期吗？",
+          "ranked": [
+            "coupon-membership",
+            "privacy",
+            "invoice",
+            "return-policy",
+            "price-protection"
+          ],
+          "refused": true,
+          "top_score": 0.4374
+        },
+        {
+          "id": "hard-014",
+          "type": "unanswerable",
+          "query": "耳机能以旧换新吗？",
+          "ranked": [
+            "return-policy",
+            "warranty",
+            "coupon-membership",
+            "price-protection",
+            "escalation"
+          ],
+          "refused": false,
+          "top_score": 0.6181
+        },
+        {
+          "id": "hard-015",
+          "type": "freshness",
+          "query": "2026 年 12 月的退货政策还是 7 天吗？",
+          "ranked": [
+            "return-policy",
+            "price-protection",
+            "shipping",
+            "coupon-membership",
+            "warranty"
+          ],
+          "recall@3": 1.0,
+          "recall@1": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      ]
+    },
+    "citation": {
+      "B1": {
+        "total": 24,
+        "cited": 17,
+        "rate": 0.7083
+      },
+      "B2": {
+        "total": 24,
+        "cited": 19,
+        "rate": 0.7917
+      },
+      "notes_non_escalation": {
+        "B1": 0.941,
+        "B2": 0.947,
+        "source": "notes/day17-rag-eval.md"
+      }
+    }
+  },
+  "blocking_issues": [],
+  "conclusion": "RAG recall/citation has no observed systemic blocker on internal synthetic dev; public RAG dev and citation fidelity are still pending.",
+  "caveats": [
+    "This is S4-v0: internal synthetic data, not public/real data.",
+    "Citation numbers are coverage, not citation fidelity.",
+    "Hard-set refusal accuracy is only 0.5 for vector and 0.0 for keyword; do not treat as solved."
+  ]
+}

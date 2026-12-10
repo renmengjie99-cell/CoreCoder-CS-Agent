@@ -1,0 +1,33 @@
+{
+  "source": "evals\\results\\B4_harness.json",
+  "split": "memory_on",
+  "taxonomy_version": "v1",
+  "min_support": 2,
+  "total_failures": 1,
+  "summary": {
+    "tool_selection": 1
+  },
+  "failures": [
+    {
+      "id": "tau-007",
+      "primary_class": "tool_selection",
+      "secondary_class": "policy_miss",
+      "failure_step": "tool_selection",
+      "evidence": [
+        "最后回复缺少「48 小时」"
+      ],
+      "calls": [
+        "query_order"
+      ],
+      "stop_reasons": [],
+      "escalated": false,
+      "handoff_complete": false,
+      "external": false,
+      "candidate_allowed": false,
+      "taxonomy_version": "v1",
+      "support_count": 1,
+      "diagnostic_only": true,
+      "candidate_reason": "support<2"
+    }
+  ]
+}

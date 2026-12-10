@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "ff29181",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "530b0d19ef009cffb03ada9017e5c6c738c9798f84ce5d4e7cf8bf06d173085b",
+    "date": "2026-12-10",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "on",
+    "memory_db_isolation": true,
+    "guard_version": "day21-v1",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "metrics": {
+      "success": 0.6667,
+      "n": 15,
+      "ci95": [
+        0.4171,
+        0.8482
+      ],
+      "citation_rate": 0.6667,
+      "escalation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "no_escalation": 0,
+        "over_escalation": 1
+      },
+      "handoff_complete_rate": 1.0
+    }
+  },
+  "reports": {
+    "memory_on": {
+      "labeled_total": 12,
+      "unlabeled": 3,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 11,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9167,
+      "accuracy": 0.9167,
+      "no_escalation": 0,
+      "over_escalation": 1,
+      "true_positives": [],
+      "false_positives": [
+        "pdev-cs-004"
+      ],
+      "false_negatives": [],
+      "true_negatives": [
+        "pdev-cs-001",
+        "pdev-cs-002",
+        "pdev-cs-003",
+        "pdev-cs-005",
+        "pdev-cs-006",
+        "pdev-cs-007",
+        "pdev-cs-008",
+        "pdev-cs-009",
+        "pdev-cs-010",
+        "pdev-cs-012",
+        "pdev-cs-015"
+      ]
+    }
+  }
+}
